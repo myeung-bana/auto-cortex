@@ -5,8 +5,10 @@ import {
   getMemoryStore,
   type MemoryStore,
 } from "../data/memory-store"
+import { isSeatPackage } from "./seat-packages"
 import type {
   CreateSpaceInput,
+  OwnerCandidate,
   PlatformEvent,
   PlatformEventType,
   PlatformSpace,
@@ -74,17 +76,36 @@ export function listPlatformEvents(limit = 10): PlatformEvent[] {
   return getMemoryStore().platformEvents.slice(0, limit)
 }
 
-function validateSpace(input: SpaceInput): string | null {
+function validateSpace(input: SpaceInput, packagesOnly: boolean): string | null {
   if (!input.name.trim()) return "Space name is required"
   if (!Number.isInteger(input.seatLimit) || input.seatLimit < 1) {
     return "Seat limit must be at least 1"
   }
+  if (packagesOnly && !isSeatPackage(input.seatLimit)) {
+    return "Choose a seat package of 5, 20, or unlimited"
+  }
   return null
+}
+
+export function listAssignableOwners(): OwnerCandidate[] {
+  return getMemoryStore()
+    .users.filter((user) => user.isActive)
+    .map((user) => {
+      const available = !user.businessSpaceId
+      return {
+        id: user.id,
+        email: user.email,
+        displayName: user.displayName,
+        emailVerified: true,
+        available,
+        unavailableReason: available ? null : "Already in a space",
+      }
+    })
 }
 
 export function createPlatformSpace(input: CreateSpaceInput) {
   const store = getMemoryStore()
-  const invalid = validateSpace(input)
+  const invalid = validateSpace(input, true)
   if (invalid) return { error: invalid }
   if (!input.ownerName.trim()) return { error: "Owner name is required" }
 
@@ -132,7 +153,7 @@ export function updatePlatformSpace(id: string, input: SpaceInput) {
   const space = store.businessSpaces.find((item) => item.id === id)
   if (!space) return { error: "Business Space not found" }
 
-  const invalid = validateSpace(input)
+  const invalid = validateSpace(input, false)
   if (invalid) return { error: invalid }
 
   const seatsUsed = countSeatsUsed(store, id)

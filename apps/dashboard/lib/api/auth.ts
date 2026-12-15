@@ -32,6 +32,8 @@ function toSession(raw: Partial<NhostSession> | null | undefined): NhostSession 
 
 export async function signInWithPassword(email: string, password: string) {
   try {
+    // Auth 0.52 accepts only email and password. A role field is rejected
+    // with a schema error, which is not a wrong password.
     const { data } = await authClient().post<{ session: NhostSession | null; mfa: unknown }>(
       "/signin/email-password",
       { email, password }
@@ -45,7 +47,10 @@ export async function signInWithPassword(email: string, password: string) {
     if (apiError.code === "disabled-user") {
       throw new ApiError(403, "This account is suspended. Contact your platform admin.")
     }
-    if (apiError.status === 401 || apiError.status === 400) {
+    if (apiError.code === "unverified-user") {
+      throw new ApiError(401, "Verify your email before signing in.")
+    }
+    if (apiError.code === "invalid-email-password") {
       throw new ApiError(401, "Incorrect email or password")
     }
     throw apiError

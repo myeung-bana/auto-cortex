@@ -16,6 +16,7 @@ import { UserPlus } from "lucide-react"
 import { toast } from "sonner"
 import { inviteUserAction } from "@/lib/actions/users"
 import { isMockMode } from "@/lib/config"
+import { isUnlimitedSeats } from "@/lib/master/seat-packages"
 
 interface InviteUserDialogProps {
   seatsUsed: number
@@ -29,7 +30,7 @@ export function InviteUserDialog({
   const [open, setOpen] = useState(false)
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const atLimit = seatsUsed >= seatLimit
+  const atLimit = !isUnlimitedSeats(seatLimit) && seatsUsed >= seatLimit
 
   async function handleInvite(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()

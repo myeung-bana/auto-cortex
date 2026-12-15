@@ -24,6 +24,7 @@ import { formatCurrency, formatRelativeTime } from "@autocore/utils"
 import { RecentActivity } from "@/components/dashboard/recent-activity"
 import { ListingsByStatus } from "@/components/dashboard/listings-by-status"
 import { VerticalBanner } from "@/components/dashboard/vertical-banner"
+import { formatSeatRatio } from "@/lib/master/seat-packages"
 
 export default async function DashboardPage() {
   const user = await getSessionUser()
@@ -80,7 +81,7 @@ export default async function DashboardPage() {
         />
         <StatCard
           title="Seats Used"
-          value={`${stats.seatsUsed} / ${stats.seatLimit}`}
+          value={formatSeatRatio(stats.seatsUsed, stats.seatLimit)}
           description="Team capacity"
           icon={<TrendingUp className="text-primary h-4 w-4" />}
         />

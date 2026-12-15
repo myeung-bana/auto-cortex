@@ -1,5 +1,10 @@
 import "server-only"
-import type { CreateSpaceInput, PlatformSpace, SpaceInput } from "../master/types"
+import type {
+  CreateSpaceInput,
+  OwnerCandidate,
+  PlatformSpace,
+  SpaceInput,
+} from "../master/types"
 import type { PlatformEvent } from "../master/types"
 import { callFunction } from "./http"
 
@@ -33,5 +38,9 @@ export const platformApi = {
     setActive: (id: string, isActive: boolean) =>
       callFunction<boolean>("platform-spaces", "setActive", { id, isActive }),
     delete: (id: string) => callFunction<boolean>("platform-spaces", "delete", { id }),
+  },
+
+  users: {
+    list: () => callFunction<OwnerCandidate[]>("platform-users", "list"),
   },
 }

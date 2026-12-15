@@ -2,7 +2,7 @@ import "server-only"
 import { platformApi, type PlatformOverview } from "../api/platform"
 import { isMockMode } from "../config"
 import * as store from "./store"
-import type { CreateSpaceInput, PlatformSpace, SpaceInput } from "./types"
+import type { CreateSpaceInput, OwnerCandidate, PlatformSpace, SpaceInput } from "./types"
 
 export interface MutationResult {
   error?: string
@@ -24,6 +24,11 @@ export async function listSpaces(): Promise<PlatformSpace[]> {
 export async function getSpace(id: string): Promise<PlatformSpace | null> {
   if (isMockMode()) return store.getPlatformSpace(id)
   return platformApi.spaces.get(id)
+}
+
+export async function listAssignableUsers(): Promise<OwnerCandidate[]> {
+  if (isMockMode()) return store.listAssignableOwners()
+  return platformApi.users.list()
 }
 
 export async function createSpace(input: CreateSpaceInput): Promise<MutationResult> {

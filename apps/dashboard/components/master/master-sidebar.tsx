@@ -2,22 +2,21 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Building2, LayoutDashboard, LogOut, ShieldCheck } from "lucide-react"
-import { Button, cn } from "@autocore/ui"
+import { Building2, LayoutDashboard, ShieldCheck } from "lucide-react"
+import { cn } from "@autocore/ui"
 import { ROUTES } from "@/lib/constants/routes"
-import { signOutMaster } from "@/lib/actions/auth"
 
 const MASTER_NAV = [
   { href: ROUTES.masterConsole, label: "Overview", icon: LayoutDashboard },
   { href: ROUTES.masterSpaces, label: "Business Spaces", icon: Building2 },
 ]
 
-export function MasterSidebar({ adminName }: { adminName: string }) {
+export function MasterSidebar() {
   const pathname = usePathname()
 
   return (
-    <aside className="bg-sidebar text-sidebar-foreground border-sidebar-border flex w-64 shrink-0 flex-col border-r">
-      <div className="border-sidebar-border border-b p-6">
+    <aside className="bg-sidebar text-sidebar-foreground border-sidebar-border flex w-64 shrink-0 flex-col rounded-xl border">
+      <div className="border-sidebar-border border-b p-4">
         <div className="flex items-center gap-2">
           <div className="bg-sidebar-primary text-sidebar-primary-foreground flex h-8 w-8 items-center justify-center rounded-lg">
             <ShieldCheck className="h-4 w-4" />
@@ -42,7 +41,7 @@ export function MasterSidebar({ adminName }: { adminName: string }) {
               className={cn(
                 "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
                 isActive
-                  ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                  ? "bg-sidebar-primary text-sidebar-primary-foreground"
                   : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
               )}
             >
@@ -52,16 +51,6 @@ export function MasterSidebar({ adminName }: { adminName: string }) {
           )
         })}
       </nav>
-
-      <div className="border-sidebar-border space-y-3 border-t p-4">
-        <p className="text-sm font-medium">{adminName}</p>
-        <form action={signOutMaster}>
-          <Button type="submit" variant="outline" size="sm" className="w-full">
-            <LogOut className="mr-2 h-4 w-4" />
-            Sign out
-          </Button>
-        </form>
-      </div>
     </aside>
   )
 }

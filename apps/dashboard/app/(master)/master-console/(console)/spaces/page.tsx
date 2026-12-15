@@ -16,6 +16,7 @@ import {
 import { BUSINESS_NATURE_LABELS, formatDate } from "@autocore/utils"
 import { ROUTES } from "@/lib/constants/routes"
 import { listSpaces } from "@/lib/master/provider"
+import { formatSeatRatio } from "@/lib/master/seat-packages"
 import { getMasterSession } from "@/lib/session"
 import { SpaceRowActions } from "@/components/master/space-row-actions"
 
@@ -67,7 +68,7 @@ export default async function MasterSpacesPage() {
                   <TableCell>{BUSINESS_NATURE_LABELS[space.nature]}</TableCell>
                   <TableCell>{space.ownerName ?? "—"}</TableCell>
                   <TableCell>
-                    {space.seatsUsed} / {space.seatLimit}
+                    {formatSeatRatio(space.seatsUsed, space.seatLimit)}
                   </TableCell>
                   <TableCell>{space.listingCount}</TableCell>
                   <TableCell>

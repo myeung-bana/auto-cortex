@@ -12,6 +12,7 @@ import { getDataProvider } from "@/lib/data"
 import { getSessionUser } from "@/lib/session"
 import { ROUTES } from "@/lib/constants/routes"
 import { BUSINESS_NATURE_LABELS } from "@autocore/utils"
+import { formatSeatLimit, formatSeatUsage } from "@/lib/master/seat-packages"
 
 export default async function SettingsPage() {
   const user = await getSessionUser()
@@ -50,7 +51,7 @@ export default async function SettingsPage() {
             </div>
             <div>
               <p className="text-muted-foreground">Seat Limit</p>
-              <p className="font-medium">{businessSpace.seatLimit} seats</p>
+              <p className="font-medium">{formatSeatLimit(businessSpace.seatLimit)}</p>
             </div>
           </CardContent>
         </Card>
@@ -69,8 +70,7 @@ export default async function SettingsPage() {
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground text-sm">
-                  {businessSpace.seatsUsed} of {businessSpace.seatLimit} seats
-                  in use
+                  {formatSeatUsage(businessSpace.seatsUsed, businessSpace.seatLimit)}
                 </p>
               </CardContent>
             </Card>

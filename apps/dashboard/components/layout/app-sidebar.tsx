@@ -16,9 +16,7 @@ import {
 import { cn } from "@autocore/ui"
 import { NAV_ITEMS, ROUTES } from "@/lib/constants/routes"
 import { TAXONOMY_CONFIGS } from "@/lib/taxonomies/registry"
-import type { BusinessSpace, User } from "@autocore/utils"
-import { BUSINESS_NATURE_LABELS } from "@autocore/utils"
-import { UserMenu } from "./user-menu"
+import type { User } from "@autocore/utils"
 
 const ICON_MAP: Record<string, LucideIcon> = {
   LayoutDashboard,
@@ -28,12 +26,16 @@ const ICON_MAP: Record<string, LucideIcon> = {
   Settings,
 }
 
-interface AppSidebarProps {
-  user: User
-  businessSpace: BusinessSpace
+function itemClass(active: boolean) {
+  return cn(
+    "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+    active
+      ? "bg-sidebar-primary text-sidebar-primary-foreground"
+      : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+  )
 }
 
-export function AppSidebar({ user, businessSpace }: AppSidebarProps) {
+export function AppSidebar({ user }: { user: User }) {
   const pathname = usePathname()
   const taxonomyActive = pathname.startsWith("/taxonomies")
   const [taxonomiesOpen, setTaxonomiesOpen] = useState(taxonomyActive)
@@ -50,22 +52,14 @@ export function AppSidebar({ user, businessSpace }: AppSidebarProps) {
   const settingsNav = NAV_ITEMS.find((item) => item.href === "/settings")
 
   return (
-    <aside className="bg-sidebar text-sidebar-foreground border-sidebar-border flex w-64 shrink-0 flex-col border-r">
-      <div className="border-sidebar-border border-b p-6">
+    <aside className="bg-sidebar text-sidebar-foreground border-sidebar-border flex w-64 shrink-0 flex-col rounded-xl border">
+      <div className="border-sidebar-border border-b p-4">
         <div className="flex items-center gap-2">
           <div className="bg-sidebar-primary text-sidebar-primary-foreground flex h-8 w-8 items-center justify-center rounded-lg">
             <Car className="h-4 w-4" />
           </div>
-          <div>
-            <p className="text-sm font-semibold">AutoCore</p>
-            <p className="text-muted-foreground text-xs">
-              {businessSpace.name}
-            </p>
-          </div>
+          <p className="text-sm font-semibold">AutoCore</p>
         </div>
-        <p className="text-muted-foreground mt-2 text-xs">
-          {BUSINESS_NATURE_LABELS[businessSpace.nature]}
-        </p>
       </div>
 
       <nav className="flex-1 space-y-1 overflow-y-auto p-4">
@@ -80,12 +74,7 @@ export function AppSidebar({ user, businessSpace }: AppSidebarProps) {
             <Link
               key={item.href}
               href={item.href}
-              className={cn(
-                "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
-                isActive
-                  ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                  : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-              )}
+              className={itemClass(isActive)}
             >
               <Icon className="h-4 w-4" />
               {item.label}
@@ -97,12 +86,7 @@ export function AppSidebar({ user, businessSpace }: AppSidebarProps) {
           <button
             type="button"
             onClick={() => setTaxonomiesOpen((open) => !open)}
-            className={cn(
-              "flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
-              taxonomyActive
-                ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-            )}
+            className={cn(itemClass(taxonomyActive), "w-full")}
           >
             <Tags className="h-4 w-4" />
             Taxonomies
@@ -122,12 +106,7 @@ export function AppSidebar({ user, businessSpace }: AppSidebarProps) {
                   <Link
                     key={item.key}
                     href={href}
-                    className={cn(
-                      "block rounded-md px-3 py-1.5 text-sm transition-colors",
-                      isActive
-                        ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                        : "text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-                    )}
+                    className={cn(itemClass(isActive), "py-1.5")}
                   >
                     {item.label}
                   </Link>
@@ -140,22 +119,13 @@ export function AppSidebar({ user, businessSpace }: AppSidebarProps) {
         {settingsNav && (
           <Link
             href={settingsNav.href}
-            className={cn(
-              "mt-2 flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
-              pathname.startsWith(settingsNav.href)
-                ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-            )}
+            className={cn(itemClass(pathname.startsWith(settingsNav.href)), "mt-2")}
           >
             <Settings className="h-4 w-4" />
             {settingsNav.label}
           </Link>
         )}
       </nav>
-
-      <div className="border-sidebar-border border-t p-4">
-        <UserMenu user={user} businessSpace={businessSpace} />
-      </div>
     </aside>
   )
 }

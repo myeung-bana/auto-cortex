@@ -4,6 +4,7 @@ import { updateSpaceAction } from "@/lib/actions/master"
 import { getSpace } from "@/lib/master/provider"
 import { getMasterSession } from "@/lib/session"
 import { SpaceForm } from "@/components/master/space-form"
+import { formatSeatUsage } from "@/lib/master/seat-packages"
 
 export default async function EditSpacePage({
   params,
@@ -19,7 +20,7 @@ export default async function EditSpacePage({
     <div className="max-w-2xl space-y-6">
       <PageHeader
         title={`Edit ${space.name}`}
-        description={`${space.seatsUsed} of ${space.seatLimit} seats in use.`}
+        description={formatSeatUsage(space.seatsUsed, space.seatLimit)}
       />
       <Card>
         <CardContent className="pt-6">

@@ -11,6 +11,15 @@ export interface CreateSpaceInput extends SpaceInput {
   ownerEmail: string
 }
 
+export interface OwnerCandidate {
+  id: string
+  email: string
+  displayName: string
+  emailVerified: boolean
+  available: boolean
+  unavailableReason: string | null
+}
+
 export interface PlatformSpace extends BusinessSpace {
   ownerName: string | null
   listingCount: number
