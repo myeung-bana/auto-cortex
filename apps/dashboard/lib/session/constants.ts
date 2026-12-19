@@ -1,5 +1,7 @@
-export const ACCESS_TOKEN_COOKIE = "autocore-access-token"
-export const REFRESH_TOKEN_COOKIE = "autocore-refresh-token"
+import { cookieName } from "../instance"
+
+export const ACCESS_TOKEN_COOKIE = cookieName("access-token")
+export const REFRESH_TOKEN_COOKIE = cookieName("refresh-token")
 
 const REFRESH_TOKEN_MAX_AGE = 60 * 60 * 24 * 30
 

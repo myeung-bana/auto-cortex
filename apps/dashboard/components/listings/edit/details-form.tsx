@@ -5,6 +5,7 @@ import { Button, Input, Label, Select, SelectContent, SelectItem, SelectTrigger,
 import { toast } from "sonner"
 import { saveListingDetailsAction } from "@/lib/actions/listings"
 import type { ListingOption } from "@/lib/taxonomies/types"
+import { mileageLabel } from "@/lib/instance"
 
 interface DetailsValues {
   year: number
@@ -86,7 +87,7 @@ export function DetailsForm({
         />
         <NumberField
           id="mileage"
-          label="Mileage (km)"
+          label={mileageLabel()}
           value={form.mileage}
           onChange={(value) => set("mileage", value)}
         />

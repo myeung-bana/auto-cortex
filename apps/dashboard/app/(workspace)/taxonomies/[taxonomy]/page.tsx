@@ -18,6 +18,7 @@ import { getTaxonomyConfig } from "@/lib/taxonomies/registry"
 import { displayName, listTaxonomyRows } from "@/lib/taxonomies/provider"
 import { removeTaxonomyAction } from "@/lib/actions/taxonomies"
 import type { TaxonomyRecord } from "@/lib/taxonomies/types"
+import { instance } from "@/lib/instance"
 
 interface TaxonomyListPageProps {
   params: Promise<{ taxonomy: string }>
@@ -87,7 +88,7 @@ export default async function TaxonomyListPage({
                         <span className="font-medium">{displayName(record)}</span>
                       )}
                     </div>
-                    {record.kind === "named" && record.name["zh-Hant"] && (
+                    {instance.locale.secondaryNames && record.kind === "named" && record.name["zh-Hant"] && (
                       <p className="text-muted-foreground text-xs">
                         {record.name["zh-Hant"]}
                       </p>

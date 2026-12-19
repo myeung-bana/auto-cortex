@@ -20,6 +20,7 @@ import {
   getMemoryStore,
   type MemoryStore,
 } from "./memory-store"
+import { instance } from "../instance"
 
 function matchesSearch(value: string | null | undefined, search: string): boolean {
   if (!value) return false
@@ -212,11 +213,11 @@ export const mockProvider: DataProvider = {
       interiorColor: input.interiorColor || null,
       price:
         input.price != null
-          ? { amount: input.price, currency: "HKD" }
+          ? { amount: input.price, currency: instance.money.currency }
           : null,
       mileage:
         input.mileage != null
-          ? { value: input.mileage, unit: "km" }
+          ? { value: input.mileage, unit: instance.money.distanceUnit }
           : null,
       engineCc: input.engineCc ?? null,
       seats: input.seats ?? null,
@@ -283,13 +284,13 @@ export const mockProvider: DataProvider = {
       price:
         input.price !== undefined
           ? input.price != null
-            ? { amount: input.price, currency: existing.price?.currency ?? "HKD" }
+            ? { amount: input.price, currency: existing.price?.currency ?? instance.money.currency }
             : null
           : existing.price,
       mileage:
         input.mileage !== undefined
           ? input.mileage != null
-            ? { value: input.mileage, unit: "km" }
+            ? { value: input.mileage, unit: instance.money.distanceUnit }
             : null
           : existing.mileage,
       engineCc: input.engineCc !== undefined ? input.engineCc ?? null : existing.engineCc,
@@ -332,7 +333,7 @@ export const mockProvider: DataProvider = {
       listing.mileage =
         patch.mileage == null
           ? null
-          : { value: patch.mileage, unit: listing.mileage?.unit ?? "km" }
+          : { value: patch.mileage, unit: listing.mileage?.unit ?? instance.money.distanceUnit }
     }
     if (patch.transmission !== undefined) listing.transmission = patch.transmission
     if (patch.make !== undefined) listing.make = patch.make

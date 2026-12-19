@@ -1,6 +1,7 @@
 import { cookies } from "next/headers"
+import { cookieName } from "../instance"
 
-export const MASTER_SESSION_COOKIE = "autocore-master-session"
+export const MASTER_SESSION_COOKIE = cookieName("master-session")
 
 export const SUPER_ADMIN = {
   id: "platform-super-admin",

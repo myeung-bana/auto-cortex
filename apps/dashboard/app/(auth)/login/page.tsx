@@ -12,6 +12,7 @@ import { LoginForm } from "@/components/auth/login-form"
 import { PortalToggle } from "@/components/auth/portal-toggle"
 import { signIn } from "@/lib/actions/auth"
 import { isMockMode } from "@/lib/config"
+import { instance } from "@/lib/instance"
 import { getLoginOptions } from "@/lib/session/mock-session"
 
 export const dynamic = "force-dynamic"
@@ -22,10 +23,19 @@ export default function LoginPage() {
       <CardHeader className="space-y-4 text-center">
         <PortalToggle portal="workspace" />
         <div>
-          <div className="bg-primary mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl">
-            <Car className="text-primary-foreground h-6 w-6" />
-          </div>
-          <CardTitle className="text-2xl">AutoCore</CardTitle>
+          {instance.product.logoUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={instance.product.logoUrl}
+              alt={instance.product.name}
+              className="mx-auto mb-4 h-12 w-auto"
+            />
+          ) : (
+            <div className="bg-primary mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl">
+              <Car className="text-primary-foreground h-6 w-6" />
+            </div>
+          )}
+          <CardTitle className="text-2xl">{instance.product.name}</CardTitle>
           <CardDescription>
             Sign in to your Business Space with your work email and password.
           </CardDescription>

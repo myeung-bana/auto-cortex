@@ -1,8 +1,9 @@
 import { cookies } from "next/headers"
+import { cookieName } from "../instance"
 import { getMemoryStore } from "../data/memory-store"
 import type { User } from "@autocore/utils"
 
-export const SESSION_COOKIE = "autocore-mock-session"
+export const SESSION_COOKIE = cookieName("mock-session")
 
 export function getUserById(userId: string): User | null {
   const store = getMemoryStore()

@@ -1,13 +1,13 @@
-export function formatDate(date: string | Date): string {
-  return new Intl.DateTimeFormat("en-US", {
+export function formatDate(date: string | Date, locale = "en-US"): string {
+  return new Intl.DateTimeFormat(locale, {
     year: "numeric",
     month: "short",
     day: "numeric",
   }).format(new Date(date))
 }
 
-export function formatDateTime(date: string | Date): string {
-  return new Intl.DateTimeFormat("en-US", {
+export function formatDateTime(date: string | Date, locale = "en-US"): string {
+  return new Intl.DateTimeFormat(locale, {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -16,7 +16,7 @@ export function formatDateTime(date: string | Date): string {
   }).format(new Date(date))
 }
 
-export function formatRelativeTime(date: string | Date): string {
+export function formatRelativeTime(date: string | Date, locale = "en-US"): string {
   const now = Date.now()
   const then = new Date(date).getTime()
   const diffMs = now - then
@@ -26,5 +26,5 @@ export function formatRelativeTime(date: string | Date): string {
   if (diffDays === 1) return "Yesterday"
   if (diffDays < 7) return `${diffDays} days ago`
   if (diffDays < 30) return `${Math.floor(diffDays / 7)} weeks ago`
-  return formatDate(date)
+  return formatDate(date, locale)
 }

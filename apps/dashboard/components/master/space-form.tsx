@@ -6,6 +6,7 @@ import { BUSINESS_NATURE_LABELS, type BusinessNature } from "@autocore/utils"
 import { toast } from "sonner"
 import { seatPackageOptions } from "@/lib/master/seat-packages"
 import type { ActionResult, OwnerCandidate } from "@/lib/master/types"
+import { instance } from "@/lib/instance"
 
 export interface SpaceFormValues {
   name: string
@@ -52,7 +53,7 @@ export function SpaceForm({
 }: SpaceFormProps) {
   const [values, setValues] = useState<SpaceFormValues>({
     name: "",
-    nature: "SECOND_HAND_DEALER",
+    nature: instance.verticals[0],
     seatLimit: 5,
     ownerName: "",
     ownerEmail: "",
@@ -138,11 +139,13 @@ export function SpaceForm({
             value={values.nature}
             onChange={(event) => set("nature", event.target.value as BusinessNature)}
           >
-            {Object.entries(BUSINESS_NATURE_LABELS).map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
+            {(Object.entries(BUSINESS_NATURE_LABELS) as [BusinessNature, string][])
+              .filter(([value]) => instance.verticals.includes(value) || value === values.nature)
+              .map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
           </select>
         </div>
         <div className="space-y-2">

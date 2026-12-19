@@ -17,6 +17,7 @@ import { cn } from "@autocore/ui"
 import { NAV_ITEMS, ROUTES } from "@/lib/constants/routes"
 import { TAXONOMY_CONFIGS } from "@/lib/taxonomies/registry"
 import type { User } from "@autocore/utils"
+import { instance } from "@/lib/instance"
 
 const ICON_MAP: Record<string, LucideIcon> = {
   LayoutDashboard,
@@ -55,10 +56,15 @@ export function AppSidebar({ user }: { user: User }) {
     <aside className="bg-sidebar text-sidebar-foreground border-sidebar-border flex w-64 shrink-0 flex-col rounded-xl border">
       <div className="border-sidebar-border border-b p-4">
         <div className="flex items-center gap-2">
-          <div className="bg-sidebar-primary text-sidebar-primary-foreground flex h-8 w-8 items-center justify-center rounded-lg">
-            <Car className="h-4 w-4" />
-          </div>
-          <p className="text-sm font-semibold">AutoCore</p>
+          {instance.product.logoUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={instance.product.logoUrl} alt="" className="h-8 w-8 rounded-lg object-contain" />
+          ) : (
+            <div className="bg-sidebar-primary text-sidebar-primary-foreground flex h-8 w-8 items-center justify-center rounded-lg">
+              <Car className="h-4 w-4" />
+            </div>
+          )}
+          <p className="text-sm font-semibold">{instance.product.name}</p>
         </div>
       </div>
 
