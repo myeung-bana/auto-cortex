@@ -15,7 +15,7 @@ import { archiveClientAction } from "@/lib/actions/clients"
 import { getDataProvider } from "@/lib/data"
 import { getSessionUser } from "@/lib/session"
 import { ROUTES } from "@/lib/constants/routes"
-import { formatDate } from "@autocore/utils"
+import { formatDate } from "@/lib/format"
 import { ClientSearch } from "@/components/clients/client-search"
 
 interface ClientsPageProps {

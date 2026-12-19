@@ -24,10 +24,4 @@ export const ROUTES = {
   masterSpaceEdit: (id: string) => `/master-console/spaces/${id}/edit`,
 } as const
 
-export const NAV_ITEMS = [
-  { label: "Dashboard", href: ROUTES.dashboard, icon: "LayoutDashboard" },
-  { label: "Clients", href: ROUTES.clients, icon: "Users" },
-  { label: "Listings", href: ROUTES.listings, icon: "Car" },
-  { label: "User Management", href: ROUTES.userManagement, icon: "UserCog" },
-  { label: "Settings", href: ROUTES.settings, icon: "Settings" },
-] as const
+// Sidebar entries come from the module registry: lib/modules/core.ts and addons/index.ts.

@@ -7,7 +7,7 @@ import {
   CardTitle,
   PageHeader,
 } from "@autocore/ui"
-import { formatRelativeTime } from "@autocore/utils"
+import { formatRelativeTime } from "@/lib/format"
 import { isMockMode } from "@/lib/config"
 import { getOverview } from "@/lib/master/provider"
 import { getMasterSession } from "@/lib/session"

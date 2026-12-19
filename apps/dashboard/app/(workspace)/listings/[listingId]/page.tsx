@@ -14,7 +14,7 @@ import { ConfirmAction } from "@/components/actions/confirm-action"
 import { getDataProvider } from "@/lib/data"
 import { getSessionUser } from "@/lib/session"
 import { ROUTES } from "@/lib/constants/routes"
-import { formatDateTime, formatPriceLabel } from "@autocore/utils"
+import { formatDateTime, formatListingPrice } from "@/lib/format"
 import { getTaxonomyLabeler } from "@/lib/taxonomies/provider"
 import { ListingStatusBadge } from "@/components/listings/listing-status-badge"
 import { archiveListingAction } from "@/lib/actions/listings"
@@ -95,7 +95,7 @@ export default async function ListingDetailPage({
           <CardContent className="space-y-4">
             <DetailRow
               label="Price"
-              value={formatPriceLabel(businessSpace.nature, listing.price)}
+              value={formatListingPrice(businessSpace.nature, listing.price)}
             />
             <DetailRow label="Variant" value={listing.variant} />
             <DetailRow label="Body type" value={labelFor("body-types", listing.bodyType)} />

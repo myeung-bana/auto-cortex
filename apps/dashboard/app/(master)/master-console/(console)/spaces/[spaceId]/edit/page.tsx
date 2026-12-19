@@ -5,6 +5,7 @@ import { getSpace } from "@/lib/master/provider"
 import { getMasterSession } from "@/lib/session"
 import { SpaceForm } from "@/components/master/space-form"
 import { formatSeatUsage } from "@/lib/master/seat-packages"
+import { toggleableModules } from "@/lib/modules"
 
 export default async function EditSpacePage({
   params,
@@ -30,7 +31,9 @@ export default async function EditSpacePage({
               name: space.name,
               nature: space.nature,
               seatLimit: space.seatLimit,
+              settings: space.settings,
             }}
+            moduleOptions={toggleableModules()}
             onSubmit={updateSpaceAction.bind(null, space.id)}
           />
         </CardContent>

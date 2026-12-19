@@ -21,6 +21,7 @@ import {
 } from "@autocore/utils"
 import { toast } from "sonner"
 import type { ListingOption } from "@/lib/taxonomies/types"
+import { instance, mileageLabel } from "@/lib/instance"
 
 export interface ListingFormOptions {
   makes: ListingOption[]
@@ -85,7 +86,9 @@ export function ListingForm({
   const status = watch("status")
   const features = watch("features") ?? []
   const priceLabel =
-    nature === "LUXURY_CAR_RENTAL" ? "Daily rate" : "Asking price (HKD)"
+    nature === "LUXURY_CAR_RENTAL"
+      ? `Daily rate (${instance.money.currency})`
+      : `Asking price (${instance.money.currency})`
 
   const relevantStatuses =
     nature === "SECOND_HAND_DEALER"
@@ -200,7 +203,7 @@ export function ListingForm({
           <Input id="price" type="number" {...register("price")} />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="mileage">Mileage (km)</Label>
+          <Label htmlFor="mileage">{mileageLabel()}</Label>
           <Input id="mileage" type="number" {...register("mileage")} />
         </div>
       </div>

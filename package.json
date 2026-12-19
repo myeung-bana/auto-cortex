@@ -1,11 +1,13 @@
 {
   "name": "autocore",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "dev": "turbo dev",
     "build": "turbo build",
     "lint": "turbo lint",
-    "dev:dashboard": "turbo dev --filter=@autocore/dashboard"
+    "dev:dashboard": "turbo dev --filter=@autocore/dashboard",
+    "typecheck": "turbo typecheck"
   },
   "devDependencies": {
     "turbo": "^2.5.4",

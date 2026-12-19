@@ -14,7 +14,7 @@ import { ConfirmAction } from "@/components/actions/confirm-action"
 import { getDataProvider } from "@/lib/data"
 import { getSessionUser } from "@/lib/session"
 import { ROUTES } from "@/lib/constants/routes"
-import { formatDateTime } from "@autocore/utils"
+import { formatDateTime } from "@/lib/format"
 import { archiveClientAction } from "@/lib/actions/clients"
 
 interface ClientDetailPageProps {

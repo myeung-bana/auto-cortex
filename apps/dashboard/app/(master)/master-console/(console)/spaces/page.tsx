@@ -13,7 +13,8 @@ import {
   TableHeader,
   TableRow,
 } from "@autocore/ui"
-import { BUSINESS_NATURE_LABELS, formatDate } from "@autocore/utils"
+import { BUSINESS_NATURE_LABELS } from "@autocore/utils"
+import { formatDate } from "@/lib/format"
 import { ROUTES } from "@/lib/constants/routes"
 import { listSpaces } from "@/lib/master/provider"
 import { formatSeatRatio } from "@/lib/master/seat-packages"

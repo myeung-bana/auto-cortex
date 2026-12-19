@@ -1,0 +1,39 @@
+name: CI
+
+# Core and every client instance repo run this on each push and pull request,
+# so a core upgrade that breaks an install fails here before it is deployed.
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core-paths:
+    name: Core files unchanged
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # needs the core tag named in .autocortex/core-version
+      - run: scripts/check-core-paths.sh
+
+  dashboard:
+    name: Type-check and build
+    runs-on: ubuntu-latest
+    env:
+      # The build must not need a backend: mock mode skips the Nhost URLs.
+      NEXT_PUBLIC_USE_MOCK_DATA: "true"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - run: yarn typecheck
+      - run: yarn build

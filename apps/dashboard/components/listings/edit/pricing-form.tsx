@@ -4,6 +4,7 @@ import { useState } from "react"
 import { Button, Input, Label } from "@autocore/ui"
 import { toast } from "sonner"
 import { saveListingPricingAction } from "@/lib/actions/listings"
+import { instance } from "@/lib/instance"
 
 export function PricingForm({
   listingId,
@@ -29,7 +30,7 @@ export function PricingForm({
     try {
       await saveListingPricingAction(listingId, {
         amount: parsed,
-        currency: code.trim() || "HKD",
+        currency: code.trim().toUpperCase() || instance.money.currency,
       })
       toast.success("Pricing saved")
     } catch {

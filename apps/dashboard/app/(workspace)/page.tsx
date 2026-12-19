@@ -20,7 +20,7 @@ import {
 import { getDataProvider } from "@/lib/data"
 import { getSessionUser } from "@/lib/session"
 import { ROUTES } from "@/lib/constants/routes"
-import { formatCurrency, formatRelativeTime } from "@autocore/utils"
+import { formatMoney, formatRelativeTime } from "@/lib/format"
 import { RecentActivity } from "@/components/dashboard/recent-activity"
 import { ListingsByStatus } from "@/components/dashboard/listings-by-status"
 import { VerticalBanner } from "@/components/dashboard/vertical-banner"
@@ -95,7 +95,7 @@ export default async function DashboardPage() {
         ) : (
           <StatCard
             title="Revenue MTD"
-            value={formatCurrency(stats.revenueMtd)}
+            value={formatMoney(stats.revenueMtd)}
             description={`${stats.currentlyRented ?? 0} currently rented`}
             icon={<DollarSign className="text-primary h-4 w-4" />}
           />

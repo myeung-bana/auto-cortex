@@ -1,9 +1,11 @@
-import type { BusinessNature, BusinessSpace } from "@autocore/utils"
+import type { BusinessNature, BusinessSpace, SpaceSettings } from "@autocore/utils"
 
 export interface SpaceInput {
   name: string
   nature: BusinessNature
   seatLimit: number
+  /** Replaces the space's settings when given (edit only). */
+  settings?: SpaceSettings
 }
 
 export interface CreateSpaceInput extends SpaceInput {

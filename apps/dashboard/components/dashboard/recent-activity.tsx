@@ -5,7 +5,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@autocore/ui"
-import { formatRelativeTime } from "@autocore/utils"
+import { formatRelativeTime } from "@/lib/format"
 import type { ActivityEvent } from "@autocore/utils"
 import { Activity } from "lucide-react"
 

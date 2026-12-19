@@ -8,7 +8,7 @@ import { mapCatalogListing } from "../taxonomies/map-records"
 
 const dealerListings: Listing[] = (
   catalogListings as Parameters<typeof mapCatalogListing>[0][]
-).map((listing) => mapCatalogListing(listing, "vins-motors"))
+).map((listing) => mapCatalogListing(listing, "demo-motors"))
 
 export const LISTINGS: Listing[] = [...dealerListings, ...RENTAL_LISTINGS]
 
@@ -17,28 +17,28 @@ export { BUSINESS_SPACES, USERS, CLIENTS }
 export const ACTIVITY_EVENTS: ActivityEvent[] = [
   {
     id: "activity-1",
-    businessSpaceId: "vins-motors",
+    businessSpaceId: "demo-motors",
     type: "LISTING_STATUS_CHANGED",
     description: "Mercedes-Benz GLE marked as Reserved for Jennifer Walsh",
     createdAt: "2026-05-18T14:00:00Z",
   },
   {
     id: "activity-2",
-    businessSpaceId: "vins-motors",
+    businessSpaceId: "demo-motors",
     type: "CLIENT_CREATED",
     description: "New client Amanda Foster added",
     createdAt: "2026-05-20T10:30:00Z",
   },
   {
     id: "activity-3",
-    businessSpaceId: "vins-motors",
+    businessSpaceId: "demo-motors",
     type: "LISTING_CREATED",
     description: "2022 Toyota RAV4 listing created",
     createdAt: "2026-05-01T08:00:00Z",
   },
   {
     id: "activity-4",
-    businessSpaceId: "vins-motors",
+    businessSpaceId: "demo-motors",
     type: "LISTING_STATUS_CHANGED",
     description: "2019 Audi A4 marked as Sold to David Kim",
     createdAt: "2026-05-15T16:45:00Z",

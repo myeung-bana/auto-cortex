@@ -15,7 +15,8 @@ import { archiveListingAction } from "@/lib/actions/listings"
 import { getDataProvider } from "@/lib/data"
 import { getSessionUser } from "@/lib/session"
 import { ROUTES } from "@/lib/constants/routes"
-import { formatPriceLabel, type ListingStatus } from "@autocore/utils"
+import { type ListingStatus } from "@autocore/utils"
+import { formatListingPrice } from "@/lib/format"
 import { getTaxonomyLabeler } from "@/lib/taxonomies/provider"
 import { ListingStatusBadge } from "@/components/listings/listing-status-badge"
 import { ListingSearch } from "@/components/listings/listing-search"
@@ -124,7 +125,7 @@ export default async function ListingsPage({
                 </div>
                 <div className="flex items-center justify-between">
                   <p className="text-sm font-medium">
-                    {formatPriceLabel(businessSpace.nature, listing.price)}
+                    {formatListingPrice(businessSpace.nature, listing.price)}
                   </p>
                   <TableRowActions
                     viewHref={ROUTES.listingDetail(listing.id)}
@@ -178,7 +179,7 @@ export default async function ListingsPage({
                   </TableCell>
                   <TableCell>{listing.year}</TableCell>
                   <TableCell>
-                    {formatPriceLabel(businessSpace.nature, listing.price)}
+                    {formatListingPrice(businessSpace.nature, listing.price)}
                   </TableCell>
                   <TableCell>
                     <ListingStatusBadge status={listing.status} />

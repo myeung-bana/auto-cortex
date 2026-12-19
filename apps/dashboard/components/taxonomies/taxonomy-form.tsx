@@ -4,6 +4,7 @@ import { useState } from "react"
 import { Button, Input, Label } from "@autocore/ui"
 import { toast } from "sonner"
 import type { TaxonomyConfig, TaxonomyField, TaxonomyInput } from "@/lib/taxonomies/types"
+import { instance } from "@/lib/instance"
 
 const FEATURE_CATEGORIES = ["safety", "comfort", "technology", "exterior"]
 
@@ -106,9 +107,9 @@ export function TaxonomyForm({
             }}
           />
         </div>
-        {has("nameZh") && (
+        {has("nameZh") && instance.locale.secondaryNames && (
           <div className="space-y-2">
-            <Label htmlFor="nameZh">Name (Traditional Chinese)</Label>
+            <Label htmlFor="nameZh">Name ({instance.locale.secondaryNames.label})</Label>
             <Input
               id="nameZh"
               value={values.nameZh ?? ""}
@@ -212,7 +213,7 @@ export function TaxonomyForm({
           <Label htmlFor="currency">Currency</Label>
           <Input
             id="currency"
-            value={values.currency ?? "HKD"}
+            value={values.currency ?? instance.money.currency}
             onChange={(event) => set("currency", event.target.value)}
           />
         </div>

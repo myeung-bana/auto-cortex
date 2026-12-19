@@ -2,10 +2,11 @@
 
 import { useState } from "react"
 import { Button, Input, Label } from "@autocore/ui"
-import { BUSINESS_NATURE_LABELS, type BusinessNature } from "@autocore/utils"
+import { BUSINESS_NATURE_LABELS, type BusinessNature, type SpaceSettings } from "@autocore/utils"
 import { toast } from "sonner"
 import { seatPackageOptions } from "@/lib/master/seat-packages"
 import type { ActionResult, OwnerCandidate } from "@/lib/master/types"
+import { instance } from "@/lib/instance"
 
 export interface SpaceFormValues {
   name: string
@@ -13,6 +14,8 @@ export interface SpaceFormValues {
   seatLimit: number
   ownerName: string
   ownerEmail: string
+  /** Existing settings (edit). disabledModules is edited here; other keys are kept as they are. */
+  settings?: SpaceSettings
 }
 
 interface SpaceFormProps {
@@ -20,6 +23,8 @@ interface SpaceFormProps {
   defaultValues?: Partial<SpaceFormValues>
   owners?: OwnerCandidate[]
   ownersError?: string | null
+  /** Modules that can be switched off for this space (edit only). */
+  moduleOptions?: { id: string; label: string }[]
   onSubmit: (values: SpaceFormValues) => Promise<ActionResult>
 }
 
@@ -48,17 +53,21 @@ export function SpaceForm({
   defaultValues,
   owners = [],
   ownersError = null,
+  moduleOptions = [],
   onSubmit,
 }: SpaceFormProps) {
   const [values, setValues] = useState<SpaceFormValues>({
     name: "",
-    nature: "SECOND_HAND_DEALER",
+    nature: instance.verticals[0],
     seatLimit: 5,
     ownerName: "",
     ownerEmail: "",
     ...defaultValues,
   })
   const [ownerId, setOwnerId] = useState("")
+  const [disabledModules, setDisabledModules] = useState<string[]>(
+    defaultValues?.settings?.disabledModules ?? []
+  )
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const packages = seatPackageOptions(mode === "edit" ? defaultValues?.seatLimit : undefined)
@@ -101,6 +110,7 @@ export function SpaceForm({
         seatLimit: Number(values.seatLimit),
         ownerName: values.ownerName.trim(),
         ownerEmail: values.ownerEmail.trim(),
+        ...(mode === "edit" && { settings: { ...values.settings, disabledModules } }),
       })
       if (result?.error) {
         setError(result.error)
@@ -138,11 +148,13 @@ export function SpaceForm({
             value={values.nature}
             onChange={(event) => set("nature", event.target.value as BusinessNature)}
           >
-            {Object.entries(BUSINESS_NATURE_LABELS).map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
+            {(Object.entries(BUSINESS_NATURE_LABELS) as [BusinessNature, string][])
+              .filter(([value]) => instance.verticals.includes(value) || value === values.nature)
+              .map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
           </select>
         </div>
         <div className="space-y-2">
@@ -219,6 +231,33 @@ export function SpaceForm({
             </div>
           )}
         </div>
+      )}
+
+      {mode === "edit" && moduleOptions.length > 0 && (
+        <fieldset className="space-y-2">
+          <legend className="text-sm font-medium">Modules</legend>
+          <p className="text-muted-foreground text-sm">
+            Untick a module to hide it from this space. Its pages return 404 for the space&apos;s users.
+          </p>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {moduleOptions.map((option) => (
+              <label key={option.id} className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  checked={!disabledModules.includes(option.id)}
+                  onChange={(event) =>
+                    setDisabledModules((current) =>
+                      event.target.checked
+                        ? current.filter((id) => id !== option.id)
+                        : [...current, option.id]
+                    )
+                  }
+                />
+                {option.label}
+              </label>
+            ))}
+          </div>
+        </fieldset>
       )}
 
       {error && <p className="text-destructive text-sm">{error}</p>}

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation"
 import { Building2, LayoutDashboard, ShieldCheck } from "lucide-react"
 import { cn } from "@autocore/ui"
 import { ROUTES } from "@/lib/constants/routes"
+import { instance } from "@/lib/instance"
 
 const MASTER_NAV = [
   { href: ROUTES.masterConsole, label: "Overview", icon: LayoutDashboard },
@@ -23,7 +24,7 @@ export function MasterSidebar() {
           </div>
           <div>
             <p className="text-sm font-semibold">Master Console</p>
-            <p className="text-muted-foreground text-xs">AutoCore platform</p>
+            <p className="text-muted-foreground text-xs">{instance.product.platformLabel}</p>
           </div>
         </div>
       </div>
