@@ -54,3 +54,7 @@ the mock layer when the Nhost backend is connected.
 | `yarn dev` | Start all apps via Turborepo |
 | `yarn dev:dashboard` | Start Business Space app on port 3000 |
 | `yarn build` | Build all packages |
+
+## Licence
+
+Proprietary. All rights reserved. Use is governed by [LICENSE](LICENSE) and the client agreement. `LICENSE` is currently a template: replace its bracketed fields and have it reviewed before relying on it.

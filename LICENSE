@@ -1,0 +1,49 @@
+AUTO CORTEX PROPRIETARY SOFTWARE LICENCE — TEMPLATE
+
+>>> DRAFT TEMPLATE. NOT LEGAL ADVICE. REPLACE EVERY [BRACKETED] FIELD AND HAVE
+>>> A LAWYER REVIEW THIS TEXT BEFORE IT IS RELIED ON OR SHOWN TO A CLIENT.
+
+Copyright (c) 2025–2026 [LICENSOR LEGAL NAME]. All rights reserved.
+
+1. Ownership
+   This software, including its source code, object code, database schema,
+   documentation and all copies and derivatives (together, the "Software"),
+   is the confidential and proprietary property of [LICENSOR LEGAL NAME]
+   ("Licensor"). The Software is licensed, not sold.
+
+2. No licence without agreement
+   No right to use, copy, modify, deploy, sublicense or distribute the
+   Software is granted except under a separate written licence agreement
+   signed by Licensor (a "Client Agreement"). Where a Client Agreement exists,
+   its terms govern and prevail over this notice.
+
+3. Restrictions
+   Unless a Client Agreement expressly allows it, you may not:
+   (a) copy, modify, adapt or create derivative works of the Software;
+   (b) sell, rent, lease, sublicense, distribute or disclose the Software to
+       any third party;
+   (c) reverse engineer, decompile or disassemble the Software;
+   (d) remove or alter any copyright or proprietary notice.
+
+4. Client customisations
+   Ownership of add-ons, configuration and other work created for a specific
+   client is set out in that client's Client Agreement. [DEFAULT POSITION TO
+   BE DECIDED: e.g. Licensor owns all add-ons and licenses them to the client.]
+
+5. Confidentiality
+   The Software contains trade secrets of Licensor. You must keep it
+   confidential and protect it with at least reasonable care.
+
+6. Third-party components
+   The Software includes open-source components that remain under their own
+   licences. Those licences apply to those components only.
+
+7. No warranty
+   EXCEPT AS STATED IN A CLIENT AGREEMENT, THE SOFTWARE IS PROVIDED "AS IS",
+   WITHOUT WARRANTY OF ANY KIND, AND LICENSOR IS NOT LIABLE FOR ANY CLAIM,
+   DAMAGES OR OTHER LIABILITY ARISING FROM ITS USE.
+
+8. Governing law
+   [GOVERNING LAW AND JURISDICTION, e.g. the laws of the Hong Kong SAR].
+
+Contact: [LICENSING CONTACT EMAIL]
