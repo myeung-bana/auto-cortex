@@ -1,0 +1,12 @@
+# Paths a client instance owns: the "wp-content" of Auto Cortex.
+# Everything not listed here is core: an instance repo never edits it, it only
+# merges a newer core tag. scripts/check-core-paths.sh enforces this, reading
+# this list from the core tag (so an instance cannot widen it).
+# Patterns are shell globs; * also matches "/".
+
+.autocortex/core-version
+INSTANCE.md
+apps/dashboard/instance.config.ts
+apps/dashboard/addons/*
+apps/dashboard/app/(workspace)/addons/*
+apps/dashboard/public/brand/*

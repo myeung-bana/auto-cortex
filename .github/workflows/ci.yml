@@ -12,6 +12,15 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  core-paths:
+    name: Core files unchanged
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # needs the core tag named in .autocortex/core-version
+      - run: scripts/check-core-paths.sh
+
   dashboard:
     name: Type-check and build
     runs-on: ubuntu-latest
