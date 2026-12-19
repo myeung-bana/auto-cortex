@@ -36,10 +36,12 @@ check() { # check <subject> <where> <allow-fixup>
 
 if [ "${1:-}" = "--range" ]; then
   range=${2:?usage: --range <from>..<to>}
+  # Read the log first so a bad range fails the check instead of passing silently.
+  log=$(git log --format='%h %s' "$range") || { echo "✗ cannot read commits in $range"; exit 1; }
   while IFS= read -r line; do
     [ -z "$line" ] && continue
     check "${line#* }" "${line%% *}" no
-  done < <(git log --format='%h %s' "$range")
+  done <<<"$log"
 else
   file=${1:?usage: check-commit-message.sh <message-file>}
   # First line that is not blank and not a git comment.
