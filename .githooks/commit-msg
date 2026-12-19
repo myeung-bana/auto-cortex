@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Rejects commit messages that break the rule. Turn on once per clone:
+#   git config core.hooksPath .githooks
+exec "$(git rev-parse --show-toplevel)/scripts/check-commit-message.sh" "$1"
