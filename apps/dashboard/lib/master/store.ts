@@ -166,6 +166,7 @@ export function updatePlatformSpace(id: string, input: SpaceInput) {
   space.name = input.name.trim()
   space.nature = input.nature
   space.seatLimit = input.seatLimit
+  if (input.settings !== undefined) space.settings = input.settings
   addPlatformEvent(store, "SPACE_UPDATED", id, `${space.name} was updated`)
   return { space }
 }

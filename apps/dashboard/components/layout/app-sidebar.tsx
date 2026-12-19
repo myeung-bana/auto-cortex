@@ -4,27 +4,41 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState } from "react"
 import {
+  BarChart3,
+  Calendar,
   Car,
   ChevronDown,
+  ClipboardList,
+  FileText,
   LayoutDashboard,
+  Puzzle,
+  Repeat,
   Settings,
   Tags,
   UserCog,
   Users,
+  Wrench,
   type LucideIcon,
 } from "lucide-react"
 import { cn } from "@autocore/ui"
-import { NAV_ITEMS, ROUTES } from "@/lib/constants/routes"
-import { TAXONOMY_CONFIGS } from "@/lib/taxonomies/registry"
-import type { User } from "@autocore/utils"
 import { instance } from "@/lib/instance"
+import type { WorkspaceModule } from "@/lib/modules/types"
 
-const ICON_MAP: Record<string, LucideIcon> = {
-  LayoutDashboard,
-  Users,
+/** Icons a module may name. Add-ons pick from these; unknown names fall back to Puzzle. */
+export const MODULE_ICONS: Record<string, LucideIcon> = {
+  BarChart3,
+  Calendar,
   Car,
-  UserCog,
+  ClipboardList,
+  FileText,
+  LayoutDashboard,
+  Puzzle,
+  Repeat,
   Settings,
+  Tags,
+  UserCog,
+  Users,
+  Wrench,
 }
 
 function itemClass(active: boolean) {
@@ -36,21 +50,53 @@ function itemClass(active: boolean) {
   )
 }
 
-export function AppSidebar({ user }: { user: User }) {
+function isActivePath(pathname: string, href: string) {
+  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`)
+}
+
+function ModuleLink({ module, pathname, className }: { module: WorkspaceModule; pathname: string; className?: string }) {
+  const Icon = MODULE_ICONS[module.icon] ?? Puzzle
+  return (
+    <Link href={module.href} className={cn(itemClass(isActivePath(pathname, module.href)), className)}>
+      <Icon className="h-4 w-4" />
+      {module.label}
+    </Link>
+  )
+}
+
+function ModuleGroup({ module, pathname }: { module: WorkspaceModule; pathname: string }) {
+  const Icon = MODULE_ICONS[module.icon] ?? Puzzle
+  const active = isActivePath(pathname, module.href)
+  const [open, setOpen] = useState(active)
+  return (
+    <div className="pt-2">
+      <button type="button" onClick={() => setOpen((value) => !value)} className={cn(itemClass(active), "w-full")}>
+        <Icon className="h-4 w-4" />
+        {module.label}
+        <ChevronDown className={cn("ml-auto h-4 w-4 transition-transform", open && "rotate-180")} />
+      </button>
+      {open && (
+        <div className="mt-1 space-y-1 pl-4">
+          {module.children?.map((child) => (
+            <Link
+              key={child.href}
+              href={child.href}
+              className={cn(itemClass(isActivePath(pathname, child.href)), "py-1.5")}
+            >
+              {child.label}
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+/** Sidebar for the Business Space app. `modules` is already filtered for this user and space. */
+export function AppSidebar({ modules }: { modules: WorkspaceModule[] }) {
   const pathname = usePathname()
-  const taxonomyActive = pathname.startsWith("/taxonomies")
-  const [taxonomiesOpen, setTaxonomiesOpen] = useState(taxonomyActive)
-  const primaryNav = NAV_ITEMS.filter((item) => {
-    if (item.href === ROUTES.settings) return false
-    if (
-      item.href === ROUTES.userManagement &&
-      user.role !== "BUSINESS_OWNER"
-    ) {
-      return false
-    }
-    return true
-  })
-  const settingsNav = NAV_ITEMS.find((item) => item.href === "/settings")
+  const main = modules.filter((m) => (m.placement ?? "main") === "main")
+  const footer = modules.filter((m) => m.placement === "footer")
 
   return (
     <aside className="bg-sidebar text-sidebar-foreground border-sidebar-border flex w-64 shrink-0 flex-col rounded-xl border">
@@ -69,68 +115,16 @@ export function AppSidebar({ user }: { user: User }) {
       </div>
 
       <nav className="flex-1 space-y-1 overflow-y-auto p-4">
-        {primaryNav.map((item) => {
-          const Icon = ICON_MAP[item.icon]
-          const isActive =
-            item.href === "/"
-              ? pathname === "/"
-              : pathname.startsWith(item.href)
-
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={itemClass(isActive)}
-            >
-              <Icon className="h-4 w-4" />
-              {item.label}
-            </Link>
+        {main.map((module) =>
+          module.children?.length ? (
+            <ModuleGroup key={module.id} module={module} pathname={pathname} />
+          ) : (
+            <ModuleLink key={module.id} module={module} pathname={pathname} />
           )
-        })}
-
-        <div className="pt-2">
-          <button
-            type="button"
-            onClick={() => setTaxonomiesOpen((open) => !open)}
-            className={cn(itemClass(taxonomyActive), "w-full")}
-          >
-            <Tags className="h-4 w-4" />
-            Taxonomies
-            <ChevronDown
-              className={cn(
-                "ml-auto h-4 w-4 transition-transform",
-                taxonomiesOpen && "rotate-180"
-              )}
-            />
-          </button>
-          {taxonomiesOpen && (
-            <div className="mt-1 space-y-1 pl-4">
-              {TAXONOMY_CONFIGS.map((item) => {
-                const href = `/taxonomies/${item.key}`
-                const isActive = pathname === href || pathname.startsWith(`${href}/`)
-                return (
-                  <Link
-                    key={item.key}
-                    href={href}
-                    className={cn(itemClass(isActive), "py-1.5")}
-                  >
-                    {item.label}
-                  </Link>
-                )
-              })}
-            </div>
-          )}
-        </div>
-
-        {settingsNav && (
-          <Link
-            href={settingsNav.href}
-            className={cn(itemClass(pathname.startsWith(settingsNav.href)), "mt-2")}
-          >
-            <Settings className="h-4 w-4" />
-            {settingsNav.label}
-          </Link>
         )}
+        {footer.map((module) => (
+          <ModuleLink key={module.id} module={module} pathname={pathname} className="mt-2" />
+        ))}
       </nav>
     </aside>
   )

@@ -10,6 +10,16 @@ export type VehicleCondition = "NEW" | "USED" | "CERTIFIED_PRE_OWNED"
 
 export type ListingStatus = "AVAILABLE" | "RESERVED" | "SOLD" | "RENTED"
 
+/** Per-space settings stored in business_spaces.settings (jsonb). Add-ons may add keys. */
+export interface SpaceSettings {
+  /** Module ids switched off for this space only. */
+  disabledModules?: string[]
+  [key: string]: unknown
+}
+
+/** Free-form extra fields on clients and listings (custom_fields jsonb), for add-ons and light customisation. */
+export type CustomFields = Record<string, unknown>
+
 export interface BusinessSpace {
   id: string
   name: string
@@ -18,6 +28,7 @@ export interface BusinessSpace {
   seatsUsed: number
   isActive: boolean
   createdAt: string
+  settings?: SpaceSettings
 }
 
 export interface User {
@@ -33,6 +44,7 @@ export interface User {
 export interface Client {
   id: string
   businessSpaceId: string
+  customFields?: CustomFields
   fullName: string
   email: string | null
   phone: string | null
@@ -64,6 +76,7 @@ export interface ListingMileage {
 export interface Listing {
   id: string
   businessSpaceId: string
+  customFields?: CustomFields
   slug: string
   title: string
   make: string

@@ -42,17 +42,21 @@ function expiresSoon(accessToken: string | undefined) {
 }
 
 export async function middleware(request: NextRequest) {
-  if (isMockMode()) return NextResponse.next()
+  // Server layouts cannot read the URL; the workspace layout uses this for module guards.
+  request.headers.set("x-pathname", request.nextUrl.pathname)
+  const next = () => NextResponse.next({ request: { headers: request.headers } })
+
+  if (isMockMode()) return next()
 
   const refreshToken = request.cookies.get(REFRESH_TOKEN_COOKIE)?.value
   const accessToken = request.cookies.get(ACCESS_TOKEN_COOKIE)?.value
-  if (!refreshToken || !expiresSoon(accessToken)) return NextResponse.next()
+  if (!refreshToken || !expiresSoon(accessToken)) return next()
 
   let session: NhostSession
   try {
     session = await refreshOnce(refreshToken)
   } catch {
-    return NextResponse.next()
+    return next()
   }
 
   const cookies = sessionCookies(session)
