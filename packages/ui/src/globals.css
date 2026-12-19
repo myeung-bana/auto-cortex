@@ -4,79 +4,89 @@
 
 @layer base {
   /*
-    Brand color is the hue 36.44 (Tangerine) on --primary, --ring,
-    --sidebar-primary, and --sidebar-ring, in both :root and .dark.
-    Change that hue in all eight places to rebrand. Do not re-run shadcn init.
+    Default look: the Citrus palette (shadcndesign.com/themes/citrus), adapted
+    for Tailwind 3. Do not re-run shadcn init or `shadcn add` a theme: copy
+    values in by hand.
+
+    Brand: lime oklch(0.841 0.238 128.85) on --primary, --ring, --chart-1 and
+    --sidebar-primary, with near-black text on it (--primary-foreground).
+    --primary-text is the brand colour for text and icons on the page
+    background: a darker lime in light mode so it stays readable on white.
+    A client instance changes the brand with theme.primaryHue in
+    instance.config.ts (see brandCss in lib/instance), not by editing this file.
   */
   :root {
-    --background: oklch(0.94 0 236.5);
-    --foreground: oklch(0.32 0 0);
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
     --card: oklch(1 0 0);
-    --card-foreground: oklch(0.32 0 0);
+    --card-foreground: oklch(0.145 0 0);
     --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.32 0 0);
-    --primary: oklch(0.64 0.17 36.44);
-    --primary-foreground: oklch(1 0 0);
-    --secondary: oklch(0.97 0 264.54);
-    --secondary-foreground: oklch(0.32 0 0);
-    --muted: oklch(0.96 0 0);
-    --muted-foreground: oklch(0.5 0 0);
-    --accent: oklch(0.91 0.02 243.82);
-    --accent-foreground: oklch(0.32 0 0);
-    --destructive: oklch(0.64 0.21 25.33);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.841 0.238 128.85);
+    --primary-foreground: oklch(0.145 0 0);
+    --primary-text: oklch(0.532 0.157 131.589);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.145 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.145 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
     --destructive-foreground: oklch(1 0 0);
-    --border: oklch(0.9 0 0);
-    --input: oklch(0.9 0 0);
-    --ring: oklch(0.64 0.17 36.44);
-    --chart-1: oklch(0.55 0.15 250);
-    --chart-2: oklch(0.64 0.17 36.44);
-    --chart-3: oklch(0.45 0.12 250);
-    --chart-4: oklch(0.38 0.08 250);
-    --chart-5: oklch(0.3 0.05 250);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.9 0 258.33);
-    --sidebar-foreground: oklch(0.32 0 0);
-    --sidebar-primary: oklch(0.64 0.17 36.44);
-    --sidebar-primary-foreground: oklch(1 0 0);
-    --sidebar-accent: oklch(0.91 0.02 243.82);
-    --sidebar-accent-foreground: oklch(0.32 0 0);
-    --sidebar-border: oklch(0.86 0 0);
-    --sidebar-ring: oklch(0.64 0.17 36.44);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.841 0.238 128.85);
+    --chart-1: oklch(0.768 0.233 130.85);
+    --chart-2: oklch(0.7 0.19 48);
+    --chart-3: oklch(0.63 0.23 304);
+    --chart-4: oklch(0.68 0.15 237);
+    --chart-5: oklch(0.66 0.21 354);
+    --radius: 0.5rem;
+    --sidebar: oklch(1 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    /* Citrus uses blue here; lime keeps the active nav item on brand. */
+    --sidebar-primary: oklch(0.841 0.238 128.85);
+    --sidebar-primary-foreground: oklch(0.145 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.145 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.439 0 0);
   }
 
   .dark {
-    --background: oklch(0.18 0.01 260);
-    --foreground: oklch(0.95 0 0);
-    --card: oklch(0.22 0.01 260);
-    --card-foreground: oklch(0.95 0 0);
-    --popover: oklch(0.22 0.01 260);
-    --popover-foreground: oklch(0.95 0 0);
-    --primary: oklch(0.64 0.17 36.44);
-    --primary-foreground: oklch(1 0 0);
-    --secondary: oklch(0.28 0.01 260);
-    --secondary-foreground: oklch(0.95 0 0);
-    --muted: oklch(0.28 0.01 260);
-    --muted-foreground: oklch(0.7 0 0);
-    --accent: oklch(0.3 0.02 243.82);
-    --accent-foreground: oklch(0.95 0 0);
-    --destructive: oklch(0.64 0.21 25.33);
-    --destructive-foreground: oklch(1 0 0);
-    --border: oklch(0.32 0.01 260);
-    --input: oklch(0.32 0.01 260);
-    --ring: oklch(0.64 0.17 36.44);
-    --chart-1: oklch(0.65 0.14 250);
-    --chart-2: oklch(0.64 0.17 36.44);
-    --chart-3: oklch(0.5 0.1 250);
-    --chart-4: oklch(0.42 0.08 250);
-    --chart-5: oklch(0.34 0.05 250);
-    --sidebar: oklch(0.2 0.01 258);
-    --sidebar-foreground: oklch(0.95 0 0);
-    --sidebar-primary: oklch(0.64 0.17 36.44);
-    --sidebar-primary-foreground: oklch(1 0 0);
-    --sidebar-accent: oklch(0.28 0.02 243.82);
-    --sidebar-accent-foreground: oklch(0.95 0 0);
-    --sidebar-border: oklch(0.32 0.01 260);
-    --sidebar-ring: oklch(0.64 0.17 36.44);
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.175 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.269 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.841 0.238 128.85);
+    --primary-foreground: oklch(0.205 0 0);
+    --primary-text: oklch(0.841 0.238 128.85);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.205 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --destructive-foreground: oklch(0.985 0 0);
+    --border: oklch(0.275 0 0);
+    --input: oklch(0.325 0 0);
+    --ring: oklch(0.841 0.238 128.85);
+    --chart-1: oklch(0.768 0.233 130.85);
+    --chart-2: oklch(0.7 0.19 48);
+    --chart-3: oklch(0.63 0.23 304);
+    --chart-4: oklch(0.68 0.15 237);
+    --chart-5: oklch(0.66 0.21 354);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.841 0.238 128.85);
+    --sidebar-primary-foreground: oklch(0.205 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(0.275 0 0);
+    --sidebar-ring: oklch(0.439 0 0);
   }
 
   * {

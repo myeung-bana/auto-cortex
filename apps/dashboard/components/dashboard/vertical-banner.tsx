@@ -14,9 +14,9 @@ export function VerticalBanner({ businessSpace }: VerticalBannerProps) {
     <div className="from-primary/5 to-primary/10 flex items-start gap-4 rounded-lg border bg-gradient-to-r p-4">
       <div className="bg-primary/10 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg">
         {isDealer ? (
-          <Car className="text-primary h-5 w-5" />
+          <Car className="text-primary-text h-5 w-5" />
         ) : (
-          <Sparkles className="text-primary h-5 w-5" />
+          <Sparkles className="text-primary-text h-5 w-5" />
         )}
       </div>
       <div>

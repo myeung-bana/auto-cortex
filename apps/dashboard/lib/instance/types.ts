@@ -20,8 +20,9 @@ export interface InstanceConfig {
   }
   theme: {
     /**
-     * OKLCH hue for the brand colour (buttons, focus rings, active sidebar item).
-     * null keeps the default in packages/ui/src/globals.css (36.44, tangerine).
+     * OKLCH hue for the brand colour (buttons, focus rings, active sidebar item,
+     * links). null keeps the default Citrus lime in packages/ui/src/globals.css.
+     * Examples: 36 orange, 130 lime, 250 blue, 300 purple.
      */
     primaryHue: number | null
   }

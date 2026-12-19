@@ -32,11 +32,25 @@ export function cookieName(suffix: string): string {
 export function brandCss(): string | null {
   const hue = instance.theme.primaryHue
   if (hue == null) return null
-  const brand = `oklch(0.64 0.17 ${hue})`
-  const vars = ["--primary", "--ring", "--chart-2", "--sidebar-primary", "--sidebar-ring"]
-    .map((name) => `${name}: ${brand};`)
-    .join(" ")
-  return `:root, .dark { ${vars} }`
+  // Same shape as the default lime: a light, vivid fill with near-black text on
+  // it, and a darker shade for text and icons on a white page.
+  const fill = `oklch(0.8 0.17 ${hue})`
+  const onFill = "oklch(0.145 0 0)"
+  const textOnLight = `oklch(0.52 0.15 ${hue})`
+  const shared = [
+    ["--primary", fill],
+    ["--ring", fill],
+    ["--chart-1", fill],
+    ["--sidebar-primary", fill],
+    ["--primary-foreground", onFill],
+    ["--sidebar-primary-foreground", onFill],
+  ]
+  // html:root / html.dark outrank the defaults in globals.css wherever the stylesheet loads.
+  const css = (pairs: string[][]) => pairs.map(([name, value]) => `${name}: ${value};`).join(" ")
+  return (
+    `html:root { ${css([...shared, ["--primary-text", textOnLight]])} } ` +
+    `html.dark { ${css([...shared, ["--primary-text", fill]])} }`
+  )
 }
 
 /** "Mileage (km)" style label for the configured distance unit. */
