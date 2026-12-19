@@ -154,7 +154,7 @@ export default async function ListingDetailPage({
             {linkedClient ? (
               <Link
                 href={ROUTES.clientDetail(linkedClient.id)}
-                className="text-primary font-medium hover:underline"
+                className="text-primary-text font-medium hover:underline"
               >
                 {linkedClient.fullName}
               </Link>

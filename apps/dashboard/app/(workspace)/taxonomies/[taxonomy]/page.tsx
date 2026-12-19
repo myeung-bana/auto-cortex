@@ -80,7 +80,7 @@ export default async function TaxonomyListPage({
                       {editable ? (
                         <Link
                           href={`/taxonomies/${config.key}/${record.id}/edit`}
-                          className="text-primary font-medium hover:underline"
+                          className="text-primary-text font-medium hover:underline"
                         >
                           {displayName(record)}
                         </Link>

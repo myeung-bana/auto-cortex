@@ -18,6 +18,8 @@ const preset: Partial<Config> = {
         primary: {
           DEFAULT: "var(--primary)",
           foreground: "var(--primary-foreground)",
+          /** Brand colour for text and icons on the page background. */
+          text: "var(--primary-text)",
         },
         secondary: {
           DEFAULT: "var(--secondary)",
@@ -55,6 +57,10 @@ const preset: Partial<Config> = {
           border: "var(--sidebar-border)",
           ring: "var(--sidebar-ring)",
         },
+      },
+      fontFamily: {
+        // Set by next/font in apps/dashboard/app/layout.tsx (DM Sans).
+        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       borderRadius: {
         lg: "var(--radius)",

@@ -167,7 +167,7 @@ export default async function ListingsPage({
                       <div>
                         <Link
                           href={ROUTES.listingDetail(listing.id)}
-                          className="text-primary font-medium hover:underline"
+                          className="text-primary-text font-medium hover:underline"
                         >
                           {listing.title}
                         </Link>

@@ -80,7 +80,7 @@ export default async function ClientsPage({ searchParams }: ClientsPageProps) {
                   <TableCell>
                     <Link
                       href={ROUTES.clientDetail(client.id)}
-                      className="text-primary font-medium hover:underline"
+                      className="text-primary-text font-medium hover:underline"
                     >
                       {client.fullName}
                     </Link>

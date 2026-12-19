@@ -40,6 +40,7 @@ export function UserMenu({ user, businessSpace }: UserMenuProps) {
       <DropdownMenuTrigger asChild>
         <Button
           variant="ghost"
+          aria-label={`Account menu for ${user.displayName}`}
           className="h-auto w-auto justify-start gap-3 px-2 py-2"
         >
           <Avatar className="h-8 w-8">
@@ -47,7 +48,7 @@ export function UserMenu({ user, businessSpace }: UserMenuProps) {
               {initials}
             </AvatarFallback>
           </Avatar>
-          <div className="text-left">
+          <div className="hidden text-left sm:block">
             <p className="text-sm font-medium">{user.displayName}</p>
             <p className="text-muted-foreground text-xs">
               {USER_ROLE_LABELS[user.role]}

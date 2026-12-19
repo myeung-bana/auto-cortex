@@ -3,7 +3,8 @@ import { redirect } from "next/navigation"
 import { Button } from "@autocore/ui"
 import { ROUTES } from "@/lib/constants/routes"
 import { signOutMaster } from "@/lib/actions/auth"
-import { getMasterSession, getSessionUser } from "@/lib/session"
+import { getMasterSession, getSessionUser, sidebarCollapsed } from "@/lib/session"
+import { AppShell } from "@/components/layout/app-shell"
 import { MasterSidebar } from "@/components/master/master-sidebar"
 import { ThemeSwitch } from "@/components/theme/theme-switch"
 
@@ -22,15 +23,16 @@ export default async function MasterConsoleLayout({
   }
 
   return (
-    <div className="bg-background flex min-h-screen gap-4 p-4">
-      <MasterSidebar />
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="bg-card flex items-center justify-between gap-4 rounded-xl border px-4 py-3">
-          <div>
-            <p className="text-sm font-semibold">Master Console</p>
-            <p className="text-muted-foreground text-xs">{admin.displayName}</p>
+    <AppShell
+      defaultCollapsed={await sidebarCollapsed()}
+      sidebar={<MasterSidebar />}
+      header={
+        <>
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold">Master Console</p>
+            <p className="text-muted-foreground truncate text-xs">{admin.displayName}</p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <ThemeSwitch />
             <form action={signOutMaster}>
               <Button type="submit" variant="outline" size="sm">
@@ -39,11 +41,10 @@ export default async function MasterConsoleLayout({
               </Button>
             </form>
           </div>
-        </header>
-        <main className="flex-1 overflow-auto">
-          <div className="mx-auto max-w-7xl p-4 md:p-6">{children}</div>
-        </main>
-      </div>
-    </div>
+        </>
+      }
+    >
+      {children}
+    </AppShell>
   )
 }

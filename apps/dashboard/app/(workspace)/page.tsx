@@ -71,33 +71,33 @@ export default async function DashboardPage() {
           title="Total Clients"
           value={stats.totalClients}
           description={`+${stats.newClientsLast30Days} in last 30 days`}
-          icon={<Users className="text-primary h-4 w-4" />}
+          icon={<Users className="text-primary-text h-4 w-4" />}
         />
         <StatCard
           title="Total Listings"
           value={stats.totalListings}
           description={`${stats.listingsByStatus.AVAILABLE} available`}
-          icon={<Car className="text-primary h-4 w-4" />}
+          icon={<Car className="text-primary-text h-4 w-4" />}
         />
         <StatCard
           title="Seats Used"
           value={formatSeatRatio(stats.seatsUsed, stats.seatLimit)}
           description="Team capacity"
-          icon={<TrendingUp className="text-primary h-4 w-4" />}
+          icon={<TrendingUp className="text-primary-text h-4 w-4" />}
         />
         {isDealer ? (
           <StatCard
             title="Sold This Month"
             value={stats.soldThisMonth ?? 0}
             description={`${stats.reservedCount ?? 0} reserved`}
-            icon={<DollarSign className="text-primary h-4 w-4" />}
+            icon={<DollarSign className="text-primary-text h-4 w-4" />}
           />
         ) : (
           <StatCard
             title="Revenue MTD"
             value={formatMoney(stats.revenueMtd)}
             description={`${stats.currentlyRented ?? 0} currently rented`}
-            icon={<DollarSign className="text-primary h-4 w-4" />}
+            icon={<DollarSign className="text-primary-text h-4 w-4" />}
           />
         )}
       </div>
