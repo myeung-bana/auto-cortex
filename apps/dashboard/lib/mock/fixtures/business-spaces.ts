@@ -2,8 +2,8 @@ import type { BusinessSpace } from "@autocore/utils"
 
 export const BUSINESS_SPACES: BusinessSpace[] = [
   {
-    id: "vins-motors",
-    name: "Vins Motors",
+    id: "demo-motors",
+    name: "Demo Motors",
     nature: "SECOND_HAND_DEALER",
     seatLimit: 5,
     seatsUsed: 3,

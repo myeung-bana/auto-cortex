@@ -34,8 +34,8 @@ Open [http://localhost:3000](http://localhost:3000) and sign in with a demo acco
 
 | Account | Business Space | Role |
 |---------|----------------|------|
-| Vincent Chen | Vins Motors (Dealer) | Business Owner |
-| Sarah Mitchell | Vins Motors (Dealer) | User |
+| David Chen | Demo Motors (Dealer) | Business Owner |
+| Sarah Mitchell | Demo Motors (Dealer) | User |
 | Elena Rodriguez | Prestige Rentals (Rental) | Business Owner |
 | Marcus Webb | Prestige Rentals (Rental) | User |
 
