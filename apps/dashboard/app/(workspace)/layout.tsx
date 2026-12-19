@@ -5,6 +5,7 @@ import { getDataProvider } from "@/lib/data"
 import { ROUTES } from "@/lib/constants/routes"
 import { canOpenPath, modulesFor } from "@/lib/modules"
 import { getMasterSession, getSessionClaims, getSessionUser } from "@/lib/session"
+import { AppShell } from "@/components/layout/app-shell"
 import { AppSidebar } from "@/components/layout/app-sidebar"
 import { UserMenu } from "@/components/layout/user-menu"
 import { ThemeSwitch } from "@/components/theme/theme-switch"
@@ -33,10 +34,10 @@ export default async function WorkspaceLayout({
   const modules = modulesFor(user, businessSpace)
 
   return (
-    <div className="bg-background flex min-h-screen gap-4 p-4">
-      <AppSidebar modules={modules} />
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="bg-card flex items-center justify-between gap-4 rounded-xl border px-4 py-3">
+    <AppShell
+      sidebar={<AppSidebar modules={modules} />}
+      header={
+        <>
           <div>
             <p className="text-sm font-semibold">{businessSpace.name}</p>
             <p className="text-muted-foreground text-xs">
@@ -47,11 +48,10 @@ export default async function WorkspaceLayout({
             <ThemeSwitch />
             <UserMenu user={user} businessSpace={businessSpace} />
           </div>
-        </header>
-        <main className="flex-1 overflow-auto">
-          <div className="mx-auto max-w-7xl p-4 md:p-6">{children}</div>
-        </main>
-      </div>
-    </div>
+        </>
+      }
+    >
+      {children}
+    </AppShell>
   )
 }

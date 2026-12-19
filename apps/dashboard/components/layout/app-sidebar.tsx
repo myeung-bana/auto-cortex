@@ -99,7 +99,7 @@ export function AppSidebar({ modules }: { modules: WorkspaceModule[] }) {
   const footer = modules.filter((m) => m.placement === "footer")
 
   return (
-    <aside className="bg-sidebar text-sidebar-foreground border-sidebar-border flex w-64 shrink-0 flex-col rounded-xl border">
+    <aside className="bg-sidebar text-sidebar-foreground border-sidebar-border flex min-h-0 w-64 shrink-0 flex-col overflow-hidden rounded-xl border">
       <div className="border-sidebar-border border-b p-4">
         <div className="flex items-center gap-2">
           {instance.product.logoUrl ? (

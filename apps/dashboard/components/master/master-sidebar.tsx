@@ -16,7 +16,7 @@ export function MasterSidebar() {
   const pathname = usePathname()
 
   return (
-    <aside className="bg-sidebar text-sidebar-foreground border-sidebar-border flex w-64 shrink-0 flex-col rounded-xl border">
+    <aside className="bg-sidebar text-sidebar-foreground border-sidebar-border flex min-h-0 w-64 shrink-0 flex-col overflow-hidden rounded-xl border">
       <div className="border-sidebar-border border-b p-4">
         <div className="flex items-center gap-2">
           <div className="bg-sidebar-primary text-sidebar-primary-foreground flex h-8 w-8 items-center justify-center rounded-lg">
@@ -29,7 +29,7 @@ export function MasterSidebar() {
         </div>
       </div>
 
-      <nav className="flex-1 space-y-1 p-4">
+      <nav className="flex-1 space-y-1 overflow-y-auto p-4">
         {MASTER_NAV.map((item) => {
           const isActive =
             item.href === ROUTES.masterConsole
