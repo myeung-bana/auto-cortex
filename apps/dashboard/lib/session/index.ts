@@ -1,10 +1,12 @@
 import "server-only"
 import { cache } from "react"
+import { cookies } from "next/headers"
 import { createRemoteJWKSet, jwtVerify } from "jose"
 import type { User } from "@autocore/utils"
 import { platformApi } from "../api/platform"
 import { workspaceApi } from "../api/workspace"
 import { isMockMode, nhostConfig } from "../config"
+import { cookieName } from "../instance"
 import { getMasterSession as getMockMasterSession } from "../master/session"
 import type { MasterSession } from "../master/types"
 import { getSessionUser as getMockSessionUser } from "./mock-session"
@@ -65,3 +67,8 @@ export const getMasterSession = cache(async (): Promise<MasterSession | null> =>
     return null
   }
 })
+
+/** Whether the user last left the desktop sidebar collapsed (cookie set by the sidebar toggle). */
+export async function sidebarCollapsed(): Promise<boolean> {
+  return (await cookies()).get(cookieName("sidebar"))?.value === "collapsed"
+}

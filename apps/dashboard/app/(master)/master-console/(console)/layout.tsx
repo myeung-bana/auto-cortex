@@ -3,7 +3,7 @@ import { redirect } from "next/navigation"
 import { Button } from "@autocore/ui"
 import { ROUTES } from "@/lib/constants/routes"
 import { signOutMaster } from "@/lib/actions/auth"
-import { getMasterSession, getSessionUser } from "@/lib/session"
+import { getMasterSession, getSessionUser, sidebarCollapsed } from "@/lib/session"
 import { AppShell } from "@/components/layout/app-shell"
 import { MasterSidebar } from "@/components/master/master-sidebar"
 import { ThemeSwitch } from "@/components/theme/theme-switch"
@@ -24,14 +24,15 @@ export default async function MasterConsoleLayout({
 
   return (
     <AppShell
+      defaultCollapsed={await sidebarCollapsed()}
       sidebar={<MasterSidebar />}
       header={
         <>
-          <div>
-            <p className="text-sm font-semibold">Master Console</p>
-            <p className="text-muted-foreground text-xs">{admin.displayName}</p>
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold">Master Console</p>
+            <p className="text-muted-foreground truncate text-xs">{admin.displayName}</p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <ThemeSwitch />
             <form action={signOutMaster}>
               <Button type="submit" variant="outline" size="sm">
