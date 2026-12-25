@@ -105,6 +105,33 @@ export interface Listing {
   updatedAt: string
 }
 
+/** An image in a space's Media Library, stored once and reused by reference. */
+export interface MediaAsset {
+  id: string
+  businessSpaceId: string
+  storageFileId: string
+  /** Public address of the full-size image. */
+  url: string
+  /** Folder and file name: {space}/images/{year}/{month}/{file}. */
+  path: string
+  title: string
+  altText: string | null
+  mimeType: string
+  sizeBytes: number
+  width: number | null
+  height: number | null
+  createdById: string | null
+  createdAt: string
+  updatedAt: string
+}
+
+/** A record that shows a Media Library image. */
+export interface MediaUsage {
+  type: "listing" | "make"
+  id: string
+  label: string
+}
+
 export interface ActivityEvent {
   id: string
   businessSpaceId: string

@@ -29,6 +29,7 @@ auto-cortex/
 │   │   ├── instance/             # reads and checks instance.config.ts
 │   │   ├── modules/              # module registry: core modules + add-ons → sidebar and route guard
 │   │   ├── session/, master/     # cookies and sessions for each portal
+│   │   ├── media/                 # Media Library helpers: types, limits, resize before upload
 │   │   └── taxonomies/, format.ts, constants/
 │   ├── middleware.ts             # refreshes the Nhost session; passes the path to the route guard
 │   └── scripts/export-nhost-seeds.ts   # writes the backend's demo seed and catalogue migration
@@ -136,7 +137,30 @@ CI (`.github/workflows/ci.yml`) runs the core-path guard, the type-check and a p
 
 ## Branches and versions
 
-Work happens on `dev`. `main` is production and only moves at a release, which is merged from `dev` and tagged `vX.Y.Z`. Commit messages follow Conventional Commits. Instances pin a core tag, never a branch.
+Work happens on `dev`. `main` is production and only moves at a release, which is merged from `dev` and tagged `vX.Y.Z`. Instances pin a core tag, never a branch.
+
+### Commit messages
+
+Every commit uses `<type>(<scope>): <summary>`, where the type is one of:
+
+| Type | Use it for |
+|---|---|
+| `feat` | a new feature |
+| `fix` | a bug fix |
+| `refactor` | restructured code with the same behaviour |
+| `perf` | a performance improvement |
+| `docs` | documentation only |
+| `style` | formatting or whitespace only |
+| `test` | adding or updating tests |
+| `chore` | maintenance, build tools, CI or dependencies |
+
+Examples: `feat(listings): add bulk archive`, `fix(auth): keep session after refresh`, `docs: update setup steps`. A `!` before the colon marks a breaking change.
+
+`scripts/check-commit-message.sh` enforces this. CI runs it on every push and pull request. Turn on the local hook once per clone so a bad message is caught before the commit is made:
+
+```bash
+git config core.hooksPath .githooks
+```
 
 ## Licence
 

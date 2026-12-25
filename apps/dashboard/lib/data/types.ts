@@ -8,6 +8,8 @@ import type {
   ListingImage,
   ListingMoney,
   ListingStatus,
+  MediaAsset,
+  MediaUsage,
   User,
 } from "@autocore/utils"
 
@@ -37,6 +39,30 @@ export interface ListingPatch {
   seats?: number | null
   doors?: number | null
   features?: string[]
+}
+
+export interface MediaFilters {
+  search?: string
+  limit?: number
+  offset?: number
+}
+
+export interface MediaPage {
+  items: MediaAsset[]
+  total: number
+}
+
+export interface MediaUpload {
+  fileName: string
+  mimeType: string
+  bytes: Buffer
+  width: number | null
+  height: number | null
+}
+
+export interface MediaPatch {
+  title?: string
+  altText?: string
 }
 
 export interface DashboardStats {
@@ -96,6 +122,12 @@ export interface DataProvider {
     patch: ListingPatch
   ): Promise<Listing | null>
   archiveListing(businessSpaceId: string, listingId: string): Promise<boolean>
+  getMedia(businessSpaceId: string, filters?: MediaFilters): Promise<MediaPage>
+  getMediaUsage(businessSpaceId: string, assetId: string): Promise<MediaUsage[]>
+  uploadMedia(businessSpaceId: string, userId: string, upload: MediaUpload): Promise<MediaAsset>
+  updateMedia(businessSpaceId: string, assetId: string, patch: MediaPatch): Promise<MediaAsset>
+  /** Refuses (ApiError 409) while an active listing or make still shows the image. */
+  deleteMedia(businessSpaceId: string, assetId: string): Promise<void>
   getActivityEvents(
     businessSpaceId: string,
     limit?: number

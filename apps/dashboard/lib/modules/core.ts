@@ -7,6 +7,7 @@ export const CORE_MODULES: WorkspaceModule[] = [
   { id: "dashboard", label: "Dashboard", href: ROUTES.dashboard, icon: "LayoutDashboard", order: 0 },
   { id: "clients", label: "Clients", href: ROUTES.clients, icon: "Users", order: 10 },
   { id: "listings", label: "Listings", href: ROUTES.listings, icon: "Car", order: 20 },
+  { id: "media", label: "Media Library", href: ROUTES.media, icon: "Images", order: 25 },
   {
     id: "user-management",
     label: "User Management",

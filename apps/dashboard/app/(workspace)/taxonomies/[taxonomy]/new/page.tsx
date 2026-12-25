@@ -4,6 +4,7 @@ import { Button, Card, CardContent, CardHeader, CardTitle, PageHeader } from "@a
 import { ArrowLeft } from "lucide-react"
 import { getTaxonomyConfig } from "@/lib/taxonomies/registry"
 import { TaxonomyForm } from "@/components/taxonomies/taxonomy-form"
+import { mediaLibraryEnabled } from "@/lib/media/enabled"
 import { saveTaxonomyAction } from "@/lib/actions/taxonomies"
 
 interface NewTaxonomyPageProps {
@@ -38,6 +39,7 @@ export default async function NewTaxonomyPage({ params }: NewTaxonomyPageProps) 
             config={config}
             onSubmit={saveTaxonomyAction.bind(null, config.key)}
             submitLabel="Create"
+            mediaLibrary={await mediaLibraryEnabled()}
           />
         </CardContent>
       </Card>

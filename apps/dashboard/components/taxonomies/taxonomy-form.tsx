@@ -5,6 +5,7 @@ import { Button, Input, Label } from "@autocore/ui"
 import { toast } from "sonner"
 import type { TaxonomyConfig, TaxonomyField, TaxonomyInput } from "@/lib/taxonomies/types"
 import { instance } from "@/lib/instance"
+import { MediaPicker } from "@/components/media/media-picker"
 
 const FEATURE_CATEGORIES = ["safety", "comfort", "technology", "exterior"]
 
@@ -12,6 +13,8 @@ interface TaxonomyFormProps {
   config: TaxonomyConfig
   defaultValues?: Partial<TaxonomyInput>
   onSubmit: (values: TaxonomyInput) => Promise<{ error?: string } | void>
+  /** False when the Media Library is switched off for this space. */
+  mediaLibrary: boolean
   submitLabel: string
 }
 
@@ -37,6 +40,7 @@ export function TaxonomyForm({
   defaultValues,
   onSubmit,
   submitLabel,
+  mediaLibrary,
 }: TaxonomyFormProps) {
   const [values, setValues] = useState<TaxonomyInput>({
     nameEn: "",
@@ -158,6 +162,12 @@ export function TaxonomyForm({
             value={values.logoUrl ?? ""}
             onChange={(event) => set("logoUrl", event.target.value)}
           />
+          {mediaLibrary && (
+            <MediaPicker
+              label="Choose from Media Library"
+              onSelect={([asset]) => set("logoUrl", asset.url)}
+            />
+          )}
         </div>
       )}
 

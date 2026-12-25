@@ -7,6 +7,8 @@ import type {
   CreateClientInput,
   CreateListingInput,
   Listing,
+  MediaAsset,
+  MediaUsage,
   User,
 } from "@autocore/utils"
 import type {
@@ -14,6 +16,10 @@ import type {
   DashboardStats,
   ListingFilters,
   ListingPatch,
+  MediaFilters,
+  MediaPage,
+  MediaPatch,
+  MediaUpload,
 } from "../data/types"
 import type { TaxonomyInput, TaxonomyKey, TaxonomyRecord } from "../taxonomies/types"
 import { callFunction } from "./http"
@@ -62,6 +68,19 @@ export const workspaceApi = {
     patch: (id: string, patch: ListingPatch) =>
       callFunction<Listing | null>("workspace-listings", "patch", { id, patch }),
     archive: (id: string) => callFunction<boolean>("workspace-listings", "archive", { id }),
+  },
+
+  media: {
+    list: (filters: MediaFilters = {}) =>
+      callFunction<MediaPage>("workspace-media", "list", { filters }),
+    usage: (id: string) => callFunction<MediaUsage[]>("workspace-media", "usage", { id }),
+    upload: ({ fileName, bytes, width, height }: MediaUpload) =>
+      callFunction<MediaAsset>("workspace-media", "upload", {
+        input: { fileName, data: bytes.toString("base64"), width, height },
+      }),
+    update: (id: string, input: MediaPatch) =>
+      callFunction<MediaAsset>("workspace-media", "update", { id, input }),
+    remove: (id: string) => callFunction<boolean>("workspace-media", "delete", { id }),
   },
 
   taxonomies: {

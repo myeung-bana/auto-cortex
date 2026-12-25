@@ -6,6 +6,8 @@ import type {
   CreateListingInput,
   Listing,
   ListingStatus,
+  MediaAsset,
+  MediaUsage,
   User,
 } from "@autocore/utils"
 import type {
@@ -20,7 +22,10 @@ import {
   getMemoryStore,
   type MemoryStore,
 } from "./memory-store"
+import { randomUUID } from "node:crypto"
+import { ApiError } from "../api/errors"
 import { instance } from "../instance"
+import { MEDIA_TYPES } from "../media/shared"
 
 function matchesSearch(value: string | null | undefined, search: string): boolean {
   if (!value) return false
@@ -48,6 +53,34 @@ function addActivity(
     description,
     createdAt: new Date().toISOString(),
   })
+}
+
+function findMedia(store: MemoryStore, businessSpaceId: string, assetId: string): MediaAsset {
+  const asset = store.mediaAssets.find(
+    (item) => item.businessSpaceId === businessSpaceId && item.id === assetId
+  )
+  if (!asset) throw new ApiError(404, "Image not found")
+  return asset
+}
+
+function mediaUsage(store: MemoryStore, asset: MediaAsset): MediaUsage[] {
+  const listings = store.listings.filter(
+    (l) =>
+      l.businessSpaceId === asset.businessSpaceId &&
+      !l.isArchived &&
+      l.images.some((image) => image.storageFileId === asset.storageFileId)
+  )
+  const makes = store.taxonomies.makes.filter(
+    (make) => make.kind === "named" && make.logoUrl === asset.url
+  )
+  return [
+    ...listings.map((l) => ({ type: "listing" as const, id: l.id, label: l.title })),
+    ...makes.map((make) => ({
+      type: "make" as const,
+      id: make.id,
+      label: make.kind === "named" ? make.name.en : make.id,
+    })),
+  ]
 }
 
 export const mockProvider: DataProvider = {
@@ -358,6 +391,80 @@ export const mockProvider: DataProvider = {
     listing.isArchived = true
     listing.updatedAt = new Date().toISOString()
     return true
+  },
+
+  async getMedia(businessSpaceId, { search = "", limit = 40, offset = 0 } = {}) {
+    const query = search.trim()
+    const items = getMemoryStore().mediaAssets.filter(
+      (asset) =>
+        asset.businessSpaceId === businessSpaceId &&
+        (!query || [asset.title, asset.altText, asset.path].some((v) => matchesSearch(v, query)))
+    )
+    return { items: items.slice(offset, offset + limit), total: items.length }
+  },
+
+  async getMediaUsage(businessSpaceId, assetId) {
+    const store = getMemoryStore()
+    return mediaUsage(store, findMedia(store, businessSpaceId, assetId))
+  },
+
+  async uploadMedia(businessSpaceId, userId, upload) {
+    const store = getMemoryStore()
+    const extension = MEDIA_TYPES[upload.mimeType]
+    if (!extension) throw new ApiError(400, "Upload a JPEG, PNG, WebP, GIF or AVIF image")
+    const space = store.businessSpaces.find((s) => s.id === businessSpaceId)
+    const now = new Date()
+    const name = upload.fileName.replace(/\.[^./\\]+$/, "")
+    const base = slugify(name) || "image"
+    const folder = `${slugify(space?.name ?? "") || businessSpaceId}/images/${now.toISOString().slice(0, 7).replace("-", "/")}`
+    let path = `${folder}/${base}.${extension}`
+    for (let n = 1; store.mediaAssets.some((asset) => asset.path === path); n++) {
+      path = `${folder}/${base}-${n}.${extension}`
+    }
+
+    const storageFileId = randomUUID()
+    store.mediaFiles.set(storageFileId, { bytes: upload.bytes, mimeType: upload.mimeType })
+    const asset: MediaAsset = {
+      id: randomUUID(),
+      businessSpaceId,
+      storageFileId,
+      url: `/api/mock-media/${storageFileId}`,
+      path,
+      title: name.trim() || base,
+      altText: null,
+      mimeType: upload.mimeType,
+      sizeBytes: upload.bytes.length,
+      width: upload.width,
+      height: upload.height,
+      createdById: userId,
+      createdAt: now.toISOString(),
+      updatedAt: now.toISOString(),
+    }
+    store.mediaAssets.unshift(asset)
+    return asset
+  },
+
+  async updateMedia(businessSpaceId, assetId, patch) {
+    const asset = findMedia(getMemoryStore(), businessSpaceId, assetId)
+    if (patch.title !== undefined) {
+      if (!patch.title.trim()) throw new ApiError(400, "Title is required")
+      asset.title = patch.title.trim()
+    }
+    if (patch.altText !== undefined) asset.altText = patch.altText.trim() || null
+    asset.updatedAt = new Date().toISOString()
+    return asset
+  },
+
+  async deleteMedia(businessSpaceId, assetId) {
+    const store = getMemoryStore()
+    const asset = findMedia(store, businessSpaceId, assetId)
+    const [first, ...rest] = mediaUsage(store, asset)
+    if (first) {
+      const more = rest.length ? ` and ${rest.length} more` : ""
+      throw new ApiError(409, `This image is in use by ${first.label}${more}. Remove it there first.`)
+    }
+    store.mediaAssets = store.mediaAssets.filter((item) => item !== asset)
+    store.mediaFiles.delete(asset.storageFileId)
   },
 
   async getActivityEvents(businessSpaceId, limit = 10) {

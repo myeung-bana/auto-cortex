@@ -16,6 +16,7 @@ export const ROUTES = {
     id: string,
     section: "gallery" | "pricing" | "details" | "features"
   ) => `/listings/${id}/edit/${section}`,
+  media: "/media",
   settings: "/settings",
   userManagement: "/user-management",
   masterConsole: "/master-console",
