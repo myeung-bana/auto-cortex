@@ -3,15 +3,20 @@
 import { useState } from "react"
 import { Button, Input, Label } from "@autocore/ui"
 import { toast } from "sonner"
-import type { ListingImage } from "@autocore/utils"
+import type { ListingImage, MediaAsset } from "@autocore/utils"
+import { MediaPicker } from "@/components/media/media-picker"
 import { saveListingGalleryAction } from "@/lib/actions/listings"
+import { mediaThumbUrl } from "@/lib/media/shared"
 
 export function GalleryEditor({
   listingId,
   images,
+  mediaLibrary,
 }: {
   listingId: string
   images: ListingImage[]
+  /** False when the Media Library is switched off for this space. */
+  mediaLibrary: boolean
 }) {
   const [items, setItems] = useState(images)
   const [url, setUrl] = useState("")
@@ -33,6 +38,21 @@ export function GalleryEditor({
         next[0] = { ...next[0], isCover: true }
       }
       return next.map((image, imageIndex) => ({ ...image, position: imageIndex }))
+    })
+  }
+
+  function addFromLibrary(assets: MediaAsset[]) {
+    setItems((current) => {
+      const used = new Set(current.map((image) => image.storageFileId))
+      const added = assets
+        .filter((asset) => !used.has(asset.storageFileId))
+        .map((asset, index) => ({
+          position: current.length + index,
+          isCover: current.length === 0 && index === 0,
+          storageFileId: asset.storageFileId,
+          sourceUrl: asset.url,
+        }))
+      return [...current, ...added]
     })
   }
 
@@ -76,7 +96,7 @@ export function GalleryEditor({
             <div key={`${image.sourceUrl}-${index}`} className="bg-muted overflow-hidden rounded-lg border">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={image.sourceUrl}
+                src={mediaThumbUrl(image.sourceUrl, 600)}
                 alt=""
                 className="h-40 w-full object-cover"
               />
@@ -100,9 +120,13 @@ export function GalleryEditor({
         </div>
       )}
 
+      {mediaLibrary && (
+        <MediaPicker label="Add from Media Library" multiple onSelect={addFromLibrary} />
+      )}
+
       <div className="flex flex-col gap-2 sm:flex-row">
         <div className="flex-1 space-y-2">
-          <Label htmlFor="image-url">Image URL</Label>
+          <Label htmlFor="image-url">{mediaLibrary ? "Or add by URL" : "Image URL"}</Label>
           <Input
             id="image-url"
             placeholder="https://"

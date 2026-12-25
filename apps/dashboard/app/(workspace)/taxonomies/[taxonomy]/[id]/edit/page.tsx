@@ -6,6 +6,7 @@ import { getTaxonomyConfig } from "@/lib/taxonomies/registry"
 import { getSessionUser } from "@/lib/session"
 import { getTaxonomyRecord } from "@/lib/taxonomies/provider"
 import { TaxonomyForm } from "@/components/taxonomies/taxonomy-form"
+import { mediaLibraryEnabled } from "@/lib/media/enabled"
 import { updateTaxonomyAction } from "@/lib/actions/taxonomies"
 import type { TaxonomyInput, TaxonomyRecord } from "@/lib/taxonomies/types"
 
@@ -47,6 +48,7 @@ export default async function EditTaxonomyPage({
             defaultValues={toInput(record)}
             onSubmit={updateTaxonomyAction.bind(null, config.key, id)}
             submitLabel="Save changes"
+            mediaLibrary={await mediaLibraryEnabled()}
           />
         </CardContent>
       </Card>

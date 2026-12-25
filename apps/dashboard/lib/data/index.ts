@@ -8,4 +8,4 @@ export function getDataProvider(): DataProvider {
   return isMockMode() ? mockProvider : nhostProvider
 }
 
-export type { DataProvider, DashboardStats, ClientFilters, ListingFilters } from "./types"
+export type { DataProvider, DashboardStats, ClientFilters, ListingFilters, MediaPage } from "./types"

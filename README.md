@@ -29,6 +29,7 @@ auto-cortex/
 │   │   ├── instance/             # reads and checks instance.config.ts
 │   │   ├── modules/              # module registry: core modules + add-ons → sidebar and route guard
 │   │   ├── session/, master/     # cookies and sessions for each portal
+│   │   ├── media/                 # Media Library helpers: types, limits, resize before upload
 │   │   └── taxonomies/, format.ts, constants/
 │   ├── middleware.ts             # refreshes the Nhost session; passes the path to the route guard
 │   └── scripts/export-nhost-seeds.ts   # writes the backend's demo seed and catalogue migration

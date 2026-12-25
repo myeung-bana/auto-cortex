@@ -55,6 +55,15 @@ export function modulesFor(
   )
 }
 
+/** Whether a module is on for this user in this space, for features that link into it. */
+export function hasModule(
+  id: string,
+  user: Pick<User, "role">,
+  space?: Pick<BusinessSpace, "settings"> | null
+): boolean {
+  return modulesFor(user, space).some((m) => m.id === id)
+}
+
 /** The module a path belongs to (longest matching href), or null for paths no module owns. */
 export function moduleForPath(pathname: string): WorkspaceModule | null {
   let match: WorkspaceModule | null = null
@@ -74,5 +83,5 @@ export function canOpenPath(
 ): boolean {
   const owner = moduleForPath(pathname)
   if (!owner) return true
-  return modulesFor(user, space).some((m) => m.id === owner.id)
+  return hasModule(owner.id, user, space)
 }

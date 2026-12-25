@@ -1,4 +1,4 @@
-import type { ActivityEvent, Listing } from "@autocore/utils"
+import type { ActivityEvent, Listing, MediaAsset } from "@autocore/utils"
 import {
   ACTIVITY_EVENTS,
   BUSINESS_SPACES,
@@ -36,6 +36,9 @@ export class MemoryStore {
   clients = clone(CLIENTS)
   listings: Listing[] = clone(LISTINGS)
   activityEvents: ActivityEvent[] = clone(ACTIVITY_EVENTS)
+  mediaAssets: MediaAsset[] = []
+  /** Uploaded bytes by storageFileId, served by /api/mock-media in mock mode. */
+  mediaFiles = new Map<string, { bytes: Buffer; mimeType: string }>()
   platformEvents: PlatformEvent[] = BUSINESS_SPACES.map((space) => ({
     id: `platform-${space.id}`,
     type: "SPACE_CREATED",

@@ -25,6 +25,14 @@ export const nhostProvider: DataProvider = {
   patchListing: (_space, listingId, patch) => workspaceApi.listings.patch(listingId, patch),
   archiveListing: (_space, listingId) => workspaceApi.listings.archive(listingId),
 
+  getMedia: (_space, filters) => workspaceApi.media.list(filters),
+  getMediaUsage: (_space, assetId) => workspaceApi.media.usage(assetId),
+  uploadMedia: (_space, _userId, upload) => workspaceApi.media.upload(upload),
+  updateMedia: (_space, assetId, patch) => workspaceApi.media.update(assetId, patch),
+  async deleteMedia(_space, assetId) {
+    await workspaceApi.media.remove(assetId)
+  },
+
   getActivityEvents: (_space, limit) => workspaceApi.dashboard.activity(limit),
   getDashboardStats: () => workspaceApi.dashboard.stats(),
 }
