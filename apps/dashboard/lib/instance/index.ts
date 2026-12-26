@@ -25,6 +25,11 @@ export function cookieName(suffix: string): string {
   return `${instance.cookiePrefix}-${suffix}`
 }
 
+/** URL of an app icon, from the instance's own folder when it has one. */
+export function appIcon(file: string): string {
+  return `${(instance.product.appIconsPath ?? "/icons").replace(/\/+$/, "")}/${file}`
+}
+
 /**
  * CSS that overrides the brand hue from packages/ui/src/globals.css.
  * Unlayered, so it wins over the @layer base defaults. null when the default hue is kept.

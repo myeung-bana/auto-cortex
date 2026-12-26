@@ -10,10 +10,12 @@ import type {
   MediaAsset,
   MediaUsage,
   User,
+  GeneralSettingsInput,
 } from "@autocore/utils"
 import type {
   ClientFilters,
   DashboardStats,
+  EmailSettings,
   ListingFilters,
   ListingPatch,
   MediaFilters,
@@ -30,6 +32,14 @@ export const workspaceApi = {
     get: cache(() =>
       callFunction<{ space: BusinessSpace | null; me: User | null }>("workspace-space", "get")
     ),
+    update: (input: GeneralSettingsInput) =>
+      callFunction<BusinessSpace>("workspace-space", "update", { input }),
+  },
+
+  email: {
+    get: () => callFunction<EmailSettings>("workspace-email", "get"),
+    sendTest: (to: string) =>
+      callFunction<{ to: string }>("workspace-email", "sendTest", { input: { to } }),
   },
 
   dashboard: {

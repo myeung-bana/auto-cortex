@@ -14,7 +14,7 @@ import { ConfirmAction } from "@/components/actions/confirm-action"
 import { getDataProvider } from "@/lib/data"
 import { getSessionUser } from "@/lib/session"
 import { ROUTES } from "@/lib/constants/routes"
-import { formatDateTime } from "@/lib/format"
+import { SpaceTime } from "@/components/settings/space-time"
 import { archiveClientAction } from "@/lib/actions/clients"
 
 interface ClientDetailPageProps {
@@ -80,8 +80,8 @@ export default async function ClientDetailPage({
             <CardTitle className="text-lg">Record Details</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <DetailRow label="Created" value={formatDateTime(client.createdAt)} />
-            <DetailRow label="Updated" value={formatDateTime(client.updatedAt)} />
+            <DetailRow label="Created" value={<SpaceTime value={client.createdAt} format="datetime" />} />
+            <DetailRow label="Updated" value={<SpaceTime value={client.updatedAt} format="datetime" />} />
           </CardContent>
         </Card>
       </div>
@@ -105,7 +105,7 @@ function DetailRow({
   value,
 }: {
   label: string
-  value: string | null
+  value: React.ReactNode | null
 }) {
   return (
     <div>

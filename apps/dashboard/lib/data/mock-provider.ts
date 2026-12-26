@@ -91,6 +91,31 @@ export const mockProvider: DataProvider = {
     return { ...space, seatsUsed: countSeatsUsed(store, space.id) }
   },
 
+  async updateGeneralSettings(businessSpaceId, { name, ...settings }) {
+    const space = getMemoryStore().businessSpaces.find((s) => s.id === businessSpaceId)
+    if (!space) throw new ApiError(404, "Business Space not found")
+    space.name = name
+    space.settings = { ...space.settings, ...settings }
+  },
+
+  async getEmailSettings() {
+    return {
+      configured: true,
+      missing: [],
+      host: "smtp.example.com",
+      port: 587,
+      secure: false,
+      method: "LOGIN",
+      user: "demo",
+      passwordSet: true,
+      sender: "Demo Motors <noreply@example.com>",
+    }
+  },
+
+  async sendTestEmail() {
+    throw new ApiError(409, "Demo mode does not send email. Connect to Nhost to test it.")
+  },
+
   async getUsers(businessSpaceId) {
     const store = getMemoryStore()
     return store.users.filter(
@@ -253,6 +278,7 @@ export const mockProvider: DataProvider = {
           ? { value: input.mileage, unit: instance.money.distanceUnit }
           : null,
       engineCc: input.engineCc ?? null,
+      engineSize: input.engineSize || null,
       seats: input.seats ?? null,
       doors: input.doors ?? null,
       features: input.features ?? [],
@@ -331,6 +357,8 @@ export const mockProvider: DataProvider = {
             : null
           : existing.mileage,
       engineCc: input.engineCc !== undefined ? input.engineCc ?? null : existing.engineCc,
+      engineSize:
+        input.engineSize !== undefined ? input.engineSize || null : existing.engineSize,
       seats: input.seats !== undefined ? input.seats ?? null : existing.seats,
       doors: input.doors !== undefined ? input.doors ?? null : existing.doors,
       features: input.features ?? existing.features,
@@ -378,6 +406,7 @@ export const mockProvider: DataProvider = {
     if (patch.bodyType !== undefined) listing.bodyType = patch.bodyType
     if (patch.fuelType !== undefined) listing.fuelType = patch.fuelType
     if (patch.engineCc !== undefined) listing.engineCc = patch.engineCc
+    if (patch.engineSize !== undefined) listing.engineSize = patch.engineSize
     if (patch.exteriorColor !== undefined) listing.exteriorColor = patch.exteriorColor
     if (patch.interiorColor !== undefined) listing.interiorColor = patch.interiorColor
     if (patch.seats !== undefined) listing.seats = patch.seats

@@ -14,6 +14,11 @@ export type ListingStatus = "AVAILABLE" | "RESERVED" | "SOLD" | "RENTED"
 export interface SpaceSettings {
   /** Module ids switched off for this space only. */
   disabledModules?: string[]
+  /** Public website title. Empty or missing: use the space's name. */
+  siteTitle?: string
+  tagline?: string
+  /** IANA name, e.g. "Asia/Hong_Kong". Missing: the install's default. */
+  timezone?: string
   [key: string]: unknown
 }
 
@@ -91,6 +96,8 @@ export interface Listing {
   price: ListingMoney | null
   mileage: ListingMileage | null
   engineCc: number | null
+  /** Slug in the engine-sizes taxonomy; engineCc is the exact capacity. */
+  engineSize: string | null
   seats: number | null
   doors: number | null
   features: string[]

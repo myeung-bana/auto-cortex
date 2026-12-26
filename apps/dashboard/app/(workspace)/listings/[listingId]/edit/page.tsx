@@ -63,6 +63,7 @@ export default async function EditListingPage({
           fuelType: listing.fuelType ?? "",
           transmission: listing.transmission ?? "",
           engineCc: listing.engineCc,
+          engineSize: listing.engineSize ?? "",
           seats: listing.seats,
           doors: listing.doors,
           exteriorColor: listing.exteriorColor ?? "",

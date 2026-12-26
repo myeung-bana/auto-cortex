@@ -22,6 +22,7 @@ export const LISTING_SECTIONS = [
       "mileage",
       "fuelType",
       "transmission",
+      "engineSize",
       "engineCc",
       "seats",
       "doors",

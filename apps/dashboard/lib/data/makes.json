@@ -1,5 +1,29 @@
 [
   {
+    "id": "228ed8c9-95c7-550e-bc53-853a19051507",
+    "business_space_id": null,
+    "slug": "alfa-romeo",
+    "name": {
+      "en": "Alfa Romeo",
+      "zh-Hant": "愛快羅密歐"
+    },
+    "country": "Italy",
+    "sort_order": 0,
+    "is_active": true
+  },
+  {
+    "id": "780919ed-8ed5-5867-9e45-10805b514423",
+    "business_space_id": null,
+    "slug": "aston-martin",
+    "name": {
+      "en": "Aston Martin",
+      "zh-Hant": "阿士頓馬田"
+    },
+    "country": "United Kingdom",
+    "sort_order": 1,
+    "is_active": true
+  },
+  {
     "id": "538b488a-a158-5f25-a449-07a06d39724d",
     "business_space_id": null,
     "slug": "audi",
@@ -9,7 +33,19 @@
     },
     "country": "Germany",
     "logo_url": "https://placehold.co/200x200/png?text=Audi",
-    "sort_order": 0,
+    "sort_order": 2,
+    "is_active": true
+  },
+  {
+    "id": "e0976697-0222-5c00-a8c8-e9084efae4f9",
+    "business_space_id": null,
+    "slug": "bentley",
+    "name": {
+      "en": "Bentley",
+      "zh-Hant": "賓利"
+    },
+    "country": "United Kingdom",
+    "sort_order": 3,
     "is_active": true
   },
   {
@@ -22,59 +58,103 @@
     },
     "country": "Germany",
     "logo_url": "https://placehold.co/200x200/png?text=BMW",
-    "sort_order": 1,
-    "is_active": true
-  },
-  {
-    "id": "089d0b46-e3ba-5e2c-a6dd-a548605b5e66",
-    "business_space_id": null,
-    "slug": "mercedes-benz",
-    "name": {
-      "en": "Mercedes-Benz",
-      "zh-Hant": "平治"
-    },
-    "country": "Germany",
-    "logo_url": "https://placehold.co/200x200/png?text=Mercedes-Benz",
-    "sort_order": 2,
-    "is_active": true
-  },
-  {
-    "id": "37d29428-cce1-5dad-8630-a8a55215bab5",
-    "business_space_id": null,
-    "slug": "porsche",
-    "name": {
-      "en": "Porsche",
-      "zh-Hant": "保時捷"
-    },
-    "country": "Germany",
-    "logo_url": "https://placehold.co/200x200/png?text=Porsche",
-    "sort_order": 3,
-    "is_active": true
-  },
-  {
-    "id": "5d26bb2a-02cf-5bc5-8274-85add9ba1873",
-    "business_space_id": null,
-    "slug": "volkswagen",
-    "name": {
-      "en": "Volkswagen",
-      "zh-Hant": "福斯"
-    },
-    "country": "Germany",
-    "logo_url": "https://placehold.co/200x200/png?text=Volkswagen",
     "sort_order": 4,
     "is_active": true
   },
   {
-    "id": "bdb09a7f-45b1-5afa-9fa9-778665f3ebdd",
+    "id": "f7174ea7-0727-5966-a43b-3e0dc8b809be",
     "business_space_id": null,
-    "slug": "toyota",
+    "slug": "byd",
     "name": {
-      "en": "Toyota",
-      "zh-Hant": "豐田"
+      "en": "BYD",
+      "zh-Hant": "比亞迪"
     },
-    "country": "Japan",
-    "logo_url": "https://placehold.co/200x200/png?text=Toyota",
+    "country": "China",
     "sort_order": 5,
+    "is_active": true
+  },
+  {
+    "id": "e9f54bf4-b88e-5c3f-9bd4-803c9e7f0339",
+    "business_space_id": null,
+    "slug": "dfsk",
+    "name": {
+      "en": "DFSK",
+      "zh-Hant": "東風小康"
+    },
+    "country": "China",
+    "sort_order": 6,
+    "is_active": true
+  },
+  {
+    "id": "b27d3ba8-1c44-5eb4-bf39-5705492d9e2b",
+    "business_space_id": null,
+    "slug": "dongfeng",
+    "name": {
+      "en": "Dongfeng",
+      "zh-Hant": "東風"
+    },
+    "country": "China",
+    "sort_order": 7,
+    "is_active": true
+  },
+  {
+    "id": "b2424cff-b684-5d50-b163-0b2aa8949863",
+    "business_space_id": null,
+    "slug": "ducati",
+    "name": {
+      "en": "Ducati",
+      "zh-Hant": "杜卡迪"
+    },
+    "country": "Italy",
+    "sort_order": 8,
+    "is_active": true
+  },
+  {
+    "id": "a24edb2b-ee67-513a-976f-85fbbf41f6b7",
+    "business_space_id": null,
+    "slug": "ferrari",
+    "name": {
+      "en": "Ferrari",
+      "zh-Hant": "法拉利"
+    },
+    "country": "Italy",
+    "sort_order": 9,
+    "is_active": true
+  },
+  {
+    "id": "7ada52f2-5398-5337-8481-32fc8f9a96ce",
+    "business_space_id": null,
+    "slug": "fiat",
+    "name": {
+      "en": "Fiat",
+      "zh-Hant": "快意"
+    },
+    "country": "Italy",
+    "sort_order": 10,
+    "is_active": true
+  },
+  {
+    "id": "5d7b4524-46ac-51ff-89d3-4c9d1958f70f",
+    "business_space_id": null,
+    "slug": "ford",
+    "name": {
+      "en": "Ford",
+      "zh-Hant": "福特"
+    },
+    "country": "United States",
+    "sort_order": 11,
+    "is_active": true
+  },
+  {
+    "id": "753c5ac0-4a6d-5b5a-9cb7-72913242209d",
+    "business_space_id": null,
+    "slug": "gac",
+    "name": {
+      "en": "GAC",
+      "zh-Hant": "廣汽"
+    },
+    "country": "China",
+    "sort_order": 12,
     "is_active": true
   },
   {
@@ -87,33 +167,104 @@
     },
     "country": "Japan",
     "logo_url": "https://placehold.co/200x200/png?text=Honda",
-    "sort_order": 6,
+    "sort_order": 13,
     "is_active": true
   },
   {
-    "id": "ba5766ae-4045-5d7b-8b99-aa73c7110eb8",
+    "id": "314a250e-e7c5-560e-a71b-3f8a62534ff7",
     "business_space_id": null,
-    "slug": "nissan",
+    "slug": "hyundai",
     "name": {
-      "en": "Nissan",
-      "zh-Hant": "日產"
+      "en": "Hyundai",
+      "zh-Hant": "現代"
     },
-    "country": "Japan",
-    "logo_url": "https://placehold.co/200x200/png?text=Nissan",
-    "sort_order": 7,
+    "country": "South Korea",
+    "sort_order": 14,
     "is_active": true
   },
   {
-    "id": "dbec3f8b-9d56-5076-a2b0-53419586de5a",
+    "id": "bfcdbf69-9bec-559e-b485-ee3d84ed2b00",
     "business_space_id": null,
-    "slug": "mazda",
+    "slug": "infiniti",
     "name": {
-      "en": "Mazda",
-      "zh-Hant": "馬自達"
+      "en": "Infiniti",
+      "zh-Hant": "英菲尼迪"
     },
     "country": "Japan",
-    "logo_url": "https://placehold.co/200x200/png?text=Mazda",
-    "sort_order": 8,
+    "sort_order": 15,
+    "is_active": true
+  },
+  {
+    "id": "75a6340a-f749-50cf-9f19-6fc15a086a1d",
+    "business_space_id": null,
+    "slug": "isuzu",
+    "name": {
+      "en": "Isuzu",
+      "zh-Hant": "五十鈴"
+    },
+    "country": "Japan",
+    "sort_order": 16,
+    "is_active": true
+  },
+  {
+    "id": "0e1981ad-676f-5786-96e1-635114c0d1a3",
+    "business_space_id": null,
+    "slug": "jaguar",
+    "name": {
+      "en": "Jaguar",
+      "zh-Hant": "積架"
+    },
+    "country": "United Kingdom",
+    "sort_order": 17,
+    "is_active": true
+  },
+  {
+    "id": "5ed7140c-07d1-536a-a1af-12a5be3bf060",
+    "business_space_id": null,
+    "slug": "jeep",
+    "name": {
+      "en": "Jeep",
+      "zh-Hant": "吉普"
+    },
+    "country": "United States",
+    "sort_order": 18,
+    "is_active": true
+  },
+  {
+    "id": "8f09bdea-4d31-5f2c-89a1-5e188958c535",
+    "business_space_id": null,
+    "slug": "kia",
+    "name": {
+      "en": "Kia",
+      "zh-Hant": "起亞"
+    },
+    "country": "South Korea",
+    "sort_order": 19,
+    "is_active": true
+  },
+  {
+    "id": "5a367be9-8a6e-5062-a76c-4c44fbef2798",
+    "business_space_id": null,
+    "slug": "lamborghini",
+    "name": {
+      "en": "Lamborghini",
+      "zh-Hant": "林寶堅尼"
+    },
+    "country": "Italy",
+    "sort_order": 20,
+    "is_active": true
+  },
+  {
+    "id": "d4a887f1-d706-5fea-b92c-54d02533f416",
+    "business_space_id": null,
+    "slug": "landrover",
+    "name": {
+      "en": "Land Rover",
+      "zh-Hant": "路虎"
+    },
+    "country": "United Kingdom",
+    "logo_url": "https://placehold.co/200x200/png?text=Land+Rover",
+    "sort_order": 21,
     "is_active": true
   },
   {
@@ -126,7 +277,229 @@
     },
     "country": "Japan",
     "logo_url": "https://placehold.co/200x200/png?text=Lexus",
-    "sort_order": 9,
+    "sort_order": 22,
+    "is_active": true
+  },
+  {
+    "id": "6c18bcdb-fa90-55a5-9216-5cab621f3611",
+    "business_space_id": null,
+    "slug": "maserati",
+    "name": {
+      "en": "Maserati",
+      "zh-Hant": "瑪莎拉蒂"
+    },
+    "country": "Italy",
+    "sort_order": 23,
+    "is_active": true
+  },
+  {
+    "id": "547408e6-e929-549a-b024-1f7a65d24bad",
+    "business_space_id": null,
+    "slug": "maxus",
+    "name": {
+      "en": "Maxus",
+      "zh-Hant": "上汽大通"
+    },
+    "country": "China",
+    "sort_order": 24,
+    "is_active": true
+  },
+  {
+    "id": "dbec3f8b-9d56-5076-a2b0-53419586de5a",
+    "business_space_id": null,
+    "slug": "mazda",
+    "name": {
+      "en": "Mazda",
+      "zh-Hant": "馬自達"
+    },
+    "country": "Japan",
+    "logo_url": "https://placehold.co/200x200/png?text=Mazda",
+    "sort_order": 25,
+    "is_active": true
+  },
+  {
+    "id": "089d0b46-e3ba-5e2c-a6dd-a548605b5e66",
+    "business_space_id": null,
+    "slug": "mercedes-benz",
+    "name": {
+      "en": "Mercedes-Benz",
+      "zh-Hant": "平治"
+    },
+    "country": "Germany",
+    "logo_url": "https://placehold.co/200x200/png?text=Mercedes-Benz",
+    "sort_order": 26,
+    "is_active": true
+  },
+  {
+    "id": "9596ec5b-9e00-5efd-acaf-28022d83473f",
+    "business_space_id": null,
+    "slug": "mg",
+    "name": {
+      "en": "MG",
+      "zh-Hant": "名爵"
+    },
+    "country": "United Kingdom",
+    "sort_order": 27,
+    "is_active": true
+  },
+  {
+    "id": "57c32d36-7cfb-56dc-ac19-e5270a65857c",
+    "business_space_id": null,
+    "slug": "mini",
+    "name": {
+      "en": "Mini",
+      "zh-Hant": "MINI"
+    },
+    "country": "United Kingdom",
+    "logo_url": "https://placehold.co/200x200/png?text=MINI",
+    "sort_order": 28,
+    "is_active": true
+  },
+  {
+    "id": "cd767aee-831c-5978-8fc4-3ca0252747d7",
+    "business_space_id": null,
+    "slug": "mitsubishi",
+    "name": {
+      "en": "Mitsubishi",
+      "zh-Hant": "三菱"
+    },
+    "country": "Japan",
+    "sort_order": 29,
+    "is_active": true
+  },
+  {
+    "id": "a6e7b720-713a-5e71-aae6-b7fba6947b12",
+    "business_space_id": null,
+    "slug": "neta",
+    "name": {
+      "en": "Neta",
+      "zh-Hant": "哪吒"
+    },
+    "country": "China",
+    "sort_order": 30,
+    "is_active": true
+  },
+  {
+    "id": "ba5766ae-4045-5d7b-8b99-aa73c7110eb8",
+    "business_space_id": null,
+    "slug": "nissan",
+    "name": {
+      "en": "Nissan",
+      "zh-Hant": "日產"
+    },
+    "country": "Japan",
+    "logo_url": "https://placehold.co/200x200/png?text=Nissan",
+    "sort_order": 31,
+    "is_active": true
+  },
+  {
+    "id": "8361c3f1-8270-56dc-8d69-8b1a9a0e4f3f",
+    "business_space_id": null,
+    "slug": "ora",
+    "name": {
+      "en": "Ora",
+      "zh-Hant": "歐拉"
+    },
+    "country": "China",
+    "sort_order": 32,
+    "is_active": true
+  },
+  {
+    "id": "9c9890f3-8e5a-523b-aff0-ec5adb0083a9",
+    "business_space_id": null,
+    "slug": "peugeot",
+    "name": {
+      "en": "Peugeot",
+      "zh-Hant": "標緻"
+    },
+    "country": "France",
+    "sort_order": 33,
+    "is_active": true
+  },
+  {
+    "id": "1221f167-5412-5393-8f86-c5a6b769268b",
+    "business_space_id": null,
+    "slug": "piaggio",
+    "name": {
+      "en": "Piaggio",
+      "zh-Hant": "比雅久"
+    },
+    "country": "Italy",
+    "sort_order": 34,
+    "is_active": true
+  },
+  {
+    "id": "37d29428-cce1-5dad-8630-a8a55215bab5",
+    "business_space_id": null,
+    "slug": "porsche",
+    "name": {
+      "en": "Porsche",
+      "zh-Hant": "保時捷"
+    },
+    "country": "Germany",
+    "logo_url": "https://placehold.co/200x200/png?text=Porsche",
+    "sort_order": 35,
+    "is_active": true
+  },
+  {
+    "id": "b77ee01c-cfe6-5f85-a7a9-af0ec24f46e6",
+    "business_space_id": null,
+    "slug": "renault",
+    "name": {
+      "en": "Renault",
+      "zh-Hant": "雷諾"
+    },
+    "country": "France",
+    "sort_order": 36,
+    "is_active": true
+  },
+  {
+    "id": "b5d32308-a853-5a31-b7e6-e5658846444b",
+    "business_space_id": null,
+    "slug": "rolls-royce",
+    "name": {
+      "en": "Rolls-Royce",
+      "zh-Hant": "勞斯萊斯"
+    },
+    "country": "United Kingdom",
+    "sort_order": 37,
+    "is_active": true
+  },
+  {
+    "id": "21ea07ce-0965-504f-962c-0ed09d8150aa",
+    "business_space_id": null,
+    "slug": "smart",
+    "name": {
+      "en": "Smart",
+      "zh-Hant": "smart"
+    },
+    "country": "Germany/China",
+    "logo_url": "https://placehold.co/200x200/png?text=smart",
+    "sort_order": 38,
+    "is_active": true
+  },
+  {
+    "id": "2ab6b067-9a8e-5868-b167-3e78fe70e159",
+    "business_space_id": null,
+    "slug": "subaru",
+    "name": {
+      "en": "Subaru",
+      "zh-Hant": "富士"
+    },
+    "country": "Japan",
+    "sort_order": 39,
+    "is_active": true
+  },
+  {
+    "id": "9663b1b3-5b6c-5d2a-88a3-75fbed805feb",
+    "business_space_id": null,
+    "slug": "suzuki",
+    "name": {
+      "en": "Suzuki",
+      "zh-Hant": "鈴木"
+    },
+    "country": "Japan",
+    "sort_order": 40,
     "is_active": true
   },
   {
@@ -139,20 +512,33 @@
     },
     "country": "United States",
     "logo_url": "https://placehold.co/200x200/png?text=Tesla",
-    "sort_order": 10,
+    "sort_order": 41,
     "is_active": true
   },
   {
-    "id": "21ea07ce-0965-504f-962c-0ed09d8150aa",
+    "id": "bdb09a7f-45b1-5afa-9fa9-778665f3ebdd",
     "business_space_id": null,
-    "slug": "smart",
+    "slug": "toyota",
     "name": {
-      "en": "smart",
-      "zh-Hant": "smart"
+      "en": "Toyota",
+      "zh-Hant": "豐田"
     },
-    "country": "Germany/China",
-    "logo_url": "https://placehold.co/200x200/png?text=smart",
-    "sort_order": 11,
+    "country": "Japan",
+    "logo_url": "https://placehold.co/200x200/png?text=Toyota",
+    "sort_order": 42,
+    "is_active": true
+  },
+  {
+    "id": "5d26bb2a-02cf-5bc5-8274-85add9ba1873",
+    "business_space_id": null,
+    "slug": "volkswagen",
+    "name": {
+      "en": "Volkswagen",
+      "zh-Hant": "福斯"
+    },
+    "country": "Germany",
+    "logo_url": "https://placehold.co/200x200/png?text=Volkswagen",
+    "sort_order": 43,
     "is_active": true
   },
   {
@@ -165,33 +551,31 @@
     },
     "country": "Sweden",
     "logo_url": "https://placehold.co/200x200/png?text=Volvo",
-    "sort_order": 12,
+    "sort_order": 44,
     "is_active": true
   },
   {
-    "id": "57c32d36-7cfb-56dc-ac19-e5270a65857c",
+    "id": "28703d7c-6b8d-59d7-96da-2ad2c33d61d9",
     "business_space_id": null,
-    "slug": "mini",
+    "slug": "x-peng",
     "name": {
-      "en": "MINI",
-      "zh-Hant": "MINI"
+      "en": "XPeng",
+      "zh-Hant": "小鵬"
     },
-    "country": "United Kingdom",
-    "logo_url": "https://placehold.co/200x200/png?text=MINI",
-    "sort_order": 13,
+    "country": "China",
+    "sort_order": 45,
     "is_active": true
   },
   {
-    "id": "d4a887f1-d706-5fea-b92c-54d02533f416",
+    "id": "466d7dc1-1d40-5456-b436-0b530b858659",
     "business_space_id": null,
-    "slug": "land-rover",
+    "slug": "zeekr",
     "name": {
-      "en": "Land Rover",
-      "zh-Hant": "路虎"
+      "en": "Zeekr",
+      "zh-Hant": "極氪"
     },
-    "country": "United Kingdom",
-    "logo_url": "https://placehold.co/200x200/png?text=Land+Rover",
-    "sort_order": 14,
+    "country": "China",
+    "sort_order": 46,
     "is_active": true
   }
 ]

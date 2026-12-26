@@ -201,6 +201,7 @@ const demo = [
       price: listing.price,
       mileage: listing.mileage,
       engine_cc: listing.engineCc,
+      engine_size: listing.engineSize,
       seats: listing.seats,
       doors: listing.doors,
       features: listing.features,

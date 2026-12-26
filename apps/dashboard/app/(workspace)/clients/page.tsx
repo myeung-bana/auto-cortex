@@ -15,7 +15,7 @@ import { archiveClientAction } from "@/lib/actions/clients"
 import { getDataProvider } from "@/lib/data"
 import { getSessionUser } from "@/lib/session"
 import { ROUTES } from "@/lib/constants/routes"
-import { formatDate } from "@/lib/format"
+import { SpaceTime } from "@/components/settings/space-time"
 import { ClientSearch } from "@/components/clients/client-search"
 
 interface ClientsPageProps {
@@ -87,7 +87,7 @@ export default async function ClientsPage({ searchParams }: ClientsPageProps) {
                   </TableCell>
                   <TableCell>{client.email ?? "—"}</TableCell>
                   <TableCell>{client.phone ?? "—"}</TableCell>
-                  <TableCell>{formatDate(client.createdAt)}</TableCell>
+                  <TableCell><SpaceTime value={client.createdAt} /></TableCell>
                   <TableCell>
                     <TableRowActions
                       viewHref={ROUTES.clientDetail(client.id)}

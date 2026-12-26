@@ -17,7 +17,7 @@ import { Copy, Trash2 } from "lucide-react"
 import { toast } from "sonner"
 import { deleteMediaAction, mediaUsageAction, updateMediaAction } from "@/lib/actions/media"
 import { ROUTES } from "@/lib/constants/routes"
-import { formatDate } from "@/lib/format"
+import { SpaceTime } from "@/components/settings/space-time"
 import { formatBytes, mediaThumbUrl } from "@/lib/media/shared"
 
 interface MediaDetailsDialogProps {
@@ -88,8 +88,8 @@ export function MediaDetailsDialog({ asset, onClose, onSaved, onDeleted }: Media
     }
   }
 
-  const facts = [
-    ["Uploaded", formatDate(asset.createdAt)],
+  const facts: [string, React.ReactNode][] = [
+    ["Uploaded", <SpaceTime key="date" value={asset.createdAt} />],
     ["Size", formatBytes(asset.sizeBytes)],
     ["Dimensions", asset.width && asset.height ? `${asset.width} × ${asset.height} px` : "Unknown"],
     ["File path", asset.path],

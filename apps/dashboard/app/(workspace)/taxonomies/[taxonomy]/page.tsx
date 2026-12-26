@@ -126,35 +126,38 @@ export default async function TaxonomyListPage({
                             <Pencil className="h-4 w-4" />
                           </Link>
                         </Button>
-                        <ConfirmAction
-                          label={
-                            usage > 0 && record.kind === "named"
-                              ? "Deactivate term"
-                              : "Delete term"
-                          }
-                          description={
-                            usage > 0 && record.kind === "named"
-                              ? `${displayName(record)} is used by ${usage} listing${usage === 1 ? "" : "s"}. Deactivating hides it from new listings.`
-                              : `Delete ${displayName(record)}? This removes it from the catalogue.`
-                          }
-                          confirmLabel={
-                            usage > 0 && record.kind === "named"
-                              ? "Deactivate"
-                              : "Delete"
-                          }
-                          icon={
-                            usage > 0 && record.kind === "named" ? (
-                              <Ban className="h-4 w-4" />
-                            ) : (
-                              <Trash2 className="h-4 w-4" />
-                            )
-                          }
-                          onConfirm={removeTaxonomyAction.bind(
-                            null,
-                            config.key,
-                            record.id
-                          )}
-                        />
+                        {/* A range term has no off switch, so one in use cannot be removed. */}
+                        {(record.kind === "named" || usage === 0) && (
+                          <ConfirmAction
+                            label={
+                              usage > 0 && record.kind === "named"
+                                ? "Deactivate term"
+                                : "Delete term"
+                            }
+                            description={
+                              usage > 0 && record.kind === "named"
+                                ? `${displayName(record)} is used by ${usage} listing${usage === 1 ? "" : "s"}. Deactivating hides it from new listings.`
+                                : `Delete ${displayName(record)}? This removes it from the catalogue.`
+                            }
+                            confirmLabel={
+                              usage > 0 && record.kind === "named"
+                                ? "Deactivate"
+                                : "Delete"
+                            }
+                            icon={
+                              usage > 0 && record.kind === "named" ? (
+                                <Ban className="h-4 w-4" />
+                              ) : (
+                                <Trash2 className="h-4 w-4" />
+                              )
+                            }
+                            onConfirm={removeTaxonomyAction.bind(
+                              null,
+                              config.key,
+                              record.id
+                            )}
+                          />
+                        )}
                       </div>
                     )}
                   </TableCell>
@@ -172,6 +175,7 @@ function rangeLabel(record: TaxonomyRecord) {
   if (record.minCc != null || record.maxCc != null) {
     return `${record.minCc ?? 0}–${record.maxCc ?? "∞"} ${record.unit ?? "cc"}`
   }
+  if (record.min == null && record.max == null) return "—"
   const currency = record.currency ?? ""
   return `${currency} ${record.min ?? 0}–${record.max ?? "∞"}`
 }

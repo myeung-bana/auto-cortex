@@ -43,6 +43,7 @@ export interface ListingFormOptions {
   exteriorColors: ListingOption[]
   interiorColors: ListingOption[]
   features: ListingOption[]
+  engineSizes: ListingOption[]
 }
 
 interface ListingFormProps {
@@ -63,6 +64,7 @@ type SelectField =
   | "fuelType"
   | "exteriorColor"
   | "interiorColor"
+  | "engineSize"
 
 /** The add and edit form of a listing: one page of sections, saved together. */
 export function ListingForm({
@@ -87,6 +89,7 @@ export function ListingForm({
       fuelType: "",
       exteriorColor: "",
       interiorColor: "",
+      engineSize: "",
       currency: instance.money.currency,
       features: [],
       images: [],
@@ -216,9 +219,10 @@ export function ListingForm({
         <Section id="specifications">
           <div className="grid gap-4 sm:grid-cols-2">
             {number("mileage", mileageLabel())}
-            {number("engineCc", "Engine size (cc)")}
             {select("fuelType", "Fuel type", options.fuelTypes)}
             {select("transmission", "Transmission", options.transmissions)}
+            {select("engineSize", "Engine size", options.engineSizes)}
+            {number("engineCc", "Engine capacity (cc)")}
             {number("seats", "Seats")}
             {number("doors", "Doors")}
             {select("exteriorColor", "Exterior colour", options.exteriorColors)}
@@ -352,10 +356,11 @@ function SlugSelect({
   onChange: (value: string) => void
   allowEmpty: boolean
 }) {
+  const offered = options.filter((option) => !option.hidden || option.slug === value)
   const items =
-    value && !options.some((option) => option.slug === value)
-      ? [{ slug: value, label: value }, ...options]
-      : options
+    value && !offered.some((option) => option.slug === value)
+      ? [{ slug: value, label: value }, ...offered]
+      : offered
 
   return (
     <Select

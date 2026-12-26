@@ -47,8 +47,8 @@ Auto Cortex works like WordPress core and `wp-content`. **Core** is everything i
 
 | Path | Holds |
 |---|---|
-| `apps/dashboard/instance.config.ts` | Product name, logo, brand colour, locale, currency, distance unit, business natures offered, modules switched off, cookie prefix |
-| `apps/dashboard/public/brand/` | Logo and other brand files referenced by the config |
+| `apps/dashboard/instance.config.ts` | Product name, logo, app icons, brand colour, locale, currency, distance unit, business natures offered, modules switched off, cookie prefix |
+| `apps/dashboard/public/brand/` | Logo, app icons and other brand files referenced by the config |
 | `apps/dashboard/addons/` | Add-on modules: `index.ts` registers them, `addons/<id>/` holds their code (see [addons/README.md](apps/dashboard/addons/README.md)) |
 | `apps/dashboard/app/(workspace)/addons/` | Add-on pages, one folder per add-on id |
 | `INSTANCE.md` | The instance's own notes: client, domains, Nhost project, contacts |
@@ -60,6 +60,10 @@ Auto Cortex works like WordPress core and `wp-content`. **Core** is everything i
 - **Per client, with code:** an add-on.
 - **For everyone:** a core change and release.
 - **A new npm dependency is a core change**, because `package.json` and `yarn.lock` are core files.
+
+### Installed app (PWA)
+
+The Dashboard can be installed as an app from any browser that supports it, over HTTPS. `app/manifest.ts` takes the name and icons from `instance.config.ts`; an instance with its own icons puts the four files listed in `lib/instance/types.ts` in `public/brand/icons/` and sets `product.appIconsPath`. `public/sw.js` only shows an offline page (`app/offline`). It never stores pages, data or photos, because they hold client data. It runs in production builds only.
 
 ### Instance repositories
 

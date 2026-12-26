@@ -52,6 +52,7 @@ interface JsonListing {
   price?: { amount: number; currency: string } | null
   mileage?: { value: number; unit: string } | null
   engine_cc?: number | null
+  engine_size?: string | null
   seats?: number | null
   doors?: number | null
   features?: string[]
@@ -130,6 +131,7 @@ export function mapCatalogListing(
     price: raw.price ?? null,
     mileage: raw.mileage ?? null,
     engineCc: raw.engine_cc ?? null,
+    engineSize: raw.engine_size ?? null,
     seats: raw.seats ?? null,
     doors: raw.doors ?? null,
     features: raw.features ?? [],
