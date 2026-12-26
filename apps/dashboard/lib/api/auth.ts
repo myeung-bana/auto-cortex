@@ -6,6 +6,7 @@ export interface NhostSession {
   accessToken: string
   accessTokenExpiresIn: number
   refreshToken: string
+  email?: string
 }
 
 let client: ReturnType<typeof axios.create> | null = null
@@ -19,7 +20,9 @@ function authClient() {
   return client
 }
 
-function toSession(raw: Partial<NhostSession> | null | undefined): NhostSession {
+type RawSession = Omit<Partial<NhostSession>, "email"> & { user?: { email?: string } }
+
+function toSession(raw: RawSession | null | undefined): NhostSession {
   if (!raw?.accessToken || !raw.refreshToken) {
     throw new ApiError(401, "Sign-in did not return a session")
   }
@@ -27,6 +30,7 @@ function toSession(raw: Partial<NhostSession> | null | undefined): NhostSession 
     accessToken: raw.accessToken,
     accessTokenExpiresIn: raw.accessTokenExpiresIn ?? 900,
     refreshToken: raw.refreshToken,
+    email: raw.user?.email,
   }
 }
 
@@ -34,7 +38,7 @@ export async function signInWithPassword(email: string, password: string) {
   try {
     // Auth 0.52 accepts only email and password. A role field is rejected
     // with a schema error, which is not a wrong password.
-    const { data } = await authClient().post<{ session: NhostSession | null; mfa: unknown }>(
+    const { data } = await authClient().post<{ session: RawSession | null; mfa: unknown }>(
       "/signin/email-password",
       { email, password }
     )
@@ -59,7 +63,7 @@ export async function signInWithPassword(email: string, password: string) {
 
 export async function refreshSession(refreshToken: string) {
   try {
-    const { data } = await authClient().post<NhostSession>("/token", { refreshToken })
+    const { data } = await authClient().post<RawSession>("/token", { refreshToken })
     return toSession(data)
   } catch (error) {
     throw toApiError(error, "Your session has expired")

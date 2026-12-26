@@ -127,6 +127,16 @@ Demo accounts in mock mode:
 | Marcus Webb | Prestige Rentals (Rental) | User |
 | Platform Super Admin | Master Console | Super admin |
 
+## Toast messages
+
+All toasts go through one place, so they look and behave the same:
+
+- In the browser: `import { toast } from "@/lib/toast"`, then `toast.success("Listing saved")`. Also `error`, `info` and `warning`. Do not import from `sonner` directly.
+- In a server action that redirects: `await flashToast({ type: "success", message: "…" })` from `lib/toast/flash`, right before `redirect()`. The next page shows it once. The browser can read it, so put nothing private in it.
+- Position, colours and timing: `components/toast/toaster.tsx` and `lib/toast/index.ts`.
+
+Keep an error on the page instead when the user has to read it while fixing something.
+
 ## Scripts
 
 | Command | Does |

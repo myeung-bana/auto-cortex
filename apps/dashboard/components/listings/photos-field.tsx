@@ -4,7 +4,7 @@ import { useState } from "react"
 import { Button, Input, cn } from "@autocore/ui"
 import type { ListingImage } from "@autocore/utils"
 import { ArrowLeft, ArrowRight, ImagePlus, Images, Loader2, Star, X } from "lucide-react"
-import { toast } from "sonner"
+import { toast } from "@/lib/toast"
 import { MediaPicker } from "@/components/media/media-picker"
 import {
   MAX_PHOTOS,

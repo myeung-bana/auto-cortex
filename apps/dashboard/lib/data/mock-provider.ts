@@ -26,6 +26,7 @@ import { randomUUID } from "node:crypto"
 import { ApiError } from "../api/errors"
 import { instance } from "../instance"
 import { MEDIA_TYPES } from "../media/shared"
+import { getMockUser } from "../mock/users"
 
 function matchesSearch(value: string | null | undefined, search: string): boolean {
   if (!value) return false
@@ -116,11 +117,17 @@ export const mockProvider: DataProvider = {
     throw new ApiError(409, "Demo mode does not send email. Connect to Nhost to test it.")
   },
 
+  async getBackendInfo() {
+    return null
+  },
+
   async getUsers(businessSpaceId) {
     const store = getMemoryStore()
-    return store.users.filter(
-      (u) => u.businessSpaceId === businessSpaceId && u.isActive
-    )
+    return store.users.filter((u) => u.businessSpaceId === businessSpaceId)
+  },
+
+  async getUser(businessSpaceId, userId) {
+    return getMockUser(businessSpaceId, userId)
   },
 
   async getClients(businessSpaceId, filters = {}) {

@@ -9,13 +9,15 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@autocore/ui"
-import { toast } from "sonner"
+import { toast } from "@/lib/toast"
 
 interface ConfirmActionProps {
   label: string
   description: string
   confirmLabel: string
   icon: React.ReactNode
+  /** A button with the label next to the icon, instead of the icon alone. */
+  showLabel?: boolean
   onConfirm: () => void | Promise<void>
 }
 
@@ -24,6 +26,7 @@ export function ConfirmAction({
   description,
   confirmLabel,
   icon,
+  showLabel = false,
   onConfirm,
 }: ConfirmActionProps) {
   const [open, setOpen] = useState(false)
@@ -58,12 +61,13 @@ export function ConfirmAction({
     >
       <Button
         type="button"
-        variant="ghost"
-        size="icon"
+        variant={showLabel ? "outline" : "ghost"}
+        size={showLabel ? "sm" : "icon"}
         aria-label={label}
         onClick={() => setOpen(true)}
       >
         {icon}
+        {showLabel && label}
       </Button>
       <DialogContent>
         {step === 1 ? (

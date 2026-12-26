@@ -36,14 +36,37 @@ export interface BusinessSpace {
   settings?: SpaceSettings
 }
 
+/** EXPIRED: the temporary password ran out. NOT_SENT: the invitation email failed. */
+export type InviteStatus = "ACTIVE" | "INVITED" | "EXPIRED" | "NOT_SENT"
+
+export interface InviteUserInput {
+  email: string
+  displayName: string
+  role: UserRole
+}
+
+export interface UpdateUserInput {
+  displayName: string
+  role: UserRole
+}
+
 export interface User {
   id: string
   businessSpaceId: string
   role: UserRole
   displayName: string
   email: string
+  /** Missing from a Backend older than v0.10.0, where every user is active. */
+  inviteStatus?: InviteStatus
   isActive: boolean
   createdAt: string
+}
+
+export interface UserDetail extends User {
+  /** null: never signed in, or not known. */
+  lastSeenAt: string | null
+  /** The only active Business Owner: cannot be demoted, deactivated or removed. */
+  isLastOwner: boolean
 }
 
 export interface Client {
@@ -175,6 +198,13 @@ export const CONDITION_LABELS: Record<VehicleCondition, string> = {
   NEW: "New",
   USED: "Used",
   CERTIFIED_PRE_OWNED: "Certified Pre-Owned",
+}
+
+export const INVITE_STATUS_LABELS: Record<InviteStatus, string> = {
+  ACTIVE: "Active",
+  INVITED: "Invited",
+  EXPIRED: "Invitation expired",
+  NOT_SENT: "Invitation not sent",
 }
 
 export const USER_ROLE_LABELS: Record<UserRole, string> = {

@@ -1,0 +1,99 @@
+export interface Release {
+  version: string
+  /** Release day, YYYY-MM-DD. */
+  date: string
+  title: string
+  /** What changed, in words the people using the app will understand. */
+  highlights: string[]
+}
+
+/**
+ * Release history shown on the Help page, newest first.
+ * Add an entry in every release commit, together with the version in package.json.
+ */
+export const RELEASES: Release[] = [
+  {
+    version: "0.9.0",
+    date: "2026-12-26",
+    title: "Team management and Help",
+    highlights: [
+      "Invite someone as a User or Business Owner, with a temporary password by email.",
+      "New people choose their own password the first time they sign in.",
+      "Open a person to edit, deactivate, reactivate or remove them.",
+      "Every business space always keeps at least one active Business Owner.",
+      "Help page with the app version and release history.",
+      "Clear messages when you sign in or save something.",
+    ],
+  },
+  {
+    version: "0.8.0",
+    date: "2026-12-26",
+    title: "Settings, email and installable app",
+    highlights: [
+      "General settings: business name, site title, tagline and timezone.",
+      "Email Servers: see the email setup and send a test email.",
+      "Choose a listing's engine size from a list.",
+      "Full-height menu, with a drawer on phones.",
+      "Install the dashboard as an app on a computer or phone.",
+    ],
+  },
+  {
+    version: "0.7.0",
+    date: "2026-12-26",
+    title: "Sectioned listing form",
+    highlights: [
+      "Add and edit listings on one page in six sections.",
+      "Drag and drop a featured image and gallery, linked to the Media Library.",
+      "A warning before unsaved changes are lost.",
+    ],
+  },
+  {
+    version: "0.6.1",
+    date: "2026-12-26",
+    title: "Listing features fix",
+    highlights: ["Listings show every feature, including ones without a category."],
+  },
+  {
+    version: "0.6.0",
+    date: "2026-12-25",
+    title: "Media library",
+    highlights: [
+      "Upload images once and reuse them across listings.",
+      "See where each image is used.",
+    ],
+  },
+  {
+    version: "0.5.0",
+    date: "2026-12-19",
+    title: "Citrus look and app shell",
+    highlights: ["A new look in light and dark.", "A sidebar that shrinks to icons."],
+  },
+  {
+    version: "0.4.0",
+    date: "2026-12-19",
+    title: "Configurable core",
+    highlights: ["Name, brand colour, currency and sections can be set for each business."],
+  },
+  {
+    version: "0.3.0",
+    date: "2026-12-15",
+    title: "Seat packages, owner picker and theme",
+    highlights: ["Seat packages of 5, 20 or unlimited users.", "Light and dark theme switch."],
+  },
+  {
+    version: "0.2.0",
+    date: "2026-12-15",
+    title: "Live backend, two portals and Master Console",
+    highlights: [
+      "Real accounts and saved data.",
+      "Taxonomies and User Management.",
+      "Master Console for platform admins.",
+    ],
+  },
+  {
+    version: "0.1.0",
+    date: "2026-12-15",
+    title: "First prototype",
+    highlights: ["Dashboard, clients and listings with sample data."],
+  },
+]

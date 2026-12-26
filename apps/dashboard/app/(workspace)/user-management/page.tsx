@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { redirect } from "next/navigation"
 import {
   Badge,
@@ -20,6 +21,8 @@ import { ROUTES } from "@/lib/constants/routes"
 import { USER_ROLE_LABELS } from "@autocore/utils"
 import { SeatUsageMeter } from "@/components/settings/seat-usage-meter"
 import { InviteUserDialog } from "@/components/settings/invite-user-dialog"
+import { ResendInviteButton } from "@/components/settings/resend-invite-button"
+import { userStatus } from "@/lib/users"
 
 export default async function UserManagementPage() {
   const user = await getSessionUser()
@@ -61,8 +64,8 @@ export default async function UserManagementPage() {
         <CardHeader>
           <CardTitle className="text-lg">Team Members</CardTitle>
           <CardDescription>
-            {users.length} active user{users.length !== 1 ? "s" : ""} in this
-            space
+            {users.length} {users.length === 1 ? "person" : "people"}, including invitations and
+            deactivated users. Select a name to see or change their details.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -72,13 +75,22 @@ export default async function UserManagementPage() {
                 <TableHead>Name</TableHead>
                 <TableHead>Email</TableHead>
                 <TableHead>Role</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>
+                  <span className="sr-only">Actions</span>
+                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {users.map((member) => (
                 <TableRow key={member.id}>
                   <TableCell className="font-medium">
-                    {member.displayName}
+                    <Link
+                      href={ROUTES.userDetail(member.id)}
+                      className="underline-offset-4 hover:underline"
+                    >
+                      {member.displayName}
+                    </Link>
                     {member.id === user.id && (
                       <Badge variant="outline" className="ml-2">
                         You
@@ -94,6 +106,12 @@ export default async function UserManagementPage() {
                     >
                       {USER_ROLE_LABELS[member.role]}
                     </Badge>
+                  </TableCell>
+                  <TableCell>{userStatus(member)}</TableCell>
+                  <TableCell className="text-right">
+                    {member.isActive && (member.inviteStatus ?? "ACTIVE") !== "ACTIVE" && (
+                      <ResendInviteButton userId={member.id} email={member.email} />
+                    )}
                   </TableCell>
                 </TableRow>
               ))}

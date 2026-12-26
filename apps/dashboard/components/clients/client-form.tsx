@@ -12,7 +12,7 @@ import {
   CreateClientSchema,
   type CreateClientInput,
 } from "@autocore/utils"
-import { toast } from "sonner"
+import { toast } from "@/lib/toast"
 
 interface ClientFormProps {
   defaultValues?: Partial<CreateClientInput>

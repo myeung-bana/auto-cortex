@@ -11,6 +11,7 @@ import type {
   MediaAsset,
   MediaUsage,
   User,
+  UserDetail,
   GeneralSettingsInput,
 } from "@autocore/utils"
 
@@ -82,6 +83,12 @@ export interface EmailSettings {
   sender: string
 }
 
+/** The backend this Dashboard talks to. */
+export interface BackendInfo {
+  version: string
+  api: string
+}
+
 export interface DashboardStats {
   totalClients: number
   newClientsLast30Days: number
@@ -105,7 +112,11 @@ export interface DataProvider {
   /** Business Owners only. */
   getEmailSettings(): Promise<EmailSettings>
   sendTestEmail(to: string): Promise<void>
+  /** null when there is no backend (demo data). */
+  getBackendInfo(): Promise<BackendInfo | null>
+  /** Everyone in the space, deactivated people included. */
   getUsers(businessSpaceId: string): Promise<User[]>
+  getUser(businessSpaceId: string, userId: string): Promise<UserDetail | null>
   getClients(
     businessSpaceId: string,
     filters?: ClientFilters

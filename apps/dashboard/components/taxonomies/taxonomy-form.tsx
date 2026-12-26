@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Button, Input, Label } from "@autocore/ui"
-import { toast } from "sonner"
+import { toast } from "@/lib/toast"
 import { FEATURE_CATEGORIES } from "@/lib/taxonomies/feature-groups"
 import type { TaxonomyConfig, TaxonomyField, TaxonomyInput } from "@/lib/taxonomies/types"
 import { instance } from "@/lib/instance"

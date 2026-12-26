@@ -17,7 +17,7 @@ import {
   SelectValue,
 } from "@autocore/ui"
 import { generalSettingsSchema, type GeneralSettingsInput } from "@autocore/utils"
-import { toast } from "sonner"
+import { toast } from "@/lib/toast"
 import { SettingsRow } from "@/components/settings/settings-row"
 import { saveGeneralSettingsAction } from "@/lib/actions/settings"
 import { instance } from "@/lib/instance"

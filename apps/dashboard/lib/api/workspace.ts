@@ -9,10 +9,14 @@ import type {
   Listing,
   MediaAsset,
   MediaUsage,
+  UpdateUserInput,
   User,
+  UserDetail,
   GeneralSettingsInput,
+  InviteUserInput,
 } from "@autocore/utils"
 import type {
+  BackendInfo,
   ClientFilters,
   DashboardStats,
   EmailSettings,
@@ -25,6 +29,13 @@ import type {
 } from "../data/types"
 import type { TaxonomyInput, TaxonomyKey, TaxonomyRecord } from "../taxonomies/types"
 import { callFunction } from "./http"
+
+export interface InviteResponse {
+  email: string
+  inviteSent: boolean
+  /** Why the email was not sent. */
+  reason: string | null
+}
 
 export const workspaceApi = {
   space: {
@@ -42,6 +53,10 @@ export const workspaceApi = {
       callFunction<{ to: string }>("workspace-email", "sendTest", { input: { to } }),
   },
 
+  about: {
+    get: () => callFunction<BackendInfo>("workspace-about", "get"),
+  },
+
   dashboard: {
     stats: () => callFunction<DashboardStats>("workspace-dashboard", "stats"),
     activity: (limit = 10) =>
@@ -49,11 +64,18 @@ export const workspaceApi = {
   },
 
   users: {
-    list: () => callFunction<User[]>("workspace-users", "list"),
-    invite: (input: { email: string; displayName: string }) =>
-      callFunction<{ email: string; inviteSent: boolean }>("workspace-users", "invite", {
-        input,
-      }),
+    /** Deactivated people included. */
+    list: () => callFunction<User[]>("workspace-users", "list", { includeInactive: true }),
+    get: (id: string) => callFunction<UserDetail | null>("workspace-users", "get", { id }),
+    update: (id: string, input: UpdateUserInput) =>
+      callFunction<User>("workspace-users", "update", { id, input }),
+    setActive: (id: string, isActive: boolean) =>
+      callFunction<User>("workspace-users", "setActive", { id, isActive }),
+    remove: (id: string) => callFunction<boolean>("workspace-users", "remove", { id }),
+    invite: (input: InviteUserInput) =>
+      callFunction<InviteResponse>("workspace-users", "invite", { input }),
+    resendInvite: (id: string) =>
+      callFunction<InviteResponse>("workspace-users", "resendInvite", { id }),
   },
 
   clients: {

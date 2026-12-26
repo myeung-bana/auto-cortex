@@ -39,15 +39,17 @@ function functionsClient() {
   return client
 }
 
-/** Calls one Nhost function action as the signed-in user. */
+/** Calls one Nhost function action as the signed-in user, or with the given access token. */
 export async function callFunction<T>(
   name: string,
   action: string,
-  payload: Record<string, unknown> = {}
+  payload: Record<string, unknown> = {},
+  accessToken?: string
 ): Promise<T> {
-  const { data } = await functionsClient().post<{ data: T }>(`/${name}`, {
-    ...payload,
-    action,
-  })
+  const { data } = await functionsClient().post<{ data: T }>(
+    `/${name}`,
+    { ...payload, action },
+    accessToken ? { headers: { Authorization: `Bearer ${accessToken}` } } : undefined
+  )
   return data.data
 }

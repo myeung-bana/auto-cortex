@@ -35,4 +35,13 @@ export const CORE_MODULES: WorkspaceModule[] = [
     placement: "footer",
     order: 100,
   },
+  {
+    id: "help",
+    label: "Help",
+    href: ROUTES.help,
+    icon: "CircleHelp",
+    placement: "footer",
+    // Always the last entry, also after add-ons.
+    order: Number.MAX_SAFE_INTEGER,
+  },
 ]
