@@ -11,10 +11,19 @@ export interface InstanceConfig {
   product: {
     /** Shown in the browser title, login card and sidebar. */
     name: string
+    /** Name under the installed app's icon, 12 characters or fewer. Defaults to name. */
+    shortName?: string
     /** Meta description and login subtitle context. */
     description: string
     /** Optional logo (path under /public or absolute URL). Falls back to an icon. */
     logoUrl?: string | null
+    /**
+     * Folder under /public with this install's app icons, e.g. "/brand/icons".
+     * It must hold icon-192.png, icon-512.png, maskable-512.png (artwork inside
+     * the middle 80%) and apple-touch-icon.png (180 px, no transparency).
+     * Defaults to the core icons in "/icons".
+     */
+    appIconsPath?: string
     /** Second line under "Master Console" in the platform sidebar. */
     platformLabel: string
   }

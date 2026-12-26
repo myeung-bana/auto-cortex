@@ -10,7 +10,7 @@ import {
 
 export const config = {
   runtime: "nodejs",
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:png|jpg|jpeg|svg|webp)$).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|sw.js|manifest.webmanifest|offline$|.*\\.(?:png|jpg|jpeg|svg|webp)$).*)"],
 }
 
 const REFRESH_WINDOW_SECONDS = 60
