@@ -90,6 +90,21 @@ export interface BackendInfo {
   api: string
 }
 
+/** Connects an AI assistant to the space, read-only. */
+export interface McpKey {
+  id: string
+  name: string
+  lastFour: string
+  createdBy: string
+  createdAt: string
+  lastUsedAt: string | null
+}
+
+export interface NewMcpKey extends McpKey {
+  /** The key itself. Returned once, when it is created. */
+  key: string
+}
+
 export interface DashboardStats {
   totalClients: number
   newClientsLast30Days: number
@@ -116,6 +131,8 @@ export interface DataProvider {
   /** Business Owners only. */
   getEmailSettings(): Promise<EmailSettings>
   sendTestEmail(to: string): Promise<void>
+  /** Business Owners only. */
+  getMcpKeys(businessSpaceId: string): Promise<McpKey[]>
   /** null when there is no backend (demo data). */
   getBackendInfo(): Promise<BackendInfo | null>
   /** Everyone in the space, deactivated people included. */

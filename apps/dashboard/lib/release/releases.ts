@@ -13,6 +13,18 @@ export interface Release {
  */
 export const RELEASES: Release[] = [
   {
+    version: "0.11.0",
+    date: "2026-12-26",
+    title: "Connect Claude",
+    highlights: [
+      "Business Owners can create keys on the MCP page to connect Claude.",
+      "Copy a ready-made setup for Claude Desktop, Claude Code or Claude on the web.",
+      "Claude can look up listings and clients, but can't change anything.",
+      "Remove a key to disconnect Claude at once.",
+      "Drafts are now found with the status filter on Listings.",
+    ],
+  },
+  {
     version: "0.10.0",
     date: "2026-12-26",
     title: "Safe editing and MCP page",

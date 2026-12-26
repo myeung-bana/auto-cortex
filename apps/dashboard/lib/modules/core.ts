@@ -27,7 +27,7 @@ export const CORE_MODULES: WorkspaceModule[] = [
       href: `/taxonomies/${item.key}`,
     })),
   },
-  { id: "mcp", label: "MCP", href: ROUTES.mcp, icon: "Plug", order: 50 },
+  { id: "mcp", label: "MCP", href: ROUTES.mcp, icon: "Plug", ownerOnly: true, order: 50 },
   {
     id: "settings",
     label: "Settings",

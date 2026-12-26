@@ -22,10 +22,12 @@ import type {
   EmailSettings,
   ListingFilters,
   ListingPatch,
+  McpKey,
   MediaFilters,
   MediaPage,
   MediaPatch,
   MediaUpload,
+  NewMcpKey,
 } from "../data/types"
 import type { TaxonomyInput, TaxonomyKey, TaxonomyRecord } from "../taxonomies/types"
 import { callFunction } from "./http"
@@ -51,6 +53,13 @@ export const workspaceApi = {
     get: () => callFunction<EmailSettings>("workspace-email", "get"),
     sendTest: (to: string) =>
       callFunction<{ to: string }>("workspace-email", "sendTest", { input: { to } }),
+  },
+
+  mcp: {
+    list: () => callFunction<McpKey[]>("workspace-mcp", "list"),
+    create: (name: string) =>
+      callFunction<NewMcpKey>("workspace-mcp", "create", { input: { name } }),
+    remove: (id: string) => callFunction<boolean>("workspace-mcp", "remove", { id }),
   },
 
   about: {

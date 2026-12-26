@@ -11,12 +11,10 @@ export function PublishButton({
   listingId,
   title,
   updatedAt,
-  size,
 }: {
   listingId: string
   title: string
   updatedAt: string
-  size?: "sm"
 }) {
   const [pending, startTransition] = useTransition()
 
@@ -33,7 +31,7 @@ export function PublishButton({
   }
 
   return (
-    <Button type="button" size={size} disabled={pending} onClick={publish} aria-label={`Publish ${title}`}>
+    <Button type="button" disabled={pending} onClick={publish} aria-label={`Publish ${title}`}>
       <Send className="h-4 w-4" />
       {pending ? "Publishing…" : "Publish"}
     </Button>
