@@ -3,6 +3,7 @@ export const ROUTES = {
   masterLogin: "/master-console/login",
   forgotPassword: "/forgot-password",
   resetPassword: "/reset-password",
+  newPassword: "/new-password",
   dashboard: "/",
   clients: "/clients",
   clientNew: "/clients/new",

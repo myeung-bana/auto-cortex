@@ -2,6 +2,8 @@ import { cookieName } from "../instance"
 
 export const ACCESS_TOKEN_COOKIE = cookieName("access-token")
 export const REFRESH_TOKEN_COOKIE = cookieName("refresh-token")
+/** Access token of someone who signed in with a temporary password. Opens nothing but /new-password. */
+export const INVITED_COOKIE = cookieName("invited-session")
 
 const REFRESH_TOKEN_MAX_AGE = 60 * 60 * 24 * 30
 

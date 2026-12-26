@@ -21,7 +21,9 @@ export function getLoginOptions() {
       (s) => s.id === user.businessSpaceId
     )
     if (!space?.isActive) return []
-    const role = user.role === "BUSINESS_OWNER" ? "Owner" : "Staff"
+    const role =
+      (user.role === "BUSINESS_OWNER" ? "Owner" : "Staff") +
+      ((user.inviteStatus ?? "ACTIVE") === "ACTIVE" ? "" : ", first sign-in")
     return [{ id: user.id, label: `${user.displayName} — ${space.name} (${role})` }]
   })
 }

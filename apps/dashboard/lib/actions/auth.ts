@@ -11,9 +11,11 @@ import {
   signInWithPassword,
   type NhostSession,
 } from "../api/auth"
-import { errorMessage } from "../api/errors"
+import { accountApi } from "../api/account"
+import { ApiError, errorMessage } from "../api/errors"
 import {
   homeForRole,
+  isInvitedSession,
   roleFromSession,
   roleMatchesPortal,
   wrongPortalMessage,
@@ -23,8 +25,15 @@ import { isMockMode } from "../config"
 import { ROUTES } from "../constants/routes"
 import { MASTER_SESSION_COOKIE, SUPER_ADMIN } from "../master/session"
 import { REFRESH_TOKEN_COOKIE } from "../session/constants"
+import { activateMockUser } from "../mock/invites"
 import { SESSION_COOKIE, getUserById } from "../session/mock-session"
-import { clearSession, storeSession } from "../session/tokens"
+import {
+  clearInvitedSession,
+  clearSession,
+  readInvitedSession,
+  storeInvitedSession,
+  storeSession,
+} from "../session/tokens"
 import { flashToast } from "../toast/flash"
 
 export interface FormState {
@@ -81,6 +90,13 @@ export async function signInWithPasswordAction(
     return { error: errorMessage(error, "Sign-in failed"), email }
   }
 
+  if (portal === "workspace" && isInvitedSession(session)) {
+    // Only the short-lived access token is kept, so nothing can be refreshed later.
+    await revokeSession(session.refreshToken).catch(() => {})
+    await storeInvitedSession(session.accessToken, session.accessTokenExpiresIn)
+    redirect(ROUTES.newPassword)
+  }
+
   const role = roleFromSession(session)
   if (!role || !roleMatchesPortal(role, portal)) {
     await revokeSession(session.refreshToken).catch(() => {})
@@ -106,15 +122,72 @@ export async function requestPasswordResetAction(
   return { message: "If an account exists for that email, a reset link is on its way." }
 }
 
+const passwordPair = {
+  password: z.string().min(9, "Use at least 9 characters").max(50, "Use at most 50 characters"),
+  confirm: z.string(),
+}
+const matching = (value: { password: string; confirm: string }) => value.password === value.confirm
+const mismatch = { message: "Passwords do not match" }
+
+const firstPassword = z.object(passwordPair).refine(matching, mismatch)
 const newPassword = z
   .object({
     ticket: z.string().min(1, "This reset link is invalid. Request a new one."),
-    password: z.string().min(9, "Use at least 9 characters"),
-    confirm: z.string(),
+    ...passwordPair,
   })
-  .refine((value) => value.password === value.confirm, {
-    message: "Passwords do not match",
+  .refine(matching, mismatch)
+
+/** Signs in with the password that was just saved. Changing it ended every earlier session. */
+async function enterWithNewPassword(email: string, password: string): Promise<never> {
+  let session: NhostSession
+  try {
+    session = await signInWithPassword(email, password)
+  } catch {
+    await flashToast({ type: "success", message: "Password saved", description: "Sign in with it." })
+    redirect(ROUTES.login)
+  }
+  const role = roleFromSession(session)
+  if (!role) redirect(ROUTES.login)
+  await storeSession(session)
+  await welcome(role === "superadmin" ? "master" : "workspace", "Password saved. You are signed in")
+  redirect(homeForRole(role))
+}
+
+/** First sign-in of an invited person: replaces the temporary password. */
+export async function setFirstPasswordAction(
+  _state: FormState,
+  formData: FormData
+): Promise<FormState> {
+  const invited = await readInvitedSession()
+  if (!invited) redirect(ROUTES.login)
+  const parsed = firstPassword.safeParse({
+    password: formData.get("password"),
+    confirm: formData.get("confirm"),
   })
+  if (!parsed.success) return { error: parsed.error.issues[0].message }
+
+  if (isMockMode()) {
+    const user = getUserById(invited)
+    await clearInvitedSession()
+    if (!user) redirect(ROUTES.login)
+    activateMockUser(user)
+    setMockUser(await cookies(), user.id)
+    await welcome("workspace", "Password saved. You are signed in")
+    redirect(ROUTES.dashboard)
+  }
+
+  let email: string
+  try {
+    ;({ email } = await accountApi.setFirstPassword(invited, parsed.data.password))
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 401) {
+      return { error: "This took too long. Go back and sign in with your temporary password again." }
+    }
+    return { error: errorMessage(error, "Could not save the password") }
+  }
+  await clearInvitedSession()
+  return enterWithNewPassword(email, parsed.data.password)
+}
 
 export async function setPasswordAction(
   _state: FormState,
@@ -133,8 +206,15 @@ export async function setPasswordAction(
   } catch {
     return { error: "This reset link has expired. Request a new one." }
   }
+  let email = session.email
   try {
-    await setPassword(session.accessToken, parsed.data.password)
+    if (isInvitedSession(session)) {
+      // "Forgot password" before the first sign-in: this is their first password too.
+      ;({ email } = await accountApi.setFirstPassword(session.accessToken, parsed.data.password))
+      await clearInvitedSession()
+    } else {
+      await setPassword(session.accessToken, parsed.data.password)
+    }
   } catch (error) {
     return {
       error: errorMessage(error, "Could not update the password"),
@@ -142,14 +222,11 @@ export async function setPasswordAction(
     }
   }
 
-  const role = roleFromSession(session)
-  if (!role) {
-    await revokeSession(session.refreshToken).catch(() => {})
-    return { error: "Could not determine account type after reset." }
+  if (!email) {
+    await flashToast({ type: "success", message: "Password saved", description: "Sign in with it." })
+    redirect(ROUTES.login)
   }
-  await storeSession(session)
-  await welcome(role === "superadmin" ? "master" : "workspace", "Password saved. You are signed in")
-  redirect(homeForRole(role))
+  return enterWithNewPassword(email, parsed.data.password)
 }
 
 async function endSession() {
@@ -202,8 +279,11 @@ export async function signInMaster() {
 }
 
 export async function signIn(userId: string) {
-  if (!isMockMode() || !getUserById(userId)) {
-    redirect(`${ROUTES.login}?error=invalid`)
+  const user = isMockMode() ? getUserById(userId) : null
+  if (!user) redirect(`${ROUTES.login}?error=invalid`)
+  if ((user.inviteStatus ?? "ACTIVE") !== "ACTIVE") {
+    await storeInvitedSession(user.id, 15 * 60)
+    redirect(ROUTES.newPassword)
   }
   const cookieStore = await cookies()
   cookieStore.delete(MASTER_SESSION_COOKIE)

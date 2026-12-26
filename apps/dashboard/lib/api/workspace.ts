@@ -11,6 +11,7 @@ import type {
   MediaUsage,
   User,
   GeneralSettingsInput,
+  InviteUserInput,
 } from "@autocore/utils"
 import type {
   BackendInfo,
@@ -26,6 +27,13 @@ import type {
 } from "../data/types"
 import type { TaxonomyInput, TaxonomyKey, TaxonomyRecord } from "../taxonomies/types"
 import { callFunction } from "./http"
+
+export interface InviteResponse {
+  email: string
+  inviteSent: boolean
+  /** Why the email was not sent. */
+  reason: string | null
+}
 
 export const workspaceApi = {
   space: {
@@ -55,10 +63,10 @@ export const workspaceApi = {
 
   users: {
     list: () => callFunction<User[]>("workspace-users", "list"),
-    invite: (input: { email: string; displayName: string }) =>
-      callFunction<{ email: string; inviteSent: boolean }>("workspace-users", "invite", {
-        input,
-      }),
+    invite: (input: InviteUserInput) =>
+      callFunction<InviteResponse>("workspace-users", "invite", { input }),
+    resendInvite: (id: string) =>
+      callFunction<InviteResponse>("workspace-users", "resendInvite", { id }),
   },
 
   clients: {

@@ -3,6 +3,7 @@ import { cookies } from "next/headers"
 import { refreshSession, type NhostSession } from "../api/auth"
 import {
   ACCESS_TOKEN_COOKIE,
+  INVITED_COOKIE,
   REFRESH_TOKEN_COOKIE,
   sessionCookieOptions,
   sessionCookies,
@@ -23,6 +24,19 @@ export async function clearSession() {
   const store = await cookies()
   store.delete(ACCESS_TOKEN_COOKIE)
   store.delete(REFRESH_TOKEN_COOKIE)
+}
+
+/** In demo mode the value is the demo user's id. */
+export async function storeInvitedSession(accessToken: string, maxAge: number) {
+  ;(await cookies()).set(INVITED_COOKIE, accessToken, sessionCookieOptions(maxAge))
+}
+
+export async function readInvitedSession() {
+  return (await cookies()).get(INVITED_COOKIE)?.value ?? null
+}
+
+export async function clearInvitedSession() {
+  ;(await cookies()).delete(INVITED_COOKIE)
 }
 
 /** Cookies are writable in server actions and route handlers, not while rendering. */

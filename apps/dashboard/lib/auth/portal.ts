@@ -6,17 +6,26 @@ import type { SessionRole } from "../session"
 /** Which product surface the sign-in form belongs to. */
 export type AuthPortal = "workspace" | "master"
 
-export function roleFromAccessToken(accessToken: string): SessionRole | null {
+function defaultRole(accessToken: string): unknown {
   try {
     const claims = decodeJwt(accessToken)["https://hasura.io/jwt/claims"] as
       | Record<string, unknown>
       | undefined
-    const role = claims?.["x-hasura-default-role"]
-    if (role === "user" || role === "business_owner" || role === "superadmin") return role
-    return null
+    return claims?.["x-hasura-default-role"]
   } catch {
     return null
   }
+}
+
+export function roleFromAccessToken(accessToken: string): SessionRole | null {
+  const role = defaultRole(accessToken)
+  if (role === "user" || role === "business_owner" || role === "superadmin") return role
+  return null
+}
+
+/** Signed in with a temporary password: the Backend gives a role once it is replaced. */
+export function isInvitedSession(session: NhostSession) {
+  return defaultRole(session.accessToken) === "me"
 }
 
 export function roleFromSession(session: NhostSession): SessionRole | null {

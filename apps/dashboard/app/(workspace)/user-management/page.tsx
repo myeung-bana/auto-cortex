@@ -17,9 +17,10 @@ import {
 import { getDataProvider } from "@/lib/data"
 import { getSessionUser } from "@/lib/session"
 import { ROUTES } from "@/lib/constants/routes"
-import { USER_ROLE_LABELS } from "@autocore/utils"
+import { INVITE_STATUS_LABELS, USER_ROLE_LABELS } from "@autocore/utils"
 import { SeatUsageMeter } from "@/components/settings/seat-usage-meter"
 import { InviteUserDialog } from "@/components/settings/invite-user-dialog"
+import { ResendInviteButton } from "@/components/settings/resend-invite-button"
 
 export default async function UserManagementPage() {
   const user = await getSessionUser()
@@ -61,8 +62,8 @@ export default async function UserManagementPage() {
         <CardHeader>
           <CardTitle className="text-lg">Team Members</CardTitle>
           <CardDescription>
-            {users.length} active user{users.length !== 1 ? "s" : ""} in this
-            space
+            {users.length} {users.length === 1 ? "person" : "people"} in this space, including
+            invitations
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -72,6 +73,10 @@ export default async function UserManagementPage() {
                 <TableHead>Name</TableHead>
                 <TableHead>Email</TableHead>
                 <TableHead>Role</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>
+                  <span className="sr-only">Actions</span>
+                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -94,6 +99,12 @@ export default async function UserManagementPage() {
                     >
                       {USER_ROLE_LABELS[member.role]}
                     </Badge>
+                  </TableCell>
+                  <TableCell>{INVITE_STATUS_LABELS[member.inviteStatus ?? "ACTIVE"]}</TableCell>
+                  <TableCell className="text-right">
+                    {(member.inviteStatus ?? "ACTIVE") !== "ACTIVE" && (
+                      <ResendInviteButton userId={member.id} email={member.email} />
+                    )}
                   </TableCell>
                 </TableRow>
               ))}
