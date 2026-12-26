@@ -13,6 +13,18 @@ export interface Release {
  */
 export const RELEASES: Release[] = [
   {
+    version: "0.10.0",
+    date: "2026-12-26",
+    title: "Safe editing and MCP page",
+    highlights: [
+      "Save a listing as a draft and publish it when it is ready.",
+      "A warning when someone else changed a listing or client after you opened it.",
+      "Save only the fields you changed and keep the other person's edits.",
+      "Listings and clients refresh when you come back to the page.",
+      "MCP page with drafts to review. Connecting Claude comes later.",
+    ],
+  },
+  {
     version: "0.9.0",
     date: "2026-12-26",
     title: "Team management and Help",
