@@ -20,6 +20,7 @@ import {
   type BusinessNature,
 } from "@autocore/utils"
 import { toast } from "sonner"
+import { FeatureCheckboxes } from "@/components/listings/feature-checkboxes"
 import type { ListingOption } from "@/lib/taxonomies/types"
 import { instance, mileageLabel } from "@/lib/instance"
 
@@ -40,8 +41,6 @@ interface ListingFormProps {
   onSubmit: (values: CreateListingInput) => Promise<void>
   submitLabel?: string
 }
-
-const FEATURE_GROUPS = ["safety", "comfort", "technology", "exterior"] as const
 
 export function ListingForm({
   nature,
@@ -94,13 +93,6 @@ export function ListingForm({
     nature === "SECOND_HAND_DEALER"
       ? (["AVAILABLE", "RESERVED", "SOLD"] as const)
       : (["AVAILABLE", "RENTED"] as const)
-
-  function toggleFeature(slug: string) {
-    const next = features.includes(slug)
-      ? features.filter((item) => item !== slug)
-      : [...features, slug]
-    setValue("features", next)
-  }
 
   return (
     <form onSubmit={rhfHandleSubmit(handleSubmit)} className="space-y-4">
@@ -225,31 +217,11 @@ export function ListingForm({
 
       <div className="space-y-3">
         <Label>Features</Label>
-        {FEATURE_GROUPS.map((group) => {
-          const groupFeatures = options.features.filter(
-            (feature) => feature.category === group
-          )
-          if (groupFeatures.length === 0) return null
-          return (
-            <div key={group}>
-              <p className="text-muted-foreground mb-2 text-xs capitalize">
-                {group}
-              </p>
-              <div className="grid gap-2 sm:grid-cols-2">
-                {groupFeatures.map((feature) => (
-                  <label key={feature.slug} className="flex items-center gap-2 text-sm">
-                    <input
-                      type="checkbox"
-                      checked={features.includes(feature.slug)}
-                      onChange={() => toggleFeature(feature.slug)}
-                    />
-                    {feature.label}
-                  </label>
-                ))}
-              </div>
-            </div>
-          )
-        })}
+        <FeatureCheckboxes
+          features={options.features}
+          selected={features}
+          onChange={(next) => setValue("features", next)}
+        />
       </div>
 
       <div className="space-y-2">

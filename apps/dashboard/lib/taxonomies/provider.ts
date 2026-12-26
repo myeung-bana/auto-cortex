@@ -56,7 +56,10 @@ export async function getTaxonomyRecord(key: TaxonomyKey, id: string) {
 }
 
 function toOptions(records: TaxonomyRecord[]): ListingOption[] {
-  return [...records]
+  // A space's own term replaces the shared one with the same slug.
+  const own = new Set(records.filter((item) => !isShared(item)).map((item) => item.slug))
+  return records
+    .filter((item) => !isShared(item) || !own.has(item.slug))
     .sort((a, b) => a.sortOrder - b.sortOrder)
     .filter((item) => item.kind === "range" || item.isActive)
     .map((item) => ({
