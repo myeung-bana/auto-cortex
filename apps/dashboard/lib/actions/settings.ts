@@ -1,0 +1,28 @@
+"use server"
+
+import { revalidatePath } from "next/cache"
+import { generalSettingsSchema, type GeneralSettingsInput } from "@autocore/utils"
+import { errorMessage } from "../api/errors"
+import { getDataProvider } from "../data"
+import { getSessionUser } from "../session"
+
+export async function saveGeneralSettingsAction(
+  input: GeneralSettingsInput
+): Promise<{ error?: string }> {
+  const user = await getSessionUser()
+  if (!user) return { error: "Your session has ended. Sign in again to save." }
+  if (user.role !== "BUSINESS_OWNER") {
+    return { error: "Only the business owner can change these settings" }
+  }
+  const parsed = generalSettingsSchema.safeParse(input)
+  if (!parsed.success) return { error: parsed.error.issues[0].message }
+
+  try {
+    await getDataProvider().updateGeneralSettings(user.businessSpaceId, parsed.data)
+  } catch (error) {
+    return { error: errorMessage(error, "The settings could not be saved") }
+  }
+  // The header shows the name and every page shows dates in the timezone.
+  revalidatePath("/", "layout")
+  return {}
+}

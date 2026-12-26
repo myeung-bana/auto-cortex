@@ -14,7 +14,8 @@ import { ConfirmAction } from "@/components/actions/confirm-action"
 import { getDataProvider } from "@/lib/data"
 import { getSessionUser } from "@/lib/session"
 import { ROUTES } from "@/lib/constants/routes"
-import { formatDateTime, formatListingPrice } from "@/lib/format"
+import { SpaceTime } from "@/components/settings/space-time"
+import { formatListingPrice } from "@/lib/format"
 import { getTaxonomyLabeler } from "@/lib/taxonomies/provider"
 import { ListingStatusBadge } from "@/components/listings/listing-status-badge"
 import { archiveListingAction } from "@/lib/actions/listings"
@@ -84,7 +85,7 @@ export default async function ListingDetailPage({
       <div className="flex items-center gap-3">
         <ListingStatusBadge status={listing.status} />
         <span className="text-muted-foreground text-sm">
-          Updated {formatDateTime(listing.updatedAt)}
+          Updated <SpaceTime value={listing.updatedAt} format="datetime" />
         </span>
       </div>
 

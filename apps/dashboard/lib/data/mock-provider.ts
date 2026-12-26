@@ -91,6 +91,13 @@ export const mockProvider: DataProvider = {
     return { ...space, seatsUsed: countSeatsUsed(store, space.id) }
   },
 
+  async updateGeneralSettings(businessSpaceId, { name, ...settings }) {
+    const space = getMemoryStore().businessSpaces.find((s) => s.id === businessSpaceId)
+    if (!space) throw new ApiError(404, "Business Space not found")
+    space.name = name
+    space.settings = { ...space.settings, ...settings }
+  },
+
   async getUsers(businessSpaceId) {
     const store = getMemoryStore()
     return store.users.filter(

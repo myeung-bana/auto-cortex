@@ -29,6 +29,8 @@ export interface InstanceConfig {
   locale: {
     /** BCP 47 locale for dates and numbers, e.g. "en-HK". */
     format: string
+    /** IANA timezone for a space that has not chosen its own in Settings. */
+    timeZone: string
     /**
      * Second language for taxonomy names (stored in the name_zh / label_zh columns).
      * null hides those fields.

@@ -11,6 +11,7 @@ import type {
   MediaAsset,
   MediaUsage,
   User,
+  GeneralSettingsInput,
 } from "@autocore/utils"
 
 export interface ClientFilters {
@@ -82,6 +83,10 @@ export interface DashboardStats {
 
 export interface DataProvider {
   getBusinessSpace(businessSpaceId: string): Promise<BusinessSpace | null>
+  updateGeneralSettings(
+    businessSpaceId: string,
+    input: GeneralSettingsInput
+  ): Promise<void>
   getUsers(businessSpaceId: string): Promise<User[]>
   getClients(
     businessSpaceId: string,

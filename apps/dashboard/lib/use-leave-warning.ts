@@ -18,7 +18,7 @@ export function useLeaveWarning(unsaved: boolean) {
       const link = (event.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null
       if (!link || link.target === "_blank") return
       if (link.pathname === location.pathname && link.hash) return
-      if (!window.confirm("Leave without saving? Your changes to this listing will be lost.")) {
+      if (!window.confirm("Leave without saving? Your changes will be lost.")) {
         event.preventDefault()
         event.stopPropagation()
       }

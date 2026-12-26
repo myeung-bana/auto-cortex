@@ -10,6 +10,9 @@ export const nhostProvider: DataProvider = {
   async getBusinessSpace() {
     return (await workspaceApi.space.get()).space
   },
+  async updateGeneralSettings(_space, input) {
+    await workspaceApi.space.update(input)
+  },
   getUsers: () => workspaceApi.users.list(),
 
   getClients: (_space, filters) => workspaceApi.clients.list(filters),

@@ -20,6 +20,7 @@ const instanceConfig: InstanceConfig = {
   },
   locale: {
     format: "en-HK",
+    timeZone: "Asia/Hong_Kong",
     secondaryNames: { label: "Traditional Chinese" },
   },
   money: {

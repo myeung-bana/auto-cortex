@@ -5,7 +5,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@autocore/ui"
-import { formatRelativeTime } from "@/lib/format"
+import { SpaceTime } from "@/components/settings/space-time"
 import type { ActivityEvent } from "@autocore/utils"
 import { Activity } from "lucide-react"
 
@@ -34,7 +34,7 @@ export function RecentActivity({ events }: RecentActivityProps) {
                 <div>
                   <p className="text-sm">{event.description}</p>
                   <p className="text-muted-foreground text-xs">
-                    {formatRelativeTime(event.createdAt)}
+                    <SpaceTime value={event.createdAt} format="relative" />
                   </p>
                 </div>
               </li>

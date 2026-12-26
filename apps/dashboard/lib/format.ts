@@ -24,14 +24,14 @@ export function formatListingPrice(
   })
 }
 
-export function formatDate(date: string | Date) {
-  return formatDateBase(date, instance.locale.format)
+export function formatDate(date: string | Date, timeZone = instance.locale.timeZone) {
+  return formatDateBase(date, instance.locale.format, timeZone)
 }
 
-export function formatDateTime(date: string | Date) {
-  return formatDateTimeBase(date, instance.locale.format)
+export function formatDateTime(date: string | Date, timeZone = instance.locale.timeZone) {
+  return formatDateTimeBase(date, instance.locale.format, timeZone)
 }
 
-export function formatRelativeTime(date: string | Date) {
-  return formatRelativeTimeBase(date, instance.locale.format)
+export function formatRelativeTime(date: string | Date, timeZone = instance.locale.timeZone) {
+  return formatRelativeTimeBase(date, instance.locale.format, timeZone)
 }

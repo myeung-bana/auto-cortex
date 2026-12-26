@@ -5,9 +5,11 @@ import { getDataProvider } from "@/lib/data"
 import { ROUTES } from "@/lib/constants/routes"
 import { canOpenPath, modulesFor } from "@/lib/modules"
 import { getMasterSession, getSessionClaims, getSessionUser, sidebarCollapsed } from "@/lib/session"
+import { spaceTimeZone } from "@/lib/settings/time-zones"
 import { AppShell } from "@/components/layout/app-shell"
 import { AppSidebar } from "@/components/layout/app-sidebar"
 import { UserMenu } from "@/components/layout/user-menu"
+import { TimeZoneProvider } from "@/components/settings/space-time"
 import { ThemeSwitch } from "@/components/theme/theme-switch"
 
 export default async function WorkspaceLayout({
@@ -52,7 +54,7 @@ export default async function WorkspaceLayout({
         </>
       }
     >
-      {children}
+      <TimeZoneProvider timeZone={spaceTimeZone(businessSpace)}>{children}</TimeZoneProvider>
     </AppShell>
   )
 }

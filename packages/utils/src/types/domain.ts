@@ -14,6 +14,11 @@ export type ListingStatus = "AVAILABLE" | "RESERVED" | "SOLD" | "RENTED"
 export interface SpaceSettings {
   /** Module ids switched off for this space only. */
   disabledModules?: string[]
+  /** Public website title. Empty or missing: use the space's name. */
+  siteTitle?: string
+  tagline?: string
+  /** IANA name, e.g. "Asia/Hong_Kong". Missing: the install's default. */
+  timezone?: string
   [key: string]: unknown
 }
 
