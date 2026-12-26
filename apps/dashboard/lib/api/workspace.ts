@@ -84,8 +84,8 @@ export const workspaceApi = {
     get: (id: string) => callFunction<Client | null>("workspace-clients", "get", { id }),
     create: (input: CreateClientInput) =>
       callFunction<Client>("workspace-clients", "create", { input }),
-    update: (id: string, input: Partial<CreateClientInput>) =>
-      callFunction<Client | null>("workspace-clients", "update", { id, input }),
+    update: (id: string, input: Partial<CreateClientInput>, expectedUpdatedAt?: string) =>
+      callFunction<Client | null>("workspace-clients", "update", { id, input, expectedUpdatedAt }),
     archive: (id: string) => callFunction<boolean>("workspace-clients", "archive", { id }),
   },
 
@@ -95,8 +95,8 @@ export const workspaceApi = {
     get: (id: string) => callFunction<Listing | null>("workspace-listings", "get", { id }),
     create: (input: CreateListingInput) =>
       callFunction<Listing>("workspace-listings", "create", { input }),
-    update: (id: string, input: Partial<CreateListingInput>) =>
-      callFunction<Listing | null>("workspace-listings", "update", { id, input }),
+    update: (id: string, input: Partial<CreateListingInput>, expectedUpdatedAt?: string) =>
+      callFunction<Listing | null>("workspace-listings", "update", { id, input, expectedUpdatedAt }),
     patch: (id: string, patch: ListingPatch) =>
       callFunction<Listing | null>("workspace-listings", "patch", { id, patch }),
     archive: (id: string) => callFunction<boolean>("workspace-listings", "archive", { id }),

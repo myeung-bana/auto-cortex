@@ -5,7 +5,7 @@ import type {
   CreateClientInput,
   CreateListingInput,
   Listing,
-  ListingStatus,
+  StockStatus,
   MediaAsset,
   MediaUsage,
   User,
@@ -27,6 +27,16 @@ import { ApiError } from "../api/errors"
 import { instance } from "../instance"
 import { MEDIA_TYPES } from "../media/shared"
 import { getMockUser } from "../mock/users"
+
+function assertUnchanged(
+  record: { updatedAt: string },
+  expected: string | undefined,
+  what: string
+) {
+  if (expected && record.updatedAt !== expected) {
+    throw new ApiError(409, `Someone else changed this ${what} after you opened it`, "record-changed")
+  }
+}
 
 function matchesSearch(value: string | null | undefined, search: string): boolean {
   if (!value) return false
@@ -189,7 +199,7 @@ export const mockProvider: DataProvider = {
     return client
   },
 
-  async updateClient(businessSpaceId, clientId, input) {
+  async updateClient(businessSpaceId, clientId, input, expectedUpdatedAt) {
     const store = getMemoryStore()
     const index = store.clients.findIndex(
       (c) => c.businessSpaceId === businessSpaceId && c.id === clientId
@@ -197,6 +207,7 @@ export const mockProvider: DataProvider = {
     if (index === -1) return null
 
     const existing = store.clients[index]
+    assertUnchanged(existing, expectedUpdatedAt, "client")
     const updated: Client = {
       ...existing,
       fullName: input.fullName ?? existing.fullName,
@@ -309,7 +320,7 @@ export const mockProvider: DataProvider = {
     return listing
   },
 
-  async updateListing(businessSpaceId, listingId, input) {
+  async updateListing(businessSpaceId, listingId, input, expectedUpdatedAt) {
     const store = getMemoryStore()
     const index = store.listings.findIndex(
       (l) => l.businessSpaceId === businessSpaceId && l.id === listingId
@@ -317,6 +328,7 @@ export const mockProvider: DataProvider = {
     if (index === -1) return null
 
     const existing = store.listings[index]
+    assertUnchanged(existing, expectedUpdatedAt, "listing")
     const newStatus = input.status ?? existing.status
     const updated: Listing = {
       ...existing,
@@ -535,20 +547,23 @@ export const mockProvider: DataProvider = {
       (c) => new Date(c.createdAt).getTime() >= thirtyDaysAgo
     ).length
 
-    const listingsByStatus: Record<ListingStatus, number> = {
+    const listingsByStatus: Record<StockStatus, number> = {
       AVAILABLE: 0,
       RESERVED: 0,
       SOLD: 0,
       RENTED: 0,
     }
-    for (const listing of listings) {
-      listingsByStatus[listing.status]++
+    let draftListings = 0
+    for (const { status } of listings) {
+      if (status === "DRAFT") draftListings++
+      else listingsByStatus[status]++
     }
 
     const stats: DashboardStats = {
       totalClients: clients.length,
       newClientsLast30Days,
-      totalListings: listings.length,
+      totalListings: listings.length - draftListings,
+      draftListings,
       listingsByStatus,
       seatLimit: space.seatLimit,
       seatsUsed: countSeatsUsed(store, space.id),

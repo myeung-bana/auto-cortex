@@ -76,7 +76,11 @@ export default async function DashboardPage() {
         <StatCard
           title="Total Listings"
           value={stats.totalListings}
-          description={`${stats.listingsByStatus.AVAILABLE} available`}
+          description={`${stats.listingsByStatus.AVAILABLE} available${
+            stats.draftListings
+              ? `, plus ${stats.draftListings} ${stats.draftListings === 1 ? "draft" : "drafts"}`
+              : ""
+          }`}
           icon={<Car className="text-primary-text h-4 w-4" />}
         />
         <StatCard

@@ -6,17 +6,18 @@ import {
   CardHeader,
   CardTitle,
 } from "@autocore/ui"
-import type { BusinessNature, ListingStatus } from "@autocore/utils"
+import type { BusinessNature, StockStatus } from "@autocore/utils"
 import { LISTING_STATUS_LABELS } from "@autocore/utils"
 import { BarChart3 } from "lucide-react"
+import { stockStatuses } from "@/lib/listings/statuses"
 
 interface ListingsByStatusProps {
-  stats: Record<ListingStatus, number>
+  stats: Record<StockStatus, number>
   nature: BusinessNature
 }
 
 const STATUS_VARIANT: Record<
-  ListingStatus,
+  StockStatus,
   "success" | "warning" | "default" | "secondary"
 > = {
   AVAILABLE: "success",
@@ -26,10 +27,7 @@ const STATUS_VARIANT: Record<
 }
 
 export function ListingsByStatus({ stats, nature }: ListingsByStatusProps) {
-  const relevantStatuses: ListingStatus[] =
-    nature === "SECOND_HAND_DEALER"
-      ? ["AVAILABLE", "RESERVED", "SOLD"]
-      : ["AVAILABLE", "RENTED"]
+  const relevantStatuses = stockStatuses(nature)
 
   const total = relevantStatuses.reduce((sum, s) => sum + stats[s], 0)
 

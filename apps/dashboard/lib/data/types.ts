@@ -8,6 +8,7 @@ import type {
   ListingImage,
   ListingMoney,
   ListingStatus,
+  StockStatus,
   MediaAsset,
   MediaUsage,
   User,
@@ -92,8 +93,11 @@ export interface BackendInfo {
 export interface DashboardStats {
   totalClients: number
   newClientsLast30Days: number
+  /** Without drafts. */
   totalListings: number
-  listingsByStatus: Record<ListingStatus, number>
+  /** Missing from a Backend older than v0.11.0. */
+  draftListings?: number
+  listingsByStatus: Record<StockStatus, number>
   seatLimit: number
   seatsUsed: number
   soldThisMonth?: number
@@ -130,7 +134,9 @@ export interface DataProvider {
   updateClient(
     businessSpaceId: string,
     clientId: string,
-    input: Partial<CreateClientInput>
+    input: Partial<CreateClientInput>,
+    /** Refuses (ApiError 409, `record-changed`) when the client no longer has this `updatedAt`. */
+    expectedUpdatedAt?: string
   ): Promise<Client | null>
   archiveClient(businessSpaceId: string, clientId: string): Promise<boolean>
   getListings(
@@ -149,7 +155,9 @@ export interface DataProvider {
   updateListing(
     businessSpaceId: string,
     listingId: string,
-    input: Partial<CreateListingInput>
+    input: Partial<CreateListingInput>,
+    /** Refuses (ApiError 409, `record-changed`) when the listing no longer has this `updatedAt`. */
+    expectedUpdatedAt?: string
   ): Promise<Listing | null>
   patchListing(
     businessSpaceId: string,

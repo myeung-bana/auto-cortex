@@ -8,7 +8,9 @@ export type Transmission = "AUTOMATIC" | "MANUAL"
 
 export type VehicleCondition = "NEW" | "USED" | "CERTIFIED_PRE_OWNED"
 
-export type ListingStatus = "AVAILABLE" | "RESERVED" | "SOLD" | "RENTED"
+/** DRAFT is still being prepared: not counted as stock, not for a public website. */
+export type ListingStatus = "DRAFT" | StockStatus
+export type StockStatus = "AVAILABLE" | "RESERVED" | "SOLD" | "RENTED"
 
 /** Per-space settings stored in business_spaces.settings (jsonb). Add-ons may add keys. */
 export interface SpaceSettings {
@@ -176,6 +178,7 @@ export const BUSINESS_NATURE_LABELS: Record<BusinessNature, string> = {
 }
 
 export const LISTING_STATUS_LABELS: Record<ListingStatus, string> = {
+  DRAFT: "Draft",
   AVAILABLE: "Available",
   RESERVED: "Reserved",
   SOLD: "Sold",

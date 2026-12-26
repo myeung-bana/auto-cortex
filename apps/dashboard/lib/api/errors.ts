@@ -12,7 +12,7 @@ export class ApiError extends Error {
 }
 
 /**
- * Functions reply with `{ error: message }`; Nhost Auth replies with
+ * Functions reply with `{ error: message, code? }`; Nhost Auth replies with
  * `{ message, error: code }`.
  */
 export function toApiError(error: unknown, fallback = "The request failed"): ApiError {
@@ -23,7 +23,9 @@ export function toApiError(error: unknown, fallback = "The request failed"): Api
   if (!error.response || status >= 500) {
     return new ApiError(status, "The service is unavailable. Try again shortly.")
   }
-  const body = error.response.data as { error?: unknown; message?: unknown } | undefined
+  const body = error.response.data as
+    | { error?: unknown; message?: unknown; code?: unknown }
+    | undefined
   const message =
     typeof body?.message === "string"
       ? body.message
@@ -33,7 +35,9 @@ export function toApiError(error: unknown, fallback = "The request failed"): Api
   const code =
     typeof body?.message === "string" && typeof body?.error === "string"
       ? body.error
-      : undefined
+      : typeof body?.code === "string"
+        ? body.code
+        : undefined
   return new ApiError(status, message, code)
 }
 

@@ -4,8 +4,9 @@ import { Badge } from "@autocore/ui"
 
 const VARIANT_MAP: Record<
   ListingStatus,
-  "success" | "warning" | "default" | "secondary"
+  "success" | "warning" | "default" | "secondary" | "outline"
 > = {
+  DRAFT: "outline",
   AVAILABLE: "success",
   RESERVED: "warning",
   SOLD: "default",

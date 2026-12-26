@@ -50,6 +50,7 @@ export default async function EditClientPage({ params }: EditClientPageProps) {
               address: client.address ?? "",
               notes: client.notes ?? "",
             }}
+            updatedAt={client.updatedAt}
             onSubmit={updateClientAction.bind(null, clientId)}
             submitLabel="Update Client"
           />
