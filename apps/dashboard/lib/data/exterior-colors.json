@@ -1,13 +1,13 @@
 [
   {
-    "id": "c1d5d856-a420-5f62-aeff-b9977d2c43e6",
+    "id": "72811673-9659-53ce-92d7-0793e14c59ee",
     "business_space_id": null,
-    "slug": "white",
+    "slug": "beige",
     "name": {
-      "en": "White",
-      "zh-Hant": "白色"
+      "en": "Beige",
+      "zh-Hant": "米色"
     },
-    "hex": "#FFFFFF",
+    "hex": "#D9C9A3",
     "sort_order": 0,
     "is_active": true
   },
@@ -24,42 +24,6 @@
     "is_active": true
   },
   {
-    "id": "53f11e94-e127-526e-9627-cbb524941646",
-    "business_space_id": null,
-    "slug": "silver",
-    "name": {
-      "en": "Silver",
-      "zh-Hant": "銀色"
-    },
-    "hex": "#C0C0C0",
-    "sort_order": 2,
-    "is_active": true
-  },
-  {
-    "id": "3366fac8-b626-527c-ad04-03789e28335a",
-    "business_space_id": null,
-    "slug": "grey",
-    "name": {
-      "en": "Grey",
-      "zh-Hant": "灰色"
-    },
-    "hex": "#808080",
-    "sort_order": 3,
-    "is_active": true
-  },
-  {
-    "id": "9727dadd-b055-51d2-862e-b6a9a39339a5",
-    "business_space_id": null,
-    "slug": "red",
-    "name": {
-      "en": "Red",
-      "zh-Hant": "紅色"
-    },
-    "hex": "#C8102E",
-    "sort_order": 4,
-    "is_active": true
-  },
-  {
     "id": "d8f0229c-61a4-53e7-b372-4a3b843f8738",
     "business_space_id": null,
     "slug": "blue",
@@ -68,19 +32,7 @@
       "zh-Hant": "藍色"
     },
     "hex": "#1F4E9C",
-    "sort_order": 5,
-    "is_active": true
-  },
-  {
-    "id": "a9fb8459-84e0-58d6-9590-3b8a464b5439",
-    "business_space_id": null,
-    "slug": "green",
-    "name": {
-      "en": "Green",
-      "zh-Hant": "綠色"
-    },
-    "hex": "#2E7D32",
-    "sort_order": 6,
+    "sort_order": 2,
     "is_active": true
   },
   {
@@ -92,19 +44,31 @@
       "zh-Hant": "棕色"
     },
     "hex": "#6B4226",
-    "sort_order": 7,
+    "sort_order": 3,
     "is_active": true
   },
   {
-    "id": "72811673-9659-53ce-92d7-0793e14c59ee",
+    "id": "aa887c78-088c-51d3-aa74-6f7539c6aa55",
     "business_space_id": null,
-    "slug": "beige",
+    "slug": "burgundy",
     "name": {
-      "en": "Beige",
-      "zh-Hant": "米色"
+      "en": "Burgundy",
+      "zh-Hant": "酒紅色"
     },
-    "hex": "#D9C9A3",
-    "sort_order": 8,
+    "hex": "#6D1A2D",
+    "sort_order": 4,
+    "is_active": true
+  },
+  {
+    "id": "54334d7f-4a3f-5015-ab0a-bbc727fead18",
+    "business_space_id": null,
+    "slug": "champagne",
+    "name": {
+      "en": "Champagne",
+      "zh-Hant": "香檳色"
+    },
+    "hex": "#D8C3A0",
+    "sort_order": 5,
     "is_active": true
   },
   {
@@ -116,7 +80,31 @@
       "zh-Hant": "金色"
     },
     "hex": "#C9A227",
-    "sort_order": 9,
+    "sort_order": 6,
+    "is_active": true
+  },
+  {
+    "id": "a9fb8459-84e0-58d6-9590-3b8a464b5439",
+    "business_space_id": null,
+    "slug": "green",
+    "name": {
+      "en": "Green",
+      "zh-Hant": "綠色"
+    },
+    "hex": "#2E7D32",
+    "sort_order": 7,
+    "is_active": true
+  },
+  {
+    "id": "3366fac8-b626-527c-ad04-03789e28335a",
+    "business_space_id": null,
+    "slug": "grey",
+    "name": {
+      "en": "Grey",
+      "zh-Hant": "灰色"
+    },
+    "hex": "#808080",
+    "sort_order": 8,
     "is_active": true
   },
   {
@@ -128,7 +116,79 @@
       "zh-Hant": "橙色"
     },
     "hex": "#F28C28",
+    "sort_order": 9,
+    "is_active": true
+  },
+  {
+    "id": "fe178eab-dbd9-5175-aa19-ee48a305b521",
+    "business_space_id": null,
+    "slug": "purple",
+    "name": {
+      "en": "Purple",
+      "zh-Hant": "紫色"
+    },
+    "hex": "#5B2A86",
     "sort_order": 10,
+    "is_active": true
+  },
+  {
+    "id": "9727dadd-b055-51d2-862e-b6a9a39339a5",
+    "business_space_id": null,
+    "slug": "red",
+    "name": {
+      "en": "Red",
+      "zh-Hant": "紅色"
+    },
+    "hex": "#C8102E",
+    "sort_order": 11,
+    "is_active": true
+  },
+  {
+    "id": "53f11e94-e127-526e-9627-cbb524941646",
+    "business_space_id": null,
+    "slug": "silver",
+    "name": {
+      "en": "Silver",
+      "zh-Hant": "銀色"
+    },
+    "hex": "#C0C0C0",
+    "sort_order": 12,
+    "is_active": true
+  },
+  {
+    "id": "fecebe52-448c-50a8-ba12-50eef6855096",
+    "business_space_id": null,
+    "slug": "steel",
+    "name": {
+      "en": "Steel",
+      "zh-Hant": "鋼灰色"
+    },
+    "hex": "#71797E",
+    "sort_order": 13,
+    "is_active": true
+  },
+  {
+    "id": "c1d5d856-a420-5f62-aeff-b9977d2c43e6",
+    "business_space_id": null,
+    "slug": "white",
+    "name": {
+      "en": "White",
+      "zh-Hant": "白色"
+    },
+    "hex": "#FFFFFF",
+    "sort_order": 14,
+    "is_active": true
+  },
+  {
+    "id": "e291a36a-1ea9-508a-870b-7f609e5da3c3",
+    "business_space_id": null,
+    "slug": "yellow",
+    "name": {
+      "en": "Yellow",
+      "zh-Hant": "黃色"
+    },
+    "hex": "#F4C20D",
+    "sort_order": 15,
     "is_active": true
   }
 ]

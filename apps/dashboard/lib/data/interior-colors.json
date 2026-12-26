@@ -1,17 +1,5 @@
 [
   {
-    "id": "792e1ac2-63e0-5b70-b75e-7ca43fdcea6b",
-    "business_space_id": null,
-    "slug": "black",
-    "name": {
-      "en": "Black",
-      "zh-Hant": "黑色"
-    },
-    "hex": "#111111",
-    "sort_order": 0,
-    "is_active": true
-  },
-  {
     "id": "4a2f97e2-82d3-5c8e-826b-78389ccb1d9e",
     "business_space_id": null,
     "slug": "beige",
@@ -20,7 +8,79 @@
       "zh-Hant": "米色"
     },
     "hex": "#D9C9A3",
+    "sort_order": 0,
+    "is_active": true
+  },
+  {
+    "id": "bfb80c52-6875-59a7-a0ac-cbb1f06f5fed",
+    "business_space_id": null,
+    "slug": "beige-black",
+    "name": {
+      "en": "Beige / Black",
+      "zh-Hant": "米色 / 黑色"
+    },
+    "hex": "#D9C9A3",
     "sort_order": 1,
+    "is_active": true
+  },
+  {
+    "id": "792e1ac2-63e0-5b70-b75e-7ca43fdcea6b",
+    "business_space_id": null,
+    "slug": "black",
+    "name": {
+      "en": "Black",
+      "zh-Hant": "黑色"
+    },
+    "hex": "#111111",
+    "sort_order": 2,
+    "is_active": true
+  },
+  {
+    "id": "6774839e-8ef6-59af-92e0-6e05662a0bd4",
+    "business_space_id": null,
+    "slug": "black-red",
+    "name": {
+      "en": "Black / Red",
+      "zh-Hant": "黑色 / 紅色"
+    },
+    "hex": "#111111",
+    "sort_order": 3,
+    "is_active": true
+  },
+  {
+    "id": "2daa74c0-b45a-586b-8e56-39fe588762e3",
+    "business_space_id": null,
+    "slug": "black-beige",
+    "name": {
+      "en": "Black / Beige",
+      "zh-Hant": "黑色 / 米色"
+    },
+    "hex": "#111111",
+    "sort_order": 4,
+    "is_active": true
+  },
+  {
+    "id": "8c18fc84-291f-553c-bce0-f85761fed136",
+    "business_space_id": null,
+    "slug": "black-brown",
+    "name": {
+      "en": "Black / Brown",
+      "zh-Hant": "黑色 / 棕色"
+    },
+    "hex": "#111111",
+    "sort_order": 5,
+    "is_active": true
+  },
+  {
+    "id": "d53be899-6fbf-5cdb-9957-529e8586e22b",
+    "business_space_id": null,
+    "slug": "black-grey",
+    "name": {
+      "en": "Black / Grey",
+      "zh-Hant": "黑色 / 灰色"
+    },
+    "hex": "#111111",
+    "sort_order": 6,
     "is_active": true
   },
   {
@@ -32,7 +92,7 @@
       "zh-Hant": "棕色"
     },
     "hex": "#6B4226",
-    "sort_order": 2,
+    "sort_order": 7,
     "is_active": true
   },
   {
@@ -44,7 +104,67 @@
       "zh-Hant": "灰色"
     },
     "hex": "#808080",
-    "sort_order": 3,
+    "sort_order": 8,
+    "is_active": true
+  },
+  {
+    "id": "e3f8bb06-5723-5d1c-9fb8-b87f3e8db7e7",
+    "business_space_id": null,
+    "slug": "grey-beige",
+    "name": {
+      "en": "Grey / Beige",
+      "zh-Hant": "灰色 / 米色"
+    },
+    "hex": "#808080",
+    "sort_order": 9,
+    "is_active": true
+  },
+  {
+    "id": "85e2dd41-470e-5353-a548-1dafeaa1df1f",
+    "business_space_id": null,
+    "slug": "luxor-beige",
+    "name": {
+      "en": "Luxor Beige",
+      "zh-Hant": "盧克索米色"
+    },
+    "hex": "#C8B08A",
+    "sort_order": 10,
+    "is_active": true
+  },
+  {
+    "id": "9a16b47c-4e26-5431-8ac5-956cbbb4b7a3",
+    "business_space_id": null,
+    "slug": "marsala-red",
+    "name": {
+      "en": "Marsala Red",
+      "zh-Hant": "瑪薩拉紅"
+    },
+    "hex": "#7B2D35",
+    "sort_order": 11,
+    "is_active": true
+  },
+  {
+    "id": "06c72c93-f01e-5e18-8612-dffbfa38bc27",
+    "business_space_id": null,
+    "slug": "platinum-grey",
+    "name": {
+      "en": "Platinum Grey",
+      "zh-Hant": "鉑金灰"
+    },
+    "hex": "#A5A6A4",
+    "sort_order": 12,
+    "is_active": true
+  },
+  {
+    "id": "4f69d72e-1ca2-53e3-8567-314b0178be0f",
+    "business_space_id": null,
+    "slug": "purple-beige",
+    "name": {
+      "en": "Purple / Beige",
+      "zh-Hant": "紫色 / 米色"
+    },
+    "hex": "#5B2A86",
+    "sort_order": 13,
     "is_active": true
   },
   {
@@ -56,7 +176,7 @@
       "zh-Hant": "紅色"
     },
     "hex": "#C8102E",
-    "sort_order": 4,
+    "sort_order": 14,
     "is_active": true
   },
   {
@@ -68,8 +188,8 @@
       "zh-Hant": "白色"
     },
     "hex": "#F5F5F5",
-    "sort_order": 5,
-    "is_active": true
+    "sort_order": 15,
+    "is_active": false
   },
   {
     "id": "957d1367-d9ff-5e6e-8819-4d0039d0e6f6",
@@ -80,7 +200,7 @@
       "zh-Hant": "淺棕色"
     },
     "hex": "#B58B5A",
-    "sort_order": 6,
-    "is_active": true
+    "sort_order": 16,
+    "is_active": false
   }
 ]
