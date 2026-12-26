@@ -555,6 +555,18 @@
     "is_active": true
   },
   {
+    "id": "ce4912e2-c56d-44e7-9cef-1b488f105978",
+    "business_space_id": null,
+    "slug": "wuling",
+    "name": {
+      "en": "Wuling",
+      "zh-Hant": "五菱"
+    },
+    "country": "China",
+    "sort_order": 45,
+    "is_active": true
+  },
+  {
     "id": "28703d7c-6b8d-59d7-96da-2ad2c33d61d9",
     "business_space_id": null,
     "slug": "x-peng",
@@ -563,7 +575,7 @@
       "zh-Hant": "小鵬"
     },
     "country": "China",
-    "sort_order": 45,
+    "sort_order": 46,
     "is_active": true
   },
   {
@@ -575,7 +587,7 @@
       "zh-Hant": "極氪"
     },
     "country": "China",
-    "sort_order": 46,
+    "sort_order": 47,
     "is_active": true
   }
 ]

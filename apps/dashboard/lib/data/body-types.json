@@ -48,6 +48,18 @@
     "is_active": true
   },
   {
+    "id": "533004c1-f113-5648-a79a-fee7cda8c8f7",
+    "business_space_id": null,
+    "slug": "mpv",
+    "name": {
+      "en": "MPV",
+      "zh-Hant": "七人車 / MPV"
+    },
+    "icon": "car-mpv",
+    "sort_order": 4,
+    "is_active": true
+  },
+  {
     "id": "4b3ca489-9b1d-5f20-9479-90201f5cc189",
     "business_space_id": null,
     "slug": "sedan",
@@ -56,7 +68,7 @@
       "zh-Hant": "房車"
     },
     "icon": "car-sedan",
-    "sort_order": 4,
+    "sort_order": 5,
     "is_active": true
   },
   {
@@ -68,7 +80,7 @@
       "zh-Hant": "SUV"
     },
     "icon": "car-suv",
-    "sort_order": 5,
+    "sort_order": 6,
     "is_active": true
   },
   {
@@ -80,20 +92,8 @@
       "zh-Hant": "旅行車"
     },
     "icon": "car-wagon",
-    "sort_order": 6,
-    "is_active": true
-  },
-  {
-    "id": "533004c1-f113-5648-a79a-fee7cda8c8f7",
-    "business_space_id": null,
-    "slug": "mpv",
-    "name": {
-      "en": "MPV",
-      "zh-Hant": "七人車 / MPV"
-    },
-    "icon": "car-mpv",
     "sort_order": 7,
-    "is_active": false
+    "is_active": true
   },
   {
     "id": "ee45b8fa-4481-50c7-96c3-6d6c68487afb",
