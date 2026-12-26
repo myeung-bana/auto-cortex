@@ -18,11 +18,13 @@ interface MediaPickerProps {
   /** Text of the button that opens the picker. */
   label: string
   multiple?: boolean
+  /** Opens the picker instead of the default button. */
+  trigger?: React.ReactNode
   onSelect: (assets: MediaAsset[]) => void
 }
 
 /** Button and dialog for choosing images from the Media Library, or uploading new ones to it. */
-export function MediaPicker({ label, multiple = false, onSelect }: MediaPickerProps) {
+export function MediaPicker({ label, multiple = false, trigger, onSelect }: MediaPickerProps) {
   const [open, setOpen] = useState(false)
   const [chosen, setChosen] = useState<MediaAsset[]>([])
 
@@ -44,10 +46,12 @@ export function MediaPicker({ label, multiple = false, onSelect }: MediaPickerPr
       }}
     >
       <DialogTrigger asChild>
-        <Button type="button" variant="outline">
-          <Images className="h-4 w-4" />
-          {label}
-        </Button>
+        {trigger ?? (
+          <Button type="button" variant="outline">
+            <Images className="h-4 w-4" />
+            {label}
+          </Button>
+        )}
       </DialogTrigger>
       <DialogContent className="flex max-h-[90dvh] max-w-4xl flex-col">
         <DialogHeader>

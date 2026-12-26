@@ -1,9 +1,14 @@
 "use client"
 
-import { useForm } from "react-hook-form"
+import { useEffect, useId, useState } from "react"
+import { useForm, type FieldErrors, type Resolver } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import {
   Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
   Input,
   Label,
   Select,
@@ -18,11 +23,17 @@ import {
   type CreateListingInput,
   LISTING_STATUS_LABELS,
   type BusinessNature,
+  type ListingStatus,
 } from "@autocore/utils"
 import { toast } from "sonner"
 import { FeatureCheckboxes } from "@/components/listings/feature-checkboxes"
-import type { ListingOption } from "@/lib/taxonomies/types"
+import { PhotosField } from "@/components/listings/photos-field"
+import { SectionMenu, scrollToSection } from "@/components/listings/section-menu"
 import { instance, mileageLabel } from "@/lib/instance"
+import { toImages, toPhotos } from "@/lib/listings/photos"
+import { LISTING_SECTIONS, type ListingSectionId } from "@/lib/listings/sections"
+import type { ListingOption } from "@/lib/taxonomies/types"
+import { useLeaveWarning } from "@/lib/use-leave-warning"
 
 export interface ListingFormOptions {
   makes: ListingOption[]
@@ -38,19 +49,33 @@ interface ListingFormProps {
   nature: BusinessNature
   options: ListingFormOptions
   defaultValues?: Partial<CreateListingInput>
-  onSubmit: (values: CreateListingInput) => Promise<void>
-  submitLabel?: string
+  /** False when the Media Library is switched off for this space. */
+  mediaLibrary: boolean
+  /** Returns a message when the listing was not saved. A redirect ends the form. */
+  onSubmit: (values: CreateListingInput) => Promise<{ error?: string } | void>
+  submitLabel: string
 }
 
+type SelectField =
+  | "make"
+  | "bodyType"
+  | "transmission"
+  | "fuelType"
+  | "exteriorColor"
+  | "interiorColor"
+
+/** The add and edit form of a listing: one page of sections, saved together. */
 export function ListingForm({
   nature,
   options,
   defaultValues,
+  mediaLibrary,
   onSubmit,
-  submitLabel = "Save Listing",
+  submitLabel,
 }: ListingFormProps) {
   const form = useForm<CreateListingInput>({
-    resolver: zodResolver(CreateListingSchema),
+    resolver: zodResolver(CreateListingSchema) as Resolver<CreateListingInput>,
+    shouldFocusError: false,
     defaultValues: {
       title: "",
       make: "",
@@ -62,196 +87,270 @@ export function ListingForm({
       fuelType: "",
       exteriorColor: "",
       interiorColor: "",
+      currency: instance.money.currency,
       features: [],
+      images: [],
       vin: "",
       status: "AVAILABLE",
       description: "",
       ...defaultValues,
     },
   })
+  const { register, setValue, getValues, watch, formState } = form
+  const { errors, isDirty, isSubmitting, isSubmitted } = formState
+  const [uploading, setUploading] = useState(false)
+  useLeaveWarning((isDirty || uploading) && !isSubmitting)
 
-  async function handleSubmit(values: CreateListingInput) {
+  // A photo dropped beside the boxes would otherwise replace the page with that file.
+  useEffect(() => {
+    function ignore(event: DragEvent) {
+      if (event.dataTransfer?.types.includes("Files")) event.preventDefault()
+    }
+    window.addEventListener("dragover", ignore)
+    window.addEventListener("drop", ignore)
+    return () => {
+      window.removeEventListener("dragover", ignore)
+      window.removeEventListener("drop", ignore)
+    }
+  }, [])
+
+  function set<K extends keyof CreateListingInput>(name: K, value: CreateListingInput[K]) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    setValue(name, value as any, { shouldDirty: true, shouldValidate: isSubmitted })
+  }
+
+  async function save(values: CreateListingInput) {
     try {
-      await onSubmit(values)
-      toast.success("Listing saved successfully")
+      const result = await onSubmit(values)
+      if (result?.error) {
+        toast.error(result.error)
+        return
+      }
+      form.reset(values)
+      toast.success("Listing saved")
     } catch (error) {
       if (isRedirect(error)) throw error
-      toast.error("Failed to save listing")
+      toast.error("The listing could not be saved")
     }
   }
 
-  const { register, handleSubmit: rhfHandleSubmit, formState, setValue, watch } =
-    form
-  const status = watch("status")
-  const features = watch("features") ?? []
-  const priceLabel =
-    nature === "LUXURY_CAR_RENTAL"
-      ? `Daily rate (${instance.money.currency})`
-      : `Asking price (${instance.money.currency})`
+  function showFirstError(found: FieldErrors<CreateListingInput>) {
+    const [first] = invalidSections(found)
+    toast.error("Some fields need attention")
+    if (!first) return
+    scrollToSection(first)
+    // The fields are marked invalid on the next render.
+    setTimeout(() => {
+      document
+        .getElementById(first)
+        ?.querySelector<HTMLElement>("[aria-invalid=true]")
+        ?.focus({ preventScroll: true })
+    }, 50)
+  }
 
-  const relevantStatuses =
-    nature === "SECOND_HAND_DEALER"
-      ? (["AVAILABLE", "RESERVED", "SOLD"] as const)
-      : (["AVAILABLE", "RENTED"] as const)
+  const statuses: ListingStatus[] =
+    nature === "SECOND_HAND_DEALER" ? ["AVAILABLE", "RESERVED", "SOLD"] : ["AVAILABLE", "RENTED"]
+  const status = watch("status")
+  if (!statuses.includes(status)) statuses.push(status)
+
+  const text = (name: keyof CreateListingInput, label: string, placeholder?: string) => (
+    <Field label={label} error={errors[name]?.message}>
+      {(props) => <Input placeholder={placeholder} {...props} {...register(name)} />}
+    </Field>
+  )
+  const number = (name: keyof CreateListingInput, label: string) => (
+    <Field label={label} error={errors[name]?.message}>
+      {(props) => <Input type="number" step="any" {...props} {...register(name)} />}
+    </Field>
+  )
+  const select = (name: SelectField, label: string, items: ListingOption[], required = false) => (
+    <Field label={label} error={errors[name]?.message}>
+      {(props) => (
+        <SlugSelect
+          {...props}
+          value={watch(name)}
+          options={items}
+          onChange={(value) => set(name, value)}
+          allowEmpty={!required}
+        />
+      )}
+    </Field>
+  )
 
   return (
-    <form onSubmit={rhfHandleSubmit(handleSubmit)} className="space-y-4">
-      <div className="space-y-2">
-        <Label htmlFor="title">Listing title *</Label>
-        <Input id="title" placeholder="AUDI Q2 35 TFSI" {...register("title")} />
-        {formState.errors.title && (
-          <p className="text-destructive text-sm">{formState.errors.title.message}</p>
-        )}
-      </div>
+    <form
+      onSubmit={form.handleSubmit(save, showFirstError)}
+      className="grid grid-cols-1 gap-4 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-8"
+    >
+      <SectionMenu invalid={invalidSections(errors)} />
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <SlugSelect
-          label="Make *"
-          value={watch("make")}
-          options={options.makes}
-          onChange={(value) => setValue("make", value)}
-        />
-        <div className="space-y-2">
-          <Label htmlFor="model">Model *</Label>
-          <Input id="model" {...register("model")} />
-        </div>
-      </div>
+      <div className="min-w-0 space-y-6">
+        <Section id="vehicle">
+          {text("title", "Listing title *", "AUDI Q2 35 TFSI")}
+          <div className="grid gap-4 sm:grid-cols-2">
+            {select("make", "Make *", options.makes, true)}
+            {text("model", "Model *")}
+            {text("variant", "Variant")}
+            {number("year", "Year *")}
+            {select("bodyType", "Body type", options.bodyTypes)}
+            {text("vin", "VIN")}
+          </div>
+        </Section>
 
-      <div className="grid gap-4 sm:grid-cols-3">
-        <div className="space-y-2">
-          <Label htmlFor="variant">Variant</Label>
-          <Input id="variant" {...register("variant")} />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="year">Year *</Label>
-          <Input id="year" type="number" {...register("year")} />
-        </div>
-        <SlugSelect
-          label="Body type"
-          value={watch("bodyType")}
-          options={options.bodyTypes}
-          onChange={(value) => setValue("bodyType", value)}
-          allowEmpty
-        />
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-3">
-        <SlugSelect
-          label="Fuel type"
-          value={watch("fuelType")}
-          options={options.fuelTypes}
-          onChange={(value) => setValue("fuelType", value)}
-          allowEmpty
-        />
-        <SlugSelect
-          label="Transmission"
-          value={watch("transmission")}
-          options={options.transmissions}
-          onChange={(value) => setValue("transmission", value)}
-          allowEmpty
-        />
-        <div className="space-y-2">
-          <Label>Status</Label>
-          <Select
-            value={status}
-            onValueChange={(value) =>
-              setValue("status", value as CreateListingInput["status"])
+        <Section id="photos">
+          <PhotosField
+            images={watch("images") ?? []}
+            onChange={(change) =>
+              set("images", toImages(change(toPhotos(getValues("images") ?? []))))
             }
-          >
-            <SelectTrigger>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {relevantStatuses.map((item) => (
-                <SelectItem key={item} value={item}>
-                  {LISTING_STATUS_LABELS[item]}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+            mediaLibrary={mediaLibrary}
+            onUploadingChange={setUploading}
+          />
+          {errors.images && (
+            <p className="text-destructive text-sm">
+              {errors.images.message ?? "One of the photos cannot be saved"}
+            </p>
+          )}
+        </Section>
+
+        <Section id="specifications">
+          <div className="grid gap-4 sm:grid-cols-2">
+            {number("mileage", mileageLabel())}
+            {number("engineCc", "Engine size (cc)")}
+            {select("fuelType", "Fuel type", options.fuelTypes)}
+            {select("transmission", "Transmission", options.transmissions)}
+            {number("seats", "Seats")}
+            {number("doors", "Doors")}
+            {select("exteriorColor", "Exterior colour", options.exteriorColors)}
+            {select("interiorColor", "Interior colour", options.interiorColors)}
+          </div>
+        </Section>
+
+        <Section id="features">
+          <FeatureCheckboxes
+            features={options.features}
+            selected={watch("features") ?? []}
+            onChange={(next) => set("features", next)}
+          />
+        </Section>
+
+        <Section id="description">
+          <Field label="Sales text" error={errors.description?.message}>
+            {(props) => <Textarea rows={8} {...props} {...register("description")} />}
+          </Field>
+        </Section>
+
+        <Section id="price">
+          <div className="grid gap-4 sm:grid-cols-3">
+            {number("price", nature === "LUXURY_CAR_RENTAL" ? "Daily rate" : "Asking price")}
+            {text("currency", "Currency")}
+            <Field label="Status" error={errors.status?.message}>
+              {(props) => (
+                <Select
+                  value={status}
+                  onValueChange={(value) => set("status", value as ListingStatus)}
+                >
+                  <SelectTrigger {...props}>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {statuses.map((item) => (
+                      <SelectItem key={item} value={item}>
+                        {LISTING_STATUS_LABELS[item]}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              )}
+            </Field>
+          </div>
+        </Section>
+
+        <div className="bg-card sticky bottom-2 z-20 flex items-center justify-between gap-4 rounded-lg border p-3 shadow-sm">
+          <p className="text-muted-foreground text-sm" aria-live="polite">
+            {uploading ? "Uploading photos..." : isDirty ? "Unsaved changes" : "No unsaved changes"}
+          </p>
+          <Button type="submit" disabled={isSubmitting || uploading}>
+            {isSubmitting ? "Saving..." : submitLabel}
+          </Button>
         </div>
       </div>
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        <SlugSelect
-          label="Exterior colour"
-          value={watch("exteriorColor")}
-          options={options.exteriorColors}
-          onChange={(value) => setValue("exteriorColor", value)}
-          allowEmpty
-        />
-        <SlugSelect
-          label="Interior colour"
-          value={watch("interiorColor")}
-          options={options.interiorColors}
-          onChange={(value) => setValue("interiorColor", value)}
-          allowEmpty
-        />
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="space-y-2">
-          <Label htmlFor="price">{priceLabel}</Label>
-          <Input id="price" type="number" {...register("price")} />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="mileage">{mileageLabel()}</Label>
-          <Input id="mileage" type="number" {...register("mileage")} />
-        </div>
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-3">
-        <div className="space-y-2">
-          <Label htmlFor="engineCc">Engine (cc)</Label>
-          <Input id="engineCc" type="number" {...register("engineCc")} />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="doors">Doors</Label>
-          <Input id="doors" type="number" {...register("doors")} />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="vin">VIN</Label>
-          <Input id="vin" {...register("vin")} />
-        </div>
-      </div>
-
-      <div className="space-y-3">
-        <Label>Features</Label>
-        <FeatureCheckboxes
-          features={options.features}
-          selected={features}
-          onChange={(next) => setValue("features", next)}
-        />
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="description">Description</Label>
-        <Textarea id="description" rows={4} {...register("description")} />
-      </div>
-
-      {formState.errors.make && (
-        <p className="text-destructive text-sm">{formState.errors.make.message}</p>
-      )}
-
-      <Button type="submit" disabled={formState.isSubmitting}>
-        {formState.isSubmitting ? "Saving..." : submitLabel}
-      </Button>
     </form>
   )
 }
 
-function SlugSelect({
+function invalidSections(errors: FieldErrors<CreateListingInput>): ListingSectionId[] {
+  return LISTING_SECTIONS.filter((section) => section.fields.some((field) => errors[field])).map(
+    (section) => section.id
+  )
+}
+
+function Section({ id, children }: { id: ListingSectionId; children: React.ReactNode }) {
+  const section = LISTING_SECTIONS.find((item) => item.id === id)!
+  return (
+    <section
+      id={id}
+      tabIndex={-1}
+      aria-labelledby={`${id}-heading`}
+      className="scroll-mt-16 focus:outline-none lg:scroll-mt-4"
+    >
+      <Card>
+        <CardHeader>
+          <CardTitle id={`${id}-heading`} className="text-lg">
+            {section.label}
+          </CardTitle>
+          <p className="text-muted-foreground text-sm">{section.hint}</p>
+        </CardHeader>
+        <CardContent className="space-y-4">{children}</CardContent>
+      </Card>
+    </section>
+  )
+}
+
+interface ControlProps {
+  id: string
+  "aria-invalid": boolean
+  "aria-describedby"?: string
+}
+
+function Field({
   label,
+  error,
+  children,
+}: {
+  label: string
+  error?: string
+  children: (props: ControlProps) => React.ReactNode
+}) {
+  const id = useId()
+  return (
+    <div className="space-y-2">
+      <Label htmlFor={id}>{label}</Label>
+      {children({
+        id,
+        "aria-invalid": Boolean(error),
+        "aria-describedby": error ? `${id}-error` : undefined,
+      })}
+      {error && (
+        <p id={`${id}-error`} className="text-destructive text-sm">
+          {error}
+        </p>
+      )}
+    </div>
+  )
+}
+
+function SlugSelect({
   value,
   options,
   onChange,
-  allowEmpty = false,
-}: {
-  label: string
+  allowEmpty,
+  ...props
+}: ControlProps & {
   value?: string
   options: ListingOption[]
   onChange: (value: string) => void
-  allowEmpty?: boolean
+  allowEmpty: boolean
 }) {
   const items =
     value && !options.some((option) => option.slug === value)
@@ -259,25 +358,22 @@ function SlugSelect({
       : options
 
   return (
-    <div className="space-y-2">
-      <Label>{label}</Label>
-      <Select
-        value={value || (allowEmpty ? "none" : undefined)}
-        onValueChange={(next) => onChange(next === "none" ? "" : next)}
-      >
-        <SelectTrigger>
-          <SelectValue placeholder="Select" />
-        </SelectTrigger>
-        <SelectContent>
-          {allowEmpty && <SelectItem value="none">None</SelectItem>}
-          {items.map((option) => (
-            <SelectItem key={option.slug} value={option.slug}>
-              {option.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-    </div>
+    <Select
+      value={value || (allowEmpty ? "none" : "")}
+      onValueChange={(next) => onChange(next === "none" ? "" : next)}
+    >
+      <SelectTrigger {...props}>
+        <SelectValue placeholder="Select" />
+      </SelectTrigger>
+      <SelectContent>
+        {allowEmpty && <SelectItem value="none">None</SelectItem>}
+        {items.map((option) => (
+          <SelectItem key={option.slug} value={option.slug}>
+            {option.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   )
 }
 

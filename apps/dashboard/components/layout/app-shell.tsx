@@ -66,7 +66,8 @@ function Shell({
           <SidebarToggle />
           <div className="flex min-w-0 flex-1 items-center justify-between gap-4">{header}</div>
         </header>
-        <main className="min-h-0 flex-1 overflow-y-auto rounded-xl">
+        {/* relative: keeps absolutely placed content (hidden form controls) inside the scroll area. */}
+        <main className="relative min-h-0 flex-1 overflow-y-auto rounded-xl">
           <div className="mx-auto max-w-7xl p-2 md:p-4">{children}</div>
         </main>
       </div>

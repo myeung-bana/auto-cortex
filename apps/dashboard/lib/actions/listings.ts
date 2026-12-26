@@ -2,22 +2,23 @@
 
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
+import { errorMessage } from "../api/errors"
 import { getDataProvider } from "../data"
 import { ROUTES } from "../constants/routes"
 import { getSessionUser } from "../session"
-import type { CreateListingInput, ListingImage, ListingMoney } from "@autocore/utils"
-import type { ListingPatch } from "../data/types"
+import type { CreateListingInput, Listing } from "@autocore/utils"
 
-export async function createListingAction(input: CreateListingInput) {
+/** Errors are returned, not thrown: Next.js hides the message of a thrown error in production. */
+export async function createListingAction(input: CreateListingInput): Promise<{ error: string }> {
   const user = await getSessionUser()
   if (!user) redirect(ROUTES.login)
 
-  const provider = getDataProvider()
-  const listing = await provider.createListing(
-    user.businessSpaceId,
-    user.id,
-    input
-  )
+  let listing: Listing
+  try {
+    listing = await getDataProvider().createListing(user.businessSpaceId, user.id, input)
+  } catch (error) {
+    return { error: errorMessage(error, "The listing could not be saved") }
+  }
 
   revalidatePath(ROUTES.listings)
   revalidatePath(ROUTES.dashboard)
@@ -27,61 +28,21 @@ export async function createListingAction(input: CreateListingInput) {
 export async function updateListingAction(
   listingId: string,
   input: CreateListingInput
-) {
+): Promise<{ error?: string }> {
   const user = await getSessionUser()
   if (!user) redirect(ROUTES.login)
 
-  const provider = getDataProvider()
-  await provider.updateListing(user.businessSpaceId, listingId, input)
+  try {
+    const listing = await getDataProvider().updateListing(user.businessSpaceId, listingId, input)
+    if (!listing) return { error: "This listing no longer exists" }
+  } catch (error) {
+    return { error: errorMessage(error, "The listing could not be saved") }
+  }
 
   revalidatePath(ROUTES.listings)
-  revalidatePath(ROUTES.listingDetail(listingId))
-  redirect(ROUTES.listingDetail(listingId))
-}
-
-async function saveSection(listingId: string, patch: ListingPatch) {
-  const user = await getSessionUser()
-  if (!user) redirect(ROUTES.login)
-
-  const provider = getDataProvider()
-  const listing = await provider.patchListing(
-    user.businessSpaceId,
-    listingId,
-    patch
-  )
-  if (!listing) redirect(ROUTES.listings)
-
-  revalidatePath(ROUTES.listings)
-  revalidatePath(ROUTES.listingDetail(listingId))
-  revalidatePath(`/listings/${listingId}/edit`, "layout")
-}
-
-export async function saveListingGalleryAction(
-  listingId: string,
-  images: ListingImage[]
-) {
-  await saveSection(listingId, { images })
-}
-
-export async function saveListingPricingAction(
-  listingId: string,
-  price: ListingMoney
-) {
-  await saveSection(listingId, { price })
-}
-
-export async function saveListingDetailsAction(
-  listingId: string,
-  patch: Omit<ListingPatch, "images" | "price" | "features">
-) {
-  await saveSection(listingId, patch)
-}
-
-export async function saveListingFeaturesAction(
-  listingId: string,
-  features: string[]
-) {
-  await saveSection(listingId, { features })
+  revalidatePath(ROUTES.dashboard)
+  revalidatePath(ROUTES.listingDetail(listingId), "layout")
+  return {}
 }
 
 export async function archiveListingAction(listingId: string) {
