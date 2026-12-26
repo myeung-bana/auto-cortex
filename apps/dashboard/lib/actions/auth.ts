@@ -25,7 +25,7 @@ import { isMockMode } from "../config"
 import { ROUTES } from "../constants/routes"
 import { MASTER_SESSION_COOKIE, SUPER_ADMIN } from "../master/session"
 import { REFRESH_TOKEN_COOKIE } from "../session/constants"
-import { activateMockUser } from "../mock/invites"
+import { activateMockUser } from "../mock/users"
 import { SESSION_COOKIE, getUserById } from "../session/mock-session"
 import {
   clearInvitedSession,

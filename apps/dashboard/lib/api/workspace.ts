@@ -9,7 +9,9 @@ import type {
   Listing,
   MediaAsset,
   MediaUsage,
+  UpdateUserInput,
   User,
+  UserDetail,
   GeneralSettingsInput,
   InviteUserInput,
 } from "@autocore/utils"
@@ -62,7 +64,14 @@ export const workspaceApi = {
   },
 
   users: {
-    list: () => callFunction<User[]>("workspace-users", "list"),
+    /** Deactivated people included. */
+    list: () => callFunction<User[]>("workspace-users", "list", { includeInactive: true }),
+    get: (id: string) => callFunction<UserDetail | null>("workspace-users", "get", { id }),
+    update: (id: string, input: UpdateUserInput) =>
+      callFunction<User>("workspace-users", "update", { id, input }),
+    setActive: (id: string, isActive: boolean) =>
+      callFunction<User>("workspace-users", "setActive", { id, isActive }),
+    remove: (id: string) => callFunction<boolean>("workspace-users", "remove", { id }),
     invite: (input: InviteUserInput) =>
       callFunction<InviteResponse>("workspace-users", "invite", { input }),
     resendInvite: (id: string) =>

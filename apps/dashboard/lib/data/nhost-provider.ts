@@ -1,4 +1,5 @@
 import "server-only"
+import { ApiError } from "../api/errors"
 import { workspaceApi } from "../api/workspace"
 import type { DataProvider } from "./types"
 
@@ -19,6 +20,15 @@ export const nhostProvider: DataProvider = {
     await workspaceApi.email.sendTest(to)
   },
   getUsers: () => workspaceApi.users.list(),
+  async getUser(_space, userId) {
+    try {
+      return await workspaceApi.users.get(userId)
+    } catch (error) {
+      // 400: the address holds something that is not an id.
+      if (error instanceof ApiError && error.status === 400) return null
+      throw error
+    }
+  },
 
   getClients: (_space, filters) => workspaceApi.clients.list(filters),
   getClient: (_space, clientId) => workspaceApi.clients.get(clientId),

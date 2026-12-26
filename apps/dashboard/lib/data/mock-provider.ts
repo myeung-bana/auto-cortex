@@ -26,6 +26,7 @@ import { randomUUID } from "node:crypto"
 import { ApiError } from "../api/errors"
 import { instance } from "../instance"
 import { MEDIA_TYPES } from "../media/shared"
+import { getMockUser } from "../mock/users"
 
 function matchesSearch(value: string | null | undefined, search: string): boolean {
   if (!value) return false
@@ -122,9 +123,11 @@ export const mockProvider: DataProvider = {
 
   async getUsers(businessSpaceId) {
     const store = getMemoryStore()
-    return store.users.filter(
-      (u) => u.businessSpaceId === businessSpaceId && u.isActive
-    )
+    return store.users.filter((u) => u.businessSpaceId === businessSpaceId)
+  },
+
+  async getUser(businessSpaceId, userId) {
+    return getMockUser(businessSpaceId, userId)
   },
 
   async getClients(businessSpaceId, filters = {}) {

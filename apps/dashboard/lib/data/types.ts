@@ -11,6 +11,7 @@ import type {
   MediaAsset,
   MediaUsage,
   User,
+  UserDetail,
   GeneralSettingsInput,
 } from "@autocore/utils"
 
@@ -113,7 +114,9 @@ export interface DataProvider {
   sendTestEmail(to: string): Promise<void>
   /** null when there is no backend (demo data). */
   getBackendInfo(): Promise<BackendInfo | null>
+  /** Everyone in the space, deactivated people included. */
   getUsers(businessSpaceId: string): Promise<User[]>
+  getUser(businessSpaceId: string, userId: string): Promise<UserDetail | null>
   getClients(
     businessSpaceId: string,
     filters?: ClientFilters

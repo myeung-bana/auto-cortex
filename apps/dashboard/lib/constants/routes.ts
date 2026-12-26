@@ -18,6 +18,7 @@ export const ROUTES = {
   settingsEmail: "/settings/email",
   help: "/help",
   userManagement: "/user-management",
+  userDetail: (id: string) => `/user-management/${id}`,
   masterConsole: "/master-console",
   masterSpaces: "/master-console/spaces",
   masterSpaceNew: "/master-console/spaces/new",

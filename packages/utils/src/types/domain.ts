@@ -45,6 +45,11 @@ export interface InviteUserInput {
   role: UserRole
 }
 
+export interface UpdateUserInput {
+  displayName: string
+  role: UserRole
+}
+
 export interface User {
   id: string
   businessSpaceId: string
@@ -55,6 +60,13 @@ export interface User {
   inviteStatus?: InviteStatus
   isActive: boolean
   createdAt: string
+}
+
+export interface UserDetail extends User {
+  /** null: never signed in, or not known. */
+  lastSeenAt: string | null
+  /** The only active Business Owner: cannot be demoted, deactivated or removed. */
+  isLastOwner: boolean
 }
 
 export interface Client {

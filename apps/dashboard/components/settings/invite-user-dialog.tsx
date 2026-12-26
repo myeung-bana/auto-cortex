@@ -23,19 +23,12 @@ import { toast } from "@/lib/toast"
 import { inviteUserAction } from "@/lib/actions/users"
 import { isMockMode } from "@/lib/config"
 import { isUnlimitedSeats } from "@/lib/master/seat-packages"
+import { USER_ROLES } from "@/lib/users"
 
 interface InviteUserDialogProps {
   seatsUsed: number
   seatLimit: number
 }
-
-const ROLES: { value: UserRole; hint: string }[] = [
-  { value: "USER", hint: "Can work with clients, listings and media." },
-  {
-    value: "BUSINESS_OWNER",
-    hint: "Can also invite users and change the settings of this Business Space.",
-  },
-]
 
 export function InviteUserDialog({
   seatsUsed,
@@ -128,7 +121,7 @@ export function InviteUserDialog({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  {ROLES.map(({ value }) => (
+                  {USER_ROLES.map(({ value }) => (
                     <SelectItem key={value} value={value}>
                       {USER_ROLE_LABELS[value]}
                     </SelectItem>
@@ -136,7 +129,7 @@ export function InviteUserDialog({
                 </SelectContent>
               </Select>
               <p id="role-hint" className="text-muted-foreground text-xs">
-                {ROLES.find(({ value }) => value === role)?.hint}
+                {USER_ROLES.find(({ value }) => value === role)?.hint}
               </p>
             </div>
             {error && <p className="text-destructive text-sm">{error}</p>}
