@@ -52,7 +52,6 @@ export async function updateListingAction(
   // Also when it changed elsewhere, so the page shows the current version.
   revalidatePath(ROUTES.listings)
   revalidatePath(ROUTES.dashboard)
-  revalidatePath(ROUTES.mcp)
   revalidatePath(ROUTES.listingDetail(listingId), "layout")
   return result
 }

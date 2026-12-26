@@ -26,6 +26,7 @@ import { randomUUID } from "node:crypto"
 import { ApiError } from "../api/errors"
 import { instance } from "../instance"
 import { MEDIA_TYPES } from "../media/shared"
+import { listMockMcpKeys } from "../mock/mcp-keys"
 import { getMockUser } from "../mock/users"
 
 function assertUnchanged(
@@ -125,6 +126,10 @@ export const mockProvider: DataProvider = {
 
   async sendTestEmail() {
     throw new ApiError(409, "Demo mode does not send email. Connect to Nhost to test it.")
+  },
+
+  async getMcpKeys(businessSpaceId) {
+    return listMockMcpKeys(businessSpaceId)
   },
 
   async getBackendInfo() {
