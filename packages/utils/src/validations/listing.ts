@@ -53,6 +53,7 @@ export const CreateListingSchema = z.object({
     .optional(),
   mileage: optionalInt,
   engineCc: optionalInt,
+  engineSize: z.string().optional(),
   seats: optionalInt,
   doors: optionalInt,
   features: z.array(z.string()),

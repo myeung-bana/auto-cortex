@@ -42,6 +42,7 @@ export default async function ListingDetailPage({
       "exterior-colors",
       "interior-colors",
       "features",
+      "engine-sizes",
     ]),
   ])
   const linkedClient = listing?.clientId
@@ -121,7 +122,11 @@ export default async function ListingDetailPage({
               }
             />
             <DetailRow
-              label="Engine"
+              label="Engine size"
+              value={labelFor("engine-sizes", listing.engineSize)}
+            />
+            <DetailRow
+              label="Engine capacity"
               value={listing.engineCc ? `${listing.engineCc.toLocaleString()} cc` : null}
             />
             <DetailRow

@@ -68,9 +68,10 @@ export const TAXONOMY_CONFIGS: TaxonomyConfig[] = [
   {
     key: "engine-sizes",
     label: "Engine sizes",
-    description: "Filter bands for engine capacity. Listings store a raw cc value.",
+    description: "Engines offered on listings. The exact capacity in cc is a separate field.",
     kind: "range",
     fields: ["nameEn", "slug", "sortOrder", "unit", "minCc", "maxCc"],
+    listingField: "engineSize",
   },
   {
     key: "prices",

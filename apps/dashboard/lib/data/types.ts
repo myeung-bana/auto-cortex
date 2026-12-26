@@ -34,6 +34,7 @@ export interface ListingPatch {
   bodyType?: string | null
   fuelType?: string | null
   engineCc?: number | null
+  engineSize?: string | null
   exteriorColor?: string | null
   interiorColor?: string | null
   seats?: number | null

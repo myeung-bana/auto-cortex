@@ -61,12 +61,12 @@ function toOptions(records: TaxonomyRecord[]): ListingOption[] {
   return records
     .filter((item) => !isShared(item) || !own.has(item.slug))
     .sort((a, b) => a.sortOrder - b.sortOrder)
-    .filter((item) => item.kind === "range" || item.isActive)
     .map((item) => ({
       slug: item.slug,
       label: displayName(item),
       hex: item.kind === "named" ? item.hex : undefined,
       category: item.kind === "named" ? item.category : undefined,
+      hidden: item.kind === "named" && !item.isActive ? true : undefined,
     }))
 }
 
@@ -79,10 +79,7 @@ async function catalog(keys: TaxonomyKey[]) {
   return workspaceApi.taxonomies.catalog(keys)
 }
 
-export async function getActiveOptions(key: TaxonomyKey) {
-  return toOptions((await catalog([key]))[key] ?? [])
-}
-
+/** Every term, including switched-off ones marked hidden, so a listing using one shows its name. */
 export async function getListingFormOptions() {
   const data = await catalog([
     "makes",
@@ -92,6 +89,7 @@ export async function getListingFormOptions() {
     "exterior-colors",
     "interior-colors",
     "features",
+    "engine-sizes",
   ])
   return {
     makes: toOptions(data.makes ?? []),
@@ -101,6 +99,7 @@ export async function getListingFormOptions() {
     exteriorColors: toOptions(data["exterior-colors"] ?? []),
     interiorColors: toOptions(data["interior-colors"] ?? []),
     features: toOptions(data.features ?? []),
+    engineSizes: toOptions(data["engine-sizes"] ?? []),
   }
 }
 

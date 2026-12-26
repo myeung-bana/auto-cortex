@@ -2,15 +2,12 @@ import type { Listing } from "@autocore/utils"
 import { generateId, getMemoryStore } from "../data/memory-store"
 import { getTaxonomyConfig } from "./registry"
 import type {
-  ListingOption,
   NamedTaxonomy,
   RangeTaxonomy,
   TaxonomyInput,
   TaxonomyKey,
   TaxonomyRecord,
 } from "./types"
-
-export type { ListingOption }
 
 function slugify(value: string): string {
   return value
@@ -35,17 +32,6 @@ export function getTaxonomy(
   id: string
 ): TaxonomyRecord | null {
   return getMemoryStore().taxonomies[key].find((item) => item.id === id) ?? null
-}
-
-export function activeOptions(key: TaxonomyKey): ListingOption[] {
-  return listTaxonomy(key)
-    .filter((item) => item.kind === "range" || item.isActive)
-    .map((item) => ({
-      slug: item.slug,
-      label: displayName(item),
-      hex: item.kind === "named" ? item.hex : undefined,
-      category: item.kind === "named" ? item.category : undefined,
-    }))
 }
 
 export function labelFor(key: TaxonomyKey, slug: string | null): string | null {
@@ -175,6 +161,9 @@ export function removeTaxonomy(
   if (!record) return "missing"
 
   const usage = countTaxonomyUsage(key, record.slug)
+  if (record.kind === "range" && usage > 0) {
+    throw new Error(`Used by ${usage} listing${usage === 1 ? "" : "s"}. Change those first.`)
+  }
   if (record.kind === "named" && usage > 0) {
     record.isActive = false
     return "deactivated"
@@ -183,18 +172,6 @@ export function removeTaxonomy(
   const index = items.findIndex((item) => item.id === id)
   items.splice(index, 1)
   return "deleted"
-}
-
-export function getListingFormOptions() {
-  return {
-    makes: activeOptions("makes"),
-    bodyTypes: activeOptions("body-types"),
-    transmissions: activeOptions("transmissions"),
-    fuelTypes: activeOptions("fuel-types"),
-    exteriorColors: activeOptions("exterior-colors"),
-    interiorColors: activeOptions("interior-colors"),
-    features: activeOptions("features"),
-  }
 }
 
 export function listingUsesSlug(listing: Listing, key: TaxonomyKey, slug: string) {

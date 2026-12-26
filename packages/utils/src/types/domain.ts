@@ -91,6 +91,8 @@ export interface Listing {
   price: ListingMoney | null
   mileage: ListingMileage | null
   engineCc: number | null
+  /** Slug in the engine-sizes taxonomy; engineCc is the exact capacity. */
+  engineSize: string | null
   seats: number | null
   doors: number | null
   features: string[]

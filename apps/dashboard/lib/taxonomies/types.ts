@@ -53,6 +53,8 @@ export interface ListingOption {
   label: string
   hex?: string
   category?: string
+  /** Switched off: offered only on a listing that already uses it. */
+  hidden?: boolean
 }
 
 export interface TaxonomyInput {
@@ -110,4 +112,5 @@ export interface TaxonomyConfig {
     | "exteriorColor"
     | "interiorColor"
     | "features"
+    | "engineSize"
 }
