@@ -15,6 +15,7 @@ export const ROUTES = {
   media: "/media",
   settings: "/settings",
   settingsEmail: "/settings/email",
+  help: "/help",
   userManagement: "/user-management",
   masterConsole: "/master-console",
   masterSpaces: "/master-console/spaces",

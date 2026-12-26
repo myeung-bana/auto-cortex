@@ -82,6 +82,12 @@ export interface EmailSettings {
   sender: string
 }
 
+/** The backend this Dashboard talks to. */
+export interface BackendInfo {
+  version: string
+  api: string
+}
+
 export interface DashboardStats {
   totalClients: number
   newClientsLast30Days: number
@@ -105,6 +111,8 @@ export interface DataProvider {
   /** Business Owners only. */
   getEmailSettings(): Promise<EmailSettings>
   sendTestEmail(to: string): Promise<void>
+  /** null when there is no backend (demo data). */
+  getBackendInfo(): Promise<BackendInfo | null>
   getUsers(businessSpaceId: string): Promise<User[]>
   getClients(
     businessSpaceId: string,

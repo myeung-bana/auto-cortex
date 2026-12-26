@@ -14,6 +14,7 @@ export const nhostProvider: DataProvider = {
     await workspaceApi.space.update(input)
   },
   getEmailSettings: () => workspaceApi.email.get(),
+  getBackendInfo: () => workspaceApi.about.get(),
   async sendTestEmail(to) {
     await workspaceApi.email.sendTest(to)
   },

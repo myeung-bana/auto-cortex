@@ -6,8 +6,8 @@ import type { WorkspaceModule } from "./types"
 
 export type { WorkspaceModule } from "./types"
 
-/** Modules that must stay on: without them a space cannot be used or configured. */
-const REQUIRED = new Set(["dashboard", "settings"])
+/** Modules that must stay on: without them a space cannot be used, configured or supported. */
+const REQUIRED = new Set(["dashboard", "settings", "help"])
 
 function buildRegistry(): WorkspaceModule[] {
   const modules = [

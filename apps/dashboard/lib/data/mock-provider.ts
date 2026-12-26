@@ -116,6 +116,10 @@ export const mockProvider: DataProvider = {
     throw new ApiError(409, "Demo mode does not send email. Connect to Nhost to test it.")
   },
 
+  async getBackendInfo() {
+    return null
+  },
+
   async getUsers(businessSpaceId) {
     const store = getMemoryStore()
     return store.users.filter(

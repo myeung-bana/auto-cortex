@@ -13,6 +13,7 @@ import type {
   GeneralSettingsInput,
 } from "@autocore/utils"
 import type {
+  BackendInfo,
   ClientFilters,
   DashboardStats,
   EmailSettings,
@@ -40,6 +41,10 @@ export const workspaceApi = {
     get: () => callFunction<EmailSettings>("workspace-email", "get"),
     sendTest: (to: string) =>
       callFunction<{ to: string }>("workspace-email", "sendTest", { input: { to } }),
+  },
+
+  about: {
+    get: () => callFunction<BackendInfo>("workspace-about", "get"),
   },
 
   dashboard: {
