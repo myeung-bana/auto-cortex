@@ -13,6 +13,19 @@ export interface Release {
  */
 export const RELEASES: Release[] = [
   {
+    version: "0.9.0",
+    date: "2026-12-26",
+    title: "Team management and Help",
+    highlights: [
+      "Invite someone as a User or Business Owner, with a temporary password by email.",
+      "New people choose their own password the first time they sign in.",
+      "Open a person to edit, deactivate, reactivate or remove them.",
+      "Every business space always keeps at least one active Business Owner.",
+      "Help page with the app version and release history.",
+      "Clear messages when you sign in or save something.",
+    ],
+  },
+  {
     version: "0.8.0",
     date: "2026-12-26",
     title: "Settings, email and installable app",
