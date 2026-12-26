@@ -13,6 +13,18 @@ export interface Release {
  */
 export const RELEASES: Release[] = [
   {
+    version: "0.12.0",
+    date: "2026-12-27",
+    title: "Claude can edit",
+    highlights: [
+      "Choose Read only or Read and edit when you create a key on the MCP page.",
+      "With an edit key, Claude can add, change, publish and archive listings and clients, and add photos.",
+      "Listings that Claude adds always start as drafts.",
+      "Keys you already have stay read only.",
+      "Wuling and MPV are in the lists.",
+    ],
+  },
+  {
     version: "0.11.0",
     date: "2026-12-26",
     title: "Connect Claude",
