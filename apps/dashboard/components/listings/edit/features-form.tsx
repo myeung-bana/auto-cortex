@@ -4,9 +4,8 @@ import { useState } from "react"
 import { Button } from "@autocore/ui"
 import { toast } from "sonner"
 import { saveListingFeaturesAction } from "@/lib/actions/listings"
+import { FeatureCheckboxes } from "@/components/listings/feature-checkboxes"
 import type { ListingOption } from "@/lib/taxonomies/types"
-
-const GROUPS = ["safety", "comfort", "technology", "exterior"] as const
 
 export function FeaturesForm({
   listingId,
@@ -19,14 +18,6 @@ export function FeaturesForm({
 }) {
   const [chosen, setChosen] = useState(selected)
   const [pending, setPending] = useState(false)
-
-  function toggle(slug: string) {
-    setChosen((current) =>
-      current.includes(slug)
-        ? current.filter((item) => item !== slug)
-        : [...current, slug]
-    )
-  }
 
   async function save() {
     setPending(true)
@@ -42,27 +33,7 @@ export function FeaturesForm({
 
   return (
     <div className="space-y-6">
-      {GROUPS.map((group) => {
-        const items = features.filter((feature) => feature.category === group)
-        if (items.length === 0) return null
-        return (
-          <div key={group}>
-            <p className="mb-2 text-sm font-medium capitalize">{group}</p>
-            <div className="grid gap-2 sm:grid-cols-2">
-              {items.map((feature) => (
-                <label key={feature.slug} className="flex items-center gap-2 text-sm">
-                  <input
-                    type="checkbox"
-                    checked={chosen.includes(feature.slug)}
-                    onChange={() => toggle(feature.slug)}
-                  />
-                  {feature.label}
-                </label>
-              ))}
-            </div>
-          </div>
-        )
-      })}
+      <FeatureCheckboxes features={features} selected={chosen} onChange={setChosen} />
       <Button type="button" onClick={save} disabled={pending}>
         {pending ? "Saving..." : "Save features"}
       </Button>

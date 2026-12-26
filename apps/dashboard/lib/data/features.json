@@ -336,5 +336,278 @@
     "icon": "power-tailgate",
     "sort_order": 25,
     "is_active": true
+  },
+  {
+    "id": "9e2f2b9d-a03b-54f2-b600-ea8bc759de40",
+    "business_space_id": null,
+    "slug": "automatic-trunk",
+    "name": {
+      "en": "Automatic Trunk",
+      "zh-Hant": "自動尾箱"
+    },
+    "category": "exterior",
+    "icon": "automatic-trunk",
+    "sort_order": 26,
+    "is_active": true
+  },
+  {
+    "id": "eac2b215-4dba-5d7e-956d-4f2d8ba4886b",
+    "business_space_id": null,
+    "slug": "aux",
+    "name": {
+      "en": "Aux",
+      "zh-Hant": "AUX 音源輸入"
+    },
+    "category": "technology",
+    "icon": "aux",
+    "sort_order": 27,
+    "is_active": true
+  },
+  {
+    "id": "91684afb-d8df-5b03-8d00-b110b4540fbe",
+    "business_space_id": null,
+    "slug": "blind-spot-detection",
+    "name": {
+      "en": "Blind Spot Detection",
+      "zh-Hant": "盲點偵測系統"
+    },
+    "category": "safety",
+    "icon": "blind-spot-detection",
+    "sort_order": 28,
+    "is_active": true
+  },
+  {
+    "id": "59a626e6-0ee0-5ce7-be7b-0e83922ac080",
+    "business_space_id": null,
+    "slug": "bluetoothr",
+    "name": {
+      "en": "Bluetooth®",
+      "zh-Hant": "藍牙®"
+    },
+    "category": "technology",
+    "icon": "bluetoothr",
+    "sort_order": 29,
+    "is_active": true
+  },
+  {
+    "id": "1b9dbc01-cd8e-55f6-abd6-cddf0793476f",
+    "business_space_id": null,
+    "slug": "electric-sliding-doors",
+    "name": {
+      "en": "Electric Sliding Doors",
+      "zh-Hant": "電動側趟門"
+    },
+    "category": "comfort",
+    "icon": "electric-sliding-doors",
+    "sort_order": 30,
+    "is_active": true
+  },
+  {
+    "id": "6d532f51-4855-5eb9-bfc6-d10502be1cea",
+    "business_space_id": null,
+    "slug": "front-rear-sensors",
+    "name": {
+      "en": "Front & Rear Sensors",
+      "zh-Hant": "前後泊車感應器"
+    },
+    "category": "safety",
+    "icon": "front-rear-sensors",
+    "sort_order": 31,
+    "is_active": true
+  },
+  {
+    "id": "4a1301b0-ae4c-5b4d-89e1-e9eadfdc39a8",
+    "business_space_id": null,
+    "slug": "front-wheel-drive",
+    "name": {
+      "en": "Front Wheel Drive",
+      "zh-Hant": "前輪驅動"
+    },
+    "category": "performance",
+    "icon": "front-wheel-drive",
+    "sort_order": 32,
+    "is_active": true
+  },
+  {
+    "id": "58e0302e-63bf-56ba-9075-db8df67691fd",
+    "business_space_id": null,
+    "slug": "head-up-display",
+    "name": {
+      "en": "Head Up Display",
+      "zh-Hant": "抬頭顯示器"
+    },
+    "category": "technology",
+    "icon": "head-up-display",
+    "sort_order": 33,
+    "is_active": true
+  },
+  {
+    "id": "51f63ae1-6260-5a6a-ac2e-74eea0cc0735",
+    "business_space_id": null,
+    "slug": "heated-seat",
+    "name": {
+      "en": "Heated Seat",
+      "zh-Hant": "發熱座椅"
+    },
+    "category": "comfort",
+    "icon": "heated-seat",
+    "sort_order": 34,
+    "is_active": true
+  },
+  {
+    "id": "c6c19e55-3549-5145-aefa-2d006b5fb53d",
+    "business_space_id": null,
+    "slug": "lane-departure-warning",
+    "name": {
+      "en": "Lane Departure Warning",
+      "zh-Hant": "偏離行車線警示"
+    },
+    "category": "safety",
+    "icon": "lane-departure-warning",
+    "sort_order": 35,
+    "is_active": true
+  },
+  {
+    "id": "0ef58c17-2f26-5ff3-b374-82c7581f63c3",
+    "business_space_id": null,
+    "slug": "leather-seat",
+    "name": {
+      "en": "Leather Seat",
+      "zh-Hant": "皮座椅"
+    },
+    "category": "comfort",
+    "icon": "leather-seat",
+    "sort_order": 36,
+    "is_active": true
+  },
+  {
+    "id": "662ba8ff-1b68-5639-a464-2583b53e8220",
+    "business_space_id": null,
+    "slug": "locking-rear-differential",
+    "name": {
+      "en": "Locking Rear Differential",
+      "zh-Hant": "後差速器鎖"
+    },
+    "category": "performance",
+    "icon": "locking-rear-differential",
+    "sort_order": 37,
+    "is_active": true
+  },
+  {
+    "id": "9e6272a9-007e-5a4f-9df0-f323386b69c3",
+    "business_space_id": null,
+    "slug": "parking-cam",
+    "name": {
+      "en": "Parking Cam",
+      "zh-Hant": "泊車鏡頭"
+    },
+    "category": "safety",
+    "icon": "parking-cam",
+    "sort_order": 38,
+    "is_active": true
+  },
+  {
+    "id": "9998cea1-35a7-5715-b4c4-f7850ecf8a65",
+    "business_space_id": null,
+    "slug": "power-convertible",
+    "name": {
+      "en": "Power Convertible",
+      "zh-Hant": "電動開篷"
+    },
+    "category": "exterior",
+    "icon": "power-convertible",
+    "sort_order": 39,
+    "is_active": true
+  },
+  {
+    "id": "f9400116-8400-574d-a6f5-ce48de7c0eab",
+    "business_space_id": null,
+    "slug": "power-leather-seats",
+    "name": {
+      "en": "Power Leather Seats",
+      "zh-Hant": "電動皮座椅"
+    },
+    "category": "comfort",
+    "icon": "power-leather-seats",
+    "sort_order": 40,
+    "is_active": true
+  },
+  {
+    "id": "d9c84f85-d70d-5d82-865e-10a5b0d887e4",
+    "business_space_id": null,
+    "slug": "rear-sensor",
+    "name": {
+      "en": "Rear Sensor",
+      "zh-Hant": "後泊車感應器"
+    },
+    "category": "safety",
+    "icon": "rear-sensor",
+    "sort_order": 41,
+    "is_active": true
+  },
+  {
+    "id": "51b7469e-763a-511e-9aed-1ee64712893c",
+    "business_space_id": null,
+    "slug": "reversing-camera",
+    "name": {
+      "en": "Reversing Camera",
+      "zh-Hant": "倒車鏡頭"
+    },
+    "category": "safety",
+    "icon": "reversing-camera",
+    "sort_order": 42,
+    "is_active": true
+  },
+  {
+    "id": "1fb9b254-9861-5085-b747-75f5f4a99eb4",
+    "business_space_id": null,
+    "slug": "seat-cooling",
+    "name": {
+      "en": "Seat Cooling",
+      "zh-Hant": "座椅冷風"
+    },
+    "category": "comfort",
+    "icon": "seat-cooling",
+    "sort_order": 43,
+    "is_active": true
+  },
+  {
+    "id": "3d43e4de-17d9-5623-8a8d-6badaf4f18e8",
+    "business_space_id": null,
+    "slug": "seat-heating",
+    "name": {
+      "en": "Seat Heating",
+      "zh-Hant": "座椅暖風"
+    },
+    "category": "comfort",
+    "icon": "seat-heating",
+    "sort_order": 44,
+    "is_active": true
+  },
+  {
+    "id": "07dc7bca-21cf-583d-a3e5-73f1e4b95763",
+    "business_space_id": null,
+    "slug": "steering-wheel-heating",
+    "name": {
+      "en": "Steering Wheel Heating",
+      "zh-Hant": "軚環加熱"
+    },
+    "category": "comfort",
+    "icon": "steering-wheel-heating",
+    "sort_order": 45,
+    "is_active": true
+  },
+  {
+    "id": "b8b26549-3df9-51ab-888d-159e9ec6ad22",
+    "business_space_id": null,
+    "slug": "wireless-charging",
+    "name": {
+      "en": "Wireless Charging",
+      "zh-Hant": "無線充電"
+    },
+    "category": "technology",
+    "icon": "wireless-charging",
+    "sort_order": 46,
+    "is_active": true
   }
 ]

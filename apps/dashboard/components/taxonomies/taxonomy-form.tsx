@@ -3,11 +3,10 @@
 import { useState } from "react"
 import { Button, Input, Label } from "@autocore/ui"
 import { toast } from "sonner"
+import { FEATURE_CATEGORIES } from "@/lib/taxonomies/feature-groups"
 import type { TaxonomyConfig, TaxonomyField, TaxonomyInput } from "@/lib/taxonomies/types"
 import { instance } from "@/lib/instance"
 import { MediaPicker } from "@/components/media/media-picker"
-
-const FEATURE_CATEGORIES = ["safety", "comfort", "technology", "exterior"]
 
 interface TaxonomyFormProps {
   config: TaxonomyConfig
@@ -90,6 +89,12 @@ export function TaxonomyForm({
       setPending(false)
     }
   }
+
+  const savedCategory = defaultValues?.category
+  const categories =
+    savedCategory && !FEATURE_CATEGORIES.includes(savedCategory)
+      ? [...FEATURE_CATEGORIES, savedCategory]
+      : FEATURE_CATEGORIES
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
@@ -206,10 +211,11 @@ export function TaxonomyForm({
           <select
             id="category"
             className="border-input bg-background h-10 w-full rounded-md border px-3 text-sm"
-            value={values.category ?? "safety"}
+            value={values.category ?? ""}
             onChange={(event) => set("category", event.target.value)}
           >
-            {FEATURE_CATEGORIES.map((category) => (
+            <option value="">No category (listed under Other)</option>
+            {categories.map((category) => (
               <option key={category} value={category}>
                 {category}
               </option>
