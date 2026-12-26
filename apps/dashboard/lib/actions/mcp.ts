@@ -20,7 +20,8 @@ async function requireOwner(): Promise<User | null> {
 const NOT_OWNER = { error: "Only the business owner can manage keys" }
 
 export async function createMcpKeyAction(
-  name: string
+  name: string,
+  canEdit: boolean
 ): Promise<{ created: NewMcpKey } | { error: string }> {
   const owner = await requireOwner()
   if (!owner) return NOT_OWNER
@@ -28,8 +29,8 @@ export async function createMcpKeyAction(
   if (!trimmed) return { error: "Enter a name for this key" }
   try {
     const created = isMockMode()
-      ? createMockMcpKey(owner.businessSpaceId, owner.displayName, trimmed)
-      : await workspaceApi.mcp.create(trimmed)
+      ? createMockMcpKey(owner.businessSpaceId, owner.displayName, trimmed, canEdit)
+      : await workspaceApi.mcp.create(trimmed, canEdit)
     revalidatePath(ROUTES.mcp)
     return { created }
   } catch (error) {

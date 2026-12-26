@@ -69,7 +69,7 @@ export function McpSetup({
           <div className="space-y-1.5">
             <CardTitle className="text-lg">Keys</CardTitle>
             <CardDescription>
-              A key lets Claude read this Business Space. Remove it to disconnect Claude at once.
+              A key lets Claude into this Business Space. Remove it to disconnect Claude at once.
             </CardDescription>
           </div>
           <CreateKeyDialog onCreated={setFresh} />
@@ -100,6 +100,7 @@ export function McpSetup({
               <TableHeader>
                 <TableRow>
                   <TableHead>Name</TableHead>
+                  <TableHead>Access</TableHead>
                   <TableHead>Key</TableHead>
                   <TableHead>Created</TableHead>
                   <TableHead>Last used</TableHead>
@@ -112,6 +113,9 @@ export function McpSetup({
                 {keys.map((key) => (
                   <TableRow key={key.id}>
                     <TableCell className="font-medium">{key.name}</TableCell>
+                    <TableCell className="whitespace-nowrap">
+                      {key.canEdit ? "Read and edit" : "Read only"}
+                    </TableCell>
                     <TableCell className="whitespace-nowrap font-mono text-xs">…{key.lastFour}</TableCell>
                     <TableCell className="whitespace-nowrap">
                       <SpaceTime value={key.createdAt} /> by {key.createdBy}

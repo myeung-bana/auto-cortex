@@ -16,6 +16,20 @@ import {
 import { createMcpKeyAction } from "@/lib/actions/mcp"
 import type { NewMcpKey } from "@/lib/data/types"
 
+const ACCESS = [
+  {
+    value: "read",
+    label: "Read only",
+    description: "Look up listings and clients. Can't change anything.",
+  },
+  {
+    value: "edit",
+    label: "Read and edit",
+    description:
+      "Also add, change, publish and archive listings and clients, and add photos. New listings start as drafts. Can't delete anything or change settings or users.",
+  },
+]
+
 export function CreateKeyDialog({ onCreated }: { onCreated: (key: NewMcpKey) => void }) {
   const [open, setOpen] = useState(false)
   const [pending, setPending] = useState(false)
@@ -23,10 +37,13 @@ export function CreateKeyDialog({ onCreated }: { onCreated: (key: NewMcpKey) => 
 
   async function create(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const name = String(new FormData(event.currentTarget).get("name") ?? "")
+    const form = new FormData(event.currentTarget)
     setPending(true)
     setError(null)
-    const result = await createMcpKeyAction(name)
+    const result = await createMcpKeyAction(
+      String(form.get("name") ?? ""),
+      form.get("access") === "edit"
+    )
     setPending(false)
     if ("error" in result) {
       setError(result.error)
@@ -54,8 +71,8 @@ export function CreateKeyDialog({ onCreated }: { onCreated: (key: NewMcpKey) => 
         <DialogHeader>
           <DialogTitle>Create key</DialogTitle>
           <DialogDescription>
-            Anyone with the key can read this Business Space&apos;s listings and clients. Use a
-            separate key for each computer, so you can remove one without affecting the others.
+            Anyone with the key gets the access you choose here. Use a separate key for each
+            computer, so you can remove one without affecting the others.
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={create} className="space-y-4">
@@ -70,6 +87,27 @@ export function CreateKeyDialog({ onCreated }: { onCreated: (key: NewMcpKey) => 
               required
             />
           </div>
+          <fieldset className="space-y-2">
+            <legend className="mb-2 text-sm font-medium">Access</legend>
+            {ACCESS.map(({ value, label, description }) => (
+              <label
+                key={value}
+                className="has-[:checked]:border-primary has-[:focus-visible]:ring-ring flex cursor-pointer gap-3 rounded-lg border p-3 text-sm has-[:focus-visible]:ring-2"
+              >
+                <input
+                  type="radio"
+                  name="access"
+                  value={value}
+                  defaultChecked={value === "read"}
+                  className="accent-primary mt-0.5 h-4 w-4 shrink-0"
+                />
+                <span className="space-y-0.5">
+                  <span className="block font-medium">{label}</span>
+                  <span className="text-muted-foreground block">{description}</span>
+                </span>
+              </label>
+            ))}
+          </fieldset>
           {error && (
             <p role="alert" className="text-destructive text-sm">
               {error}

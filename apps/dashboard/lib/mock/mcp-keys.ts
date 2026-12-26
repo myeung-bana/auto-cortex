@@ -13,12 +13,14 @@ export function listMockMcpKeys(businessSpaceId: string): McpKey[] {
 export function createMockMcpKey(
   businessSpaceId: string,
   createdBy: string,
-  name: string
+  name: string,
+  canEdit: boolean
 ): NewMcpKey {
   const key = `acmcp_demo_${randomBytes(24).toString("base64url")}`
   const stored: McpKey = {
     id: generateId("mcp-key"),
     name,
+    canEdit,
     lastFour: key.slice(-4),
     createdBy,
     createdAt: new Date().toISOString(),

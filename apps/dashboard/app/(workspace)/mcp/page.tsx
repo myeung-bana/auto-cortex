@@ -24,7 +24,7 @@ export default async function McpPage() {
     <div className="space-y-6">
       <PageHeader
         title="MCP"
-        description="Connect Claude to this Business Space. It can look up listings and clients, but can't change anything."
+        description="Connect Claude to this Business Space. Each key decides whether it can only look things up, or also make changes."
       />
       {mock && (
         <p className="bg-muted rounded-lg border p-4 text-sm">
