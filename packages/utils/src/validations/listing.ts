@@ -7,7 +7,7 @@ const blankToNull = (value: unknown) => (value === "" ? null : value)
 const optionalInt = z.preprocess(
   blankToNull,
   z.coerce
-    .number({ invalid_type_error: "Enter a number" })
+    .number({ error: "Enter a number" })
     .int("Use a whole number")
     .min(0, "Cannot be negative")
     .nullable()
@@ -16,7 +16,7 @@ const optionalInt = z.preprocess(
 const optionalAmount = z.preprocess(
   blankToNull,
   z.coerce
-    .number({ invalid_type_error: "Enter a number" })
+    .number({ error: "Enter a number" })
     .min(0, "Cannot be negative")
     .nullable()
     .optional()
@@ -35,7 +35,7 @@ export const CreateListingSchema = z.object({
   model: z.string().trim().min(1, "Model is required"),
   variant: z.string().optional(),
   year: z.coerce
-    .number({ invalid_type_error: "Enter a year" })
+    .number({ error: "Enter a year" })
     .int("Invalid year")
     .min(1900, "Invalid year")
     .max(new Date().getFullYear() + 1, "Invalid year"),
