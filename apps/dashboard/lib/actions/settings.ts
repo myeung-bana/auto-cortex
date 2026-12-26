@@ -1,6 +1,7 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
+import { z } from "zod"
 import { generalSettingsSchema, type GeneralSettingsInput } from "@autocore/utils"
 import { errorMessage } from "../api/errors"
 import { getDataProvider } from "../data"
@@ -25,4 +26,21 @@ export async function saveGeneralSettingsAction(
   // The header shows the name and every page shows dates in the timezone.
   revalidatePath("/", "layout")
   return {}
+}
+
+export async function sendTestEmailAction(to: string): Promise<{ error?: string }> {
+  const user = await getSessionUser()
+  if (!user) return { error: "Your session has ended. Sign in again to send a test." }
+  if (user.role !== "BUSINESS_OWNER") {
+    return { error: "Only the business owner can send a test email" }
+  }
+  const parsed = z.string().trim().email().safeParse(to)
+  if (!parsed.success) return { error: "Enter a valid email address" }
+
+  try {
+    await getDataProvider().sendTestEmail(parsed.data)
+    return {}
+  } catch (error) {
+    return { error: errorMessage(error, "The test email could not be sent") }
+  }
 }

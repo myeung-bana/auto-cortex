@@ -14,6 +14,7 @@ export const ROUTES = {
   listingEdit: (id: string) => `/listings/${id}/edit`,
   media: "/media",
   settings: "/settings",
+  settingsEmail: "/settings/email",
   userManagement: "/user-management",
   masterConsole: "/master-console",
   masterSpaces: "/master-console/spaces",

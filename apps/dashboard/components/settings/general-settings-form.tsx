@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useId, useState } from "react"
+import { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import {
@@ -8,7 +8,6 @@ import {
   Card,
   CardContent,
   Input,
-  Label,
   Select,
   SelectContent,
   SelectGroup,
@@ -19,6 +18,7 @@ import {
 } from "@autocore/ui"
 import { generalSettingsSchema, type GeneralSettingsInput } from "@autocore/utils"
 import { toast } from "sonner"
+import { SettingsRow } from "@/components/settings/settings-row"
 import { saveGeneralSettingsAction } from "@/lib/actions/settings"
 import { instance } from "@/lib/instance"
 import type { TimeZoneGroup } from "@/lib/settings/time-zones"
@@ -71,7 +71,7 @@ export function GeneralSettingsForm({
     <form onSubmit={form.handleSubmit(save)} className="max-w-4xl">
       <Card>
         <CardContent className="divide-y p-0">
-          <Row
+          <SettingsRow
             label="Business space name"
             hint="Your team sees this at the top of every page."
             error={errors.name?.message}
@@ -85,8 +85,8 @@ export function GeneralSettingsForm({
                 autoComplete="organization"
               />
             )}
-          </Row>
-          <Row
+          </SettingsRow>
+          <SettingsRow
             label="Site title"
             hint="The name of your public website. Leave it blank to use the business space name."
             error={errors.siteTitle?.message}
@@ -100,8 +100,8 @@ export function GeneralSettingsForm({
                 placeholder={watch("name")}
               />
             )}
-          </Row>
-          <Row
+          </SettingsRow>
+          <SettingsRow
             label="Tagline"
             hint="In a few words, what your business is about."
             error={errors.tagline?.message}
@@ -115,8 +115,8 @@ export function GeneralSettingsForm({
                 placeholder={readOnly ? undefined : "e.g. Quality used cars since 1998"}
               />
             )}
-          </Row>
-          <Row
+          </SettingsRow>
+          <SettingsRow
             label="Timezone"
             hint="Dates and times across this business space use it."
             error={errors.timezone?.message}
@@ -155,7 +155,7 @@ export function GeneralSettingsForm({
                 </div>
               </>
             )}
-          </Row>
+          </SettingsRow>
         </CardContent>
       </Card>
 
@@ -182,49 +182,6 @@ export function GeneralSettingsForm({
         </div>
       )}
     </form>
-  )
-}
-
-interface ControlProps {
-  id: string
-  "aria-invalid": boolean
-  "aria-describedby": string
-}
-
-/** Label and hint on the left, control on the right; stacked on a phone. */
-function Row({
-  label,
-  hint,
-  error,
-  children,
-}: {
-  label: string
-  hint: string
-  error?: string
-  children: (props: ControlProps) => React.ReactNode
-}) {
-  const id = useId()
-  return (
-    <div className="grid gap-3 p-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-8">
-      <div className="space-y-1">
-        <Label htmlFor={id}>{label}</Label>
-        <p id={`${id}-hint`} className="text-muted-foreground text-sm">
-          {hint}
-        </p>
-      </div>
-      <div className="min-w-0 space-y-2">
-        {children({
-          id,
-          "aria-invalid": Boolean(error),
-          "aria-describedby": error ? `${id}-hint ${id}-error` : `${id}-hint`,
-        })}
-        {error && (
-          <p id={`${id}-error`} className="text-destructive text-sm">
-            {error}
-          </p>
-        )}
-      </div>
-    </div>
   )
 }
 

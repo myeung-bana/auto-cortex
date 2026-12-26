@@ -15,6 +15,7 @@ import type {
 import type {
   ClientFilters,
   DashboardStats,
+  EmailSettings,
   ListingFilters,
   ListingPatch,
   MediaFilters,
@@ -33,6 +34,12 @@ export const workspaceApi = {
     ),
     update: (input: GeneralSettingsInput) =>
       callFunction<BusinessSpace>("workspace-space", "update", { input }),
+  },
+
+  email: {
+    get: () => callFunction<EmailSettings>("workspace-email", "get"),
+    sendTest: (to: string) =>
+      callFunction<{ to: string }>("workspace-email", "sendTest", { input: { to } }),
   },
 
   dashboard: {

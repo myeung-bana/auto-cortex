@@ -98,6 +98,24 @@ export const mockProvider: DataProvider = {
     space.settings = { ...space.settings, ...settings }
   },
 
+  async getEmailSettings() {
+    return {
+      configured: true,
+      missing: [],
+      host: "smtp.example.com",
+      port: 587,
+      secure: false,
+      method: "LOGIN",
+      user: "demo",
+      passwordSet: true,
+      sender: "Demo Motors <noreply@example.com>",
+    }
+  },
+
+  async sendTestEmail() {
+    throw new ApiError(409, "Demo mode does not send email. Connect to Nhost to test it.")
+  },
+
   async getUsers(businessSpaceId) {
     const store = getMemoryStore()
     return store.users.filter(

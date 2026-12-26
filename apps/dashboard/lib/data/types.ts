@@ -67,6 +67,21 @@ export interface MediaPatch {
   altText?: string
 }
 
+/** The project's email server. The password is never sent to the Dashboard. */
+export interface EmailSettings {
+  configured: boolean
+  /** Names of the project variables still to be set. */
+  missing: string[]
+  host: string
+  port: number | null
+  /** true: TLS from the start. false: STARTTLS when the server offers it. */
+  secure: boolean
+  method: string
+  user: string
+  passwordSet: boolean
+  sender: string
+}
+
 export interface DashboardStats {
   totalClients: number
   newClientsLast30Days: number
@@ -87,6 +102,9 @@ export interface DataProvider {
     businessSpaceId: string,
     input: GeneralSettingsInput
   ): Promise<void>
+  /** Business Owners only. */
+  getEmailSettings(): Promise<EmailSettings>
+  sendTestEmail(to: string): Promise<void>
   getUsers(businessSpaceId: string): Promise<User[]>
   getClients(
     businessSpaceId: string,

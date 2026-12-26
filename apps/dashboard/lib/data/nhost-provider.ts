@@ -13,6 +13,10 @@ export const nhostProvider: DataProvider = {
   async updateGeneralSettings(_space, input) {
     await workspaceApi.space.update(input)
   },
+  getEmailSettings: () => workspaceApi.email.get(),
+  async sendTestEmail(to) {
+    await workspaceApi.email.sendTest(to)
+  },
   getUsers: () => workspaceApi.users.list(),
 
   getClients: (_space, filters) => workspaceApi.clients.list(filters),
