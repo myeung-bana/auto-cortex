@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { Button, Input, Label } from "@autocore/ui"
 import { BUSINESS_NATURE_LABELS, type BusinessNature, type SpaceSettings } from "@autocore/utils"
-import { toast } from "sonner"
+import { toast } from "@/lib/toast"
 import { seatPackageOptions } from "@/lib/master/seat-packages"
 import type { ActionResult, OwnerCandidate } from "@/lib/master/types"
 import { instance } from "@/lib/instance"

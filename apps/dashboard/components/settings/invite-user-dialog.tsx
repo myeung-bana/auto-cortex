@@ -13,7 +13,7 @@ import {
   Label,
 } from "@autocore/ui"
 import { UserPlus } from "lucide-react"
-import { toast } from "sonner"
+import { toast } from "@/lib/toast"
 import { inviteUserAction } from "@/lib/actions/users"
 import { isMockMode } from "@/lib/config"
 import { isUnlimitedSeats } from "@/lib/master/seat-packages"

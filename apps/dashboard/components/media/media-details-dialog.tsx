@@ -14,7 +14,7 @@ import {
 } from "@autocore/ui"
 import type { MediaAsset, MediaUsage } from "@autocore/utils"
 import { Copy, Trash2 } from "lucide-react"
-import { toast } from "sonner"
+import { toast } from "@/lib/toast"
 import { deleteMediaAction, mediaUsageAction, updateMediaAction } from "@/lib/actions/media"
 import { ROUTES } from "@/lib/constants/routes"
 import { SpaceTime } from "@/components/settings/space-time"

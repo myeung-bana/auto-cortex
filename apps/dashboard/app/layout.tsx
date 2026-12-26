@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next"
 import { DM_Sans } from "next/font/google"
-import { Toaster } from "sonner"
 import { ServiceWorker } from "@/components/pwa/service-worker"
 import { ThemeColor } from "@/components/pwa/theme-color"
 import { ThemeProvider } from "@/components/theme/theme-provider"
+import { Toaster } from "@/components/toast/toaster"
 import "@autocore/ui/globals.css"
 import { appIcon, brandCss, instance } from "@/lib/instance"
 
@@ -37,7 +37,7 @@ export default function RootLayout({
           {children}
           <ThemeColor />
           <ServiceWorker />
-          <Toaster richColors position="top-right" />
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>

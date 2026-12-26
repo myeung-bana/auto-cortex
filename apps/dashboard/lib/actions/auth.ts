@@ -25,6 +25,7 @@ import { MASTER_SESSION_COOKIE, SUPER_ADMIN } from "../master/session"
 import { REFRESH_TOKEN_COOKIE } from "../session/constants"
 import { SESSION_COOKIE, getUserById } from "../session/mock-session"
 import { clearSession, storeSession } from "../session/tokens"
+import { flashToast } from "../toast/flash"
 
 export interface FormState {
   error?: string
@@ -32,6 +33,16 @@ export interface FormState {
   email?: string
   /** Replacement reset token after Nhost rotates the one in the email link. */
   ticket?: string
+}
+
+/** Shown on the first page after signing in. */
+function welcome(portal: AuthPortal, message = "Signed in successfully") {
+  return flashToast({
+    type: "success",
+    message,
+    description:
+      portal === "master" ? "Welcome to the Master Console." : "Welcome to your Business Space.",
+  })
 }
 
 function portalFrom(formData: FormData): AuthPortal {
@@ -77,6 +88,7 @@ export async function signInWithPasswordAction(
   }
 
   await storeSession(session)
+  await welcome(portal)
   redirect(homeForRole(role))
 }
 
@@ -136,6 +148,7 @@ export async function setPasswordAction(
     return { error: "Could not determine account type after reset." }
   }
   await storeSession(session)
+  await welcome(role === "superadmin" ? "master" : "workspace", "Password saved. You are signed in")
   redirect(homeForRole(role))
 }
 
@@ -184,6 +197,7 @@ export async function signInMaster() {
     path: "/",
     maxAge: 60 * 60 * 8,
   })
+  await welcome("master")
   redirect(ROUTES.masterConsole)
 }
 
@@ -194,6 +208,7 @@ export async function signIn(userId: string) {
   const cookieStore = await cookies()
   cookieStore.delete(MASTER_SESSION_COOKIE)
   setMockUser(cookieStore, userId)
+  await welcome("workspace")
   redirect(ROUTES.dashboard)
 }
 

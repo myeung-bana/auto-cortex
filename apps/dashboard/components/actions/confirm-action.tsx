@@ -9,7 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@autocore/ui"
-import { toast } from "sonner"
+import { toast } from "@/lib/toast"
 
 interface ConfirmActionProps {
   label: string
