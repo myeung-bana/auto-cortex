@@ -246,7 +246,7 @@ export const mockProvider: DataProvider = {
       interiorColor: input.interiorColor || null,
       price:
         input.price != null
-          ? { amount: input.price, currency: instance.money.currency }
+          ? { amount: input.price, currency: input.currency ?? instance.money.currency }
           : null,
       mileage:
         input.mileage != null
@@ -256,7 +256,7 @@ export const mockProvider: DataProvider = {
       seats: input.seats ?? null,
       doors: input.doors ?? null,
       features: input.features ?? [],
-      images: [],
+      images: input.images ?? [],
       description: input.description || null,
       status: input.status ?? "AVAILABLE",
       vin: input.vin || null,
@@ -317,19 +317,24 @@ export const mockProvider: DataProvider = {
       price:
         input.price !== undefined
           ? input.price != null
-            ? { amount: input.price, currency: existing.price?.currency ?? instance.money.currency }
+            ? {
+                amount: input.price,
+                currency:
+                  input.currency ?? existing.price?.currency ?? instance.money.currency,
+              }
             : null
           : existing.price,
       mileage:
         input.mileage !== undefined
           ? input.mileage != null
-            ? { value: input.mileage, unit: instance.money.distanceUnit }
+            ? { value: input.mileage, unit: existing.mileage?.unit ?? instance.money.distanceUnit }
             : null
           : existing.mileage,
       engineCc: input.engineCc !== undefined ? input.engineCc ?? null : existing.engineCc,
       seats: input.seats !== undefined ? input.seats ?? null : existing.seats,
       doors: input.doors !== undefined ? input.doors ?? null : existing.doors,
       features: input.features ?? existing.features,
+      images: input.images ?? existing.images,
       vin: input.vin !== undefined ? input.vin || null : existing.vin,
       status: newStatus,
       description:

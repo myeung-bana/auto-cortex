@@ -5,10 +5,10 @@ import { Button, Input, cn } from "@autocore/ui"
 import type { MediaAsset } from "@autocore/utils"
 import { Check, ImageUp, Images, Loader2, Search } from "lucide-react"
 import { toast } from "sonner"
-import { listMediaAction, uploadMediaAction } from "@/lib/actions/media"
+import { listMediaAction } from "@/lib/actions/media"
 import type { MediaPage } from "@/lib/data/types"
-import { prepareImage } from "@/lib/media/prepare-image"
 import { MEDIA_ACCEPT, mediaThumbUrl } from "@/lib/media/shared"
+import { uploadImage } from "@/lib/media/upload"
 
 interface MediaBrowserProps {
   /** First page, when the server already loaded it. Without it the browser loads its own. */
@@ -93,14 +93,7 @@ export function MediaBrowser({
     setProgress({ done: 0, count: files.length })
     for (const [index, file] of files.entries()) {
       try {
-        const image = await prepareImage(file)
-        const form = new FormData()
-        form.append("file", image.file, file.name)
-        if (image.width) form.append("width", String(image.width))
-        if (image.height) form.append("height", String(image.height))
-        const result = await uploadMediaAction(form)
-        if (!result.data) throw new Error(result.error)
-        const asset = result.data
+        const asset = await uploadImage(file)
         uploaded++
         setItems((current) => [asset, ...current])
         setTotal((current) => current + 1)

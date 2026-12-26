@@ -1,7 +1,8 @@
 import Link from "next/link"
-import { Button, Card, CardContent, CardHeader, CardTitle, PageHeader } from "@autocore/ui"
+import { Button, PageHeader } from "@autocore/ui"
 import { ArrowLeft } from "lucide-react"
 import { getDataProvider } from "@/lib/data"
+import { mediaLibraryEnabled } from "@/lib/media/enabled"
 import { getSessionUser } from "@/lib/session"
 import { ROUTES } from "@/lib/constants/routes"
 import { ListingForm } from "@/components/listings/listing-form"
@@ -13,9 +14,10 @@ export default async function NewListingPage() {
   if (!user) return null
 
   const provider = getDataProvider()
-  const [businessSpace, options] = await Promise.all([
+  const [businessSpace, options, mediaLibrary] = await Promise.all([
     provider.getBusinessSpace(user.businessSpaceId),
     getListingFormOptions(),
+    mediaLibraryEnabled(),
   ])
   if (!businessSpace) return null
 
@@ -34,19 +36,13 @@ export default async function NewListingPage() {
         }
       />
 
-      <Card className="max-w-3xl">
-        <CardHeader>
-          <CardTitle>Listing Details</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <ListingForm
-            nature={businessSpace.nature}
-            options={options}
-            onSubmit={createListingAction}
-            submitLabel="Create Listing"
-          />
-        </CardContent>
-      </Card>
+      <ListingForm
+        nature={businessSpace.nature}
+        options={options}
+        mediaLibrary={mediaLibrary}
+        onSubmit={createListingAction}
+        submitLabel="Create listing"
+      />
     </div>
   )
 }

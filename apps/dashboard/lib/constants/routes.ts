@@ -11,11 +11,7 @@ export const ROUTES = {
   listings: "/listings",
   listingNew: "/listings/new",
   listingDetail: (id: string) => `/listings/${id}`,
-  listingEdit: (id: string) => `/listings/${id}/edit/details`,
-  listingEditSection: (
-    id: string,
-    section: "gallery" | "pricing" | "details" | "features"
-  ) => `/listings/${id}/edit/${section}`,
+  listingEdit: (id: string) => `/listings/${id}/edit`,
   media: "/media",
   settings: "/settings",
   userManagement: "/user-management",
