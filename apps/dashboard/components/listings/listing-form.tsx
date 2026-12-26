@@ -25,15 +25,20 @@ import {
   type BusinessNature,
   type ListingStatus,
 } from "@autocore/utils"
+import { ChangedNotice } from "@/components/actions/changed-notice"
 import { toast } from "@/lib/toast"
 import { FeatureCheckboxes } from "@/components/listings/feature-checkboxes"
 import { PhotosField } from "@/components/listings/photos-field"
 import { SectionMenu, scrollToSection } from "@/components/listings/section-menu"
 import { instance, mileageLabel } from "@/lib/instance"
+import { isRedirect } from "@/lib/is-redirect"
 import { toImages, toPhotos } from "@/lib/listings/photos"
 import { LISTING_SECTIONS, type ListingSectionId } from "@/lib/listings/sections"
+import { stockStatuses } from "@/lib/listings/statuses"
+import type { SaveResult } from "@/lib/save-result"
 import type { ListingOption } from "@/lib/taxonomies/types"
 import { useLeaveWarning } from "@/lib/use-leave-warning"
+import { useRecordVersion } from "@/lib/use-record-version"
 
 export interface ListingFormOptions {
   makes: ListingOption[]
@@ -52,8 +57,10 @@ interface ListingFormProps {
   defaultValues?: Partial<CreateListingInput>
   /** False when the Media Library is switched off for this space. */
   mediaLibrary: boolean
-  /** Returns a message when the listing was not saved. A redirect ends the form. */
-  onSubmit: (values: CreateListingInput) => Promise<{ error?: string } | void>
+  /** The version the values come from, when editing. */
+  updatedAt?: string
+  /** Returns why the listing was not saved. A redirect ends the form. */
+  onSubmit: (values: CreateListingInput, expectedUpdatedAt?: string) => Promise<SaveResult | void>
   submitLabel: string
 }
 
@@ -72,6 +79,7 @@ export function ListingForm({
   options,
   defaultValues,
   mediaLibrary,
+  updatedAt,
   onSubmit,
   submitLabel,
 }: ListingFormProps) {
@@ -100,7 +108,8 @@ export function ListingForm({
     },
   })
   const { register, setValue, getValues, watch, formState } = form
-  const { errors, isDirty, isSubmitting, isSubmitted } = formState
+  const { errors, dirtyFields, isDirty, isSubmitting, isSubmitted } = formState
+  const record = useRecordVersion(updatedAt)
   const [uploading, setUploading] = useState(false)
   useLeaveWarning((isDirty || uploading) && !isSubmitting)
 
@@ -124,15 +133,43 @@ export function ListingForm({
 
   async function save(values: CreateListingInput) {
     try {
-      const result = await onSubmit(values)
+      const result = await onSubmit(values, record.version)
+      if (result?.changed) {
+        record.refuse()
+        return
+      }
       if (result?.error) {
         toast.error(result.error)
         return
       }
+      record.saved(result?.updatedAt)
       form.reset(values)
       toast.success("Listing saved")
     } catch (error) {
       if (isRedirect(error)) throw error
+      toast.error("The listing could not be saved")
+    }
+  }
+
+  /** Keeps what the other person changed, except in the fields changed here. */
+  async function saveOverLatest(values: CreateListingInput) {
+    const mine = Object.fromEntries(
+      Object.entries(values).filter(
+        // The currency is stored with the price, so they are sent together.
+        ([name]) => name in dirtyFields || (name === "price" && "currency" in dirtyFields) ||
+          (name === "currency" && "price" in dirtyFields)
+      )
+    ) as CreateListingInput
+    try {
+      const result = await onSubmit(mine)
+      if (result?.error) {
+        toast.error(result.error)
+        return
+      }
+      // The other fields still show the old version.
+      form.reset(values)
+      window.location.reload()
+    } catch {
       toast.error("The listing could not be saved")
     }
   }
@@ -151,8 +188,7 @@ export function ListingForm({
     }, 50)
   }
 
-  const statuses: ListingStatus[] =
-    nature === "SECOND_HAND_DEALER" ? ["AVAILABLE", "RESERVED", "SOLD"] : ["AVAILABLE", "RENTED"]
+  const statuses: ListingStatus[] = ["DRAFT", ...stockStatuses(nature)]
   const status = watch("status")
   if (!statuses.includes(status)) statuses.push(status)
 
@@ -270,11 +306,22 @@ export function ListingForm({
           </div>
         </Section>
 
+        {record.changed && !isSubmitting && (
+          <div className="sticky bottom-20 z-20">
+            <ChangedNotice
+              record="listing"
+              canOverwrite={isDirty}
+              pending={uploading}
+              onOverwrite={form.handleSubmit(saveOverLatest, showFirstError)}
+            />
+          </div>
+        )}
+
         <div className="bg-card sticky bottom-2 z-20 flex items-center justify-between gap-4 rounded-lg border p-3 shadow-sm">
           <p className="text-muted-foreground text-sm" aria-live="polite">
             {uploading ? "Uploading photos..." : isDirty ? "Unsaved changes" : "No unsaved changes"}
           </p>
-          <Button type="submit" disabled={isSubmitting || uploading}>
+          <Button type="submit" disabled={isSubmitting || uploading || record.changed}>
             {isSubmitting ? "Saving..." : submitLabel}
           </Button>
         </div>
@@ -379,14 +426,5 @@ function SlugSelect({
         ))}
       </SelectContent>
     </Select>
-  )
-}
-
-function isRedirect(error: unknown) {
-  return (
-    typeof error === "object" &&
-    error !== null &&
-    "digest" in error &&
-    String((error as { digest?: string }).digest).startsWith("NEXT_REDIRECT")
   )
 }

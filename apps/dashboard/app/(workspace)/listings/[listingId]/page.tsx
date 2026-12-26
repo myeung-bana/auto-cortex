@@ -17,6 +17,7 @@ import { ROUTES } from "@/lib/constants/routes"
 import { SpaceTime } from "@/components/settings/space-time"
 import { formatListingPrice } from "@/lib/format"
 import { getTaxonomyLabeler } from "@/lib/taxonomies/provider"
+import { PublishButton } from "@/components/listings/publish-button"
 import { ListingStatusBadge } from "@/components/listings/listing-status-badge"
 import { archiveListingAction } from "@/lib/actions/listings"
 
@@ -58,7 +59,14 @@ export default async function ListingDetailPage({
         title={listing.title}
         description={`${labelFor("makes", listing.make)} ${listing.model} · ${listing.year}`}
         actions={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
+            {listing.status === "DRAFT" && (
+              <PublishButton
+                listingId={listing.id}
+                title={listing.title}
+                updatedAt={listing.updatedAt}
+              />
+            )}
             <Button asChild variant="outline">
               <Link href={ROUTES.listings}>
                 <ArrowLeft className="h-4 w-4" />

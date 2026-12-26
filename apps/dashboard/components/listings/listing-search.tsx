@@ -5,6 +5,7 @@ import { Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } 
 import { Search } from "lucide-react"
 import { useCallback, useState } from "react"
 import { ROUTES } from "@/lib/constants/routes"
+import { stockStatuses } from "@/lib/listings/statuses"
 import type { BusinessNature, ListingStatus } from "@autocore/utils"
 import { LISTING_STATUS_LABELS } from "@autocore/utils"
 
@@ -25,10 +26,7 @@ export function ListingSearch({
   const [query, setQuery] = useState(defaultQuery)
   const [status, setStatus] = useState(defaultStatus)
 
-  const relevantStatuses: ListingStatus[] =
-    nature === "SECOND_HAND_DEALER"
-      ? ["AVAILABLE", "RESERVED", "SOLD"]
-      : ["AVAILABLE", "RENTED"]
+  const relevantStatuses: ListingStatus[] = ["DRAFT", ...stockStatuses(nature)]
 
   const applyFilters = useCallback(
     (q: string, s: string) => {

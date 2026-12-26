@@ -39,6 +39,7 @@ export default async function ListingsPage({
   const provider = getDataProvider()
   const labelFor = await getTaxonomyLabeler(["makes"])
   const validStatuses: ListingStatus[] = [
+    "DRAFT",
     "AVAILABLE",
     "RESERVED",
     "SOLD",

@@ -33,13 +33,15 @@ export const nhostProvider: DataProvider = {
   getClients: (_space, filters) => workspaceApi.clients.list(filters),
   getClient: (_space, clientId) => workspaceApi.clients.get(clientId),
   createClient: (_space, _userId, input) => workspaceApi.clients.create(input),
-  updateClient: (_space, clientId, input) => workspaceApi.clients.update(clientId, input),
+  updateClient: (_space, clientId, input, expected) =>
+    workspaceApi.clients.update(clientId, input, expected),
   archiveClient: (_space, clientId) => workspaceApi.clients.archive(clientId),
 
   getListings: (_space, filters) => workspaceApi.listings.list(filters),
   getListing: (_space, listingId) => workspaceApi.listings.get(listingId),
   createListing: (_space, _userId, input) => workspaceApi.listings.create(input),
-  updateListing: (_space, listingId, input) => workspaceApi.listings.update(listingId, input),
+  updateListing: (_space, listingId, input, expected) =>
+    workspaceApi.listings.update(listingId, input, expected),
   patchListing: (_space, listingId, patch) => workspaceApi.listings.patch(listingId, patch),
   archiveListing: (_space, listingId) => workspaceApi.listings.archive(listingId),
 

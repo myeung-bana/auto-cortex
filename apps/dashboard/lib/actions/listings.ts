@@ -5,6 +5,7 @@ import { redirect } from "next/navigation"
 import { errorMessage } from "../api/errors"
 import { getDataProvider } from "../data"
 import { ROUTES } from "../constants/routes"
+import { saveError, type SaveResult } from "../save-result"
 import { getSessionUser } from "../session"
 import type { CreateListingInput, Listing } from "@autocore/utils"
 
@@ -25,24 +26,39 @@ export async function createListingAction(input: CreateListingInput): Promise<{ 
   redirect(ROUTES.listingDetail(listing.id))
 }
 
+/** With `expectedUpdatedAt`, refuses when the listing changed after the caller read it. */
 export async function updateListingAction(
   listingId: string,
-  input: CreateListingInput
-): Promise<{ error?: string }> {
+  input: Partial<CreateListingInput>,
+  expectedUpdatedAt?: string
+): Promise<SaveResult> {
   const user = await getSessionUser()
   if (!user) redirect(ROUTES.login)
 
+  let result: SaveResult
   try {
-    const listing = await getDataProvider().updateListing(user.businessSpaceId, listingId, input)
-    if (!listing) return { error: "This listing no longer exists" }
+    const listing = await getDataProvider().updateListing(
+      user.businessSpaceId,
+      listingId,
+      input,
+      expectedUpdatedAt
+    )
+    result = listing ? { updatedAt: listing.updatedAt } : { error: "This listing no longer exists" }
   } catch (error) {
-    return { error: errorMessage(error, "The listing could not be saved") }
+    result = saveError(error, "The listing could not be saved")
   }
+  if (result.error && !result.changed) return result
 
+  // Also when it changed elsewhere, so the page shows the current version.
   revalidatePath(ROUTES.listings)
   revalidatePath(ROUTES.dashboard)
+  revalidatePath(ROUTES.mcp)
   revalidatePath(ROUTES.listingDetail(listingId), "layout")
-  return {}
+  return result
+}
+
+export async function publishListingAction(listingId: string, expectedUpdatedAt: string) {
+  return updateListingAction(listingId, { status: "AVAILABLE" }, expectedUpdatedAt)
 }
 
 export async function archiveListingAction(listingId: string) {

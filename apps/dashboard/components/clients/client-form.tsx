@@ -12,16 +12,25 @@ import {
   CreateClientSchema,
   type CreateClientInput,
 } from "@autocore/utils"
+import { ChangedNotice } from "@/components/actions/changed-notice"
+import { isRedirect } from "@/lib/is-redirect"
+import type { SaveResult } from "@/lib/save-result"
 import { toast } from "@/lib/toast"
+import { useLeaveWarning } from "@/lib/use-leave-warning"
+import { useRecordVersion } from "@/lib/use-record-version"
 
 interface ClientFormProps {
   defaultValues?: Partial<CreateClientInput>
-  onSubmit: (values: CreateClientInput) => Promise<void>
+  /** The version the values come from, when editing. */
+  updatedAt?: string
+  /** Returns why the client was not saved. A redirect ends the form. */
+  onSubmit: (values: CreateClientInput, expectedUpdatedAt?: string) => Promise<SaveResult | void>
   submitLabel?: string
 }
 
 export function ClientForm({
   defaultValues,
+  updatedAt,
   onSubmit,
   submitLabel = "Save Client",
 }: ClientFormProps) {
@@ -37,22 +46,43 @@ export function ClientForm({
     },
   })
 
-  async function handleSubmit(values: CreateClientInput) {
+  const { register, handleSubmit: rhfHandleSubmit, formState } = form
+  const { dirtyFields, isDirty, isSubmitting } = formState
+  const record = useRecordVersion(updatedAt)
+  useLeaveWarning(isDirty && !isSubmitting)
+
+  async function save(values: CreateClientInput, expected?: string) {
     try {
-      await onSubmit(values)
-      toast.success("Client saved successfully")
-    } catch {
-      toast.error("Failed to save client")
+      const result = await onSubmit(values, expected)
+      if (result?.changed) record.refuse()
+      else if (result?.error) toast.error(result.error)
+    } catch (error) {
+      if (isRedirect(error)) throw error
+      toast.error("The client could not be saved")
     }
   }
 
-  const { register, handleSubmit: rhfHandleSubmit, formState } = form
+  /** Keeps what the other person changed, except in the fields changed here. */
+  function saveOverLatest(values: CreateClientInput) {
+    const mine = Object.fromEntries(
+      Object.entries(values).filter(([name]) => name in dirtyFields)
+    ) as CreateClientInput
+    return save(mine)
+  }
 
   return (
     <form
-      onSubmit={rhfHandleSubmit(handleSubmit)}
+      onSubmit={rhfHandleSubmit((values) => save(values, record.version))}
       className="space-y-4"
     >
+      {record.changed && !isSubmitting && (
+        <ChangedNotice
+          record="client"
+          canOverwrite={isDirty}
+          pending={isSubmitting}
+          onOverwrite={rhfHandleSubmit(saveOverLatest)}
+        />
+      )}
       <div className="space-y-2">
         <Label htmlFor="fullName">Full Name *</Label>
         <Input
@@ -111,8 +141,8 @@ export function ClientForm({
         />
       </div>
 
-      <Button type="submit" disabled={formState.isSubmitting}>
-        {formState.isSubmitting ? "Saving..." : submitLabel}
+      <Button type="submit" disabled={isSubmitting || record.changed}>
+        {isSubmitting ? "Saving..." : submitLabel}
       </Button>
     </form>
   )

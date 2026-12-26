@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-const statuses = ["AVAILABLE", "RESERVED", "SOLD", "RENTED"] as const
+const statuses = ["DRAFT", "AVAILABLE", "RESERVED", "SOLD", "RENTED"] as const
 
 /** An emptied number field means "no value" (null), not 0. */
 const blankToNull = (value: unknown) => (value === "" ? null : value)
