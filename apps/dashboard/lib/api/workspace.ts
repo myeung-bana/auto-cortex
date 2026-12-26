@@ -57,8 +57,8 @@ export const workspaceApi = {
 
   mcp: {
     list: () => callFunction<McpKey[]>("workspace-mcp", "list"),
-    create: (name: string) =>
-      callFunction<NewMcpKey>("workspace-mcp", "create", { input: { name } }),
+    create: (name: string, canEdit: boolean) =>
+      callFunction<NewMcpKey>("workspace-mcp", "create", { input: { name, canEdit } }),
     remove: (id: string) => callFunction<boolean>("workspace-mcp", "remove", { id }),
   },
 

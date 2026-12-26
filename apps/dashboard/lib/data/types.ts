@@ -90,10 +90,12 @@ export interface BackendInfo {
   api: string
 }
 
-/** Connects an AI assistant to the space, read-only. */
+/** Connects an AI assistant to the space. */
 export interface McpKey {
   id: string
   name: string
+  /** Whether the assistant may change listings and clients, or only read them. */
+  canEdit: boolean
   lastFour: string
   createdBy: string
   createdAt: string
