@@ -16,6 +16,8 @@ import type {
   InviteUserInput,
 } from "@autocore/utils"
 import type {
+  AiKeyStatus,
+  AiKeyTest,
   BackendInfo,
   ClientFilters,
   DashboardStats,
@@ -60,6 +62,14 @@ export const workspaceApi = {
     create: (name: string, canEdit: boolean) =>
       callFunction<NewMcpKey>("workspace-mcp", "create", { input: { name, canEdit } }),
     remove: (id: string) => callFunction<boolean>("workspace-mcp", "remove", { id }),
+  },
+
+  ai: {
+    status: () => callFunction<AiKeyStatus>("workspace-ai", "status"),
+    save: (key: string) => callFunction<AiKeyStatus>("workspace-ai", "save", { input: { key } }),
+    /** Waits for a model to answer, which can take longer than other calls. */
+    test: () => callFunction<AiKeyTest>("workspace-ai", "test", {}, { timeoutMs: 45_000 }),
+    remove: () => callFunction<boolean>("workspace-ai", "remove"),
   },
 
   about: {

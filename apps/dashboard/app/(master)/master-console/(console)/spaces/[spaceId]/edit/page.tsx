@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation"
-import { Card, CardContent, PageHeader } from "@autocore/ui"
+import { Badge, Card, CardContent, PageHeader } from "@autocore/ui"
 import { updateSpaceAction } from "@/lib/actions/master"
 import { getSpace } from "@/lib/master/provider"
 import { getMasterSession } from "@/lib/session"
@@ -38,6 +38,21 @@ export default async function EditSpacePage({
           />
         </CardContent>
       </Card>
+      {space.aiKeySet !== undefined && (
+        <Card>
+          <CardContent className="flex items-center justify-between gap-4 p-6 text-sm">
+            <div className="space-y-1">
+              <p className="font-medium">OpenRouter key</p>
+              <p className="text-muted-foreground">
+                For AI scanning. Only the Business Owner can add, test or remove it.
+              </p>
+            </div>
+            <Badge variant={space.aiKeySet ? "secondary" : "outline"}>
+              {space.aiKeySet ? "Set" : "Not set"}
+            </Badge>
+          </CardContent>
+        </Card>
+      )}
     </div>
   )
 }

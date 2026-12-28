@@ -107,6 +107,29 @@ export interface NewMcpKey extends McpKey {
   key: string
 }
 
+/** The space's own OpenRouter key. The key itself is never sent to the Dashboard. */
+export interface AiKeyStatus {
+  /** False: the project has no master key, so keys cannot be saved or used. */
+  available: boolean
+  /** Whether a model that reads documents is set for the project. */
+  modelSet: boolean
+  key: {
+    lastFour: string
+    /** REFUSED: OpenRouter did not accept it, so scanning is off until it is replaced or passes a test. */
+    state: "UNTESTED" | "WORKING" | "REFUSED"
+    /** null when that person was removed. */
+    addedBy: string | null
+    addedAt: string
+    checkedAt: string | null
+  } | null
+}
+
+export interface AiKeyTest {
+  ok: boolean
+  message: string
+  status: AiKeyStatus
+}
+
 export interface DashboardStats {
   totalClients: number
   newClientsLast30Days: number
@@ -135,6 +158,8 @@ export interface DataProvider {
   sendTestEmail(to: string): Promise<void>
   /** Business Owners only. */
   getMcpKeys(businessSpaceId: string): Promise<McpKey[]>
+  /** Business Owners only. */
+  getAiKeyStatus(businessSpaceId: string): Promise<AiKeyStatus>
   /** null when there is no backend (demo data). */
   getBackendInfo(): Promise<BackendInfo | null>
   /** Everyone in the space, deactivated people included. */

@@ -44,12 +44,15 @@ export async function callFunction<T>(
   name: string,
   action: string,
   payload: Record<string, unknown> = {},
-  accessToken?: string
+  { accessToken, timeoutMs }: { accessToken?: string; timeoutMs?: number } = {}
 ): Promise<T> {
   const { data } = await functionsClient().post<{ data: T }>(
     `/${name}`,
     { ...payload, action },
-    accessToken ? { headers: { Authorization: `Bearer ${accessToken}` } } : undefined
+    {
+      ...(timeoutMs && { timeout: timeoutMs }),
+      ...(accessToken && { headers: { Authorization: `Bearer ${accessToken}` } }),
+    }
   )
   return data.data
 }

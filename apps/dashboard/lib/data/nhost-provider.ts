@@ -16,6 +16,7 @@ export const nhostProvider: DataProvider = {
   },
   getEmailSettings: () => workspaceApi.email.get(),
   getMcpKeys: () => workspaceApi.mcp.list(),
+  getAiKeyStatus: () => workspaceApi.ai.status(),
   getBackendInfo: () => workspaceApi.about.get(),
   async sendTestEmail(to) {
     await workspaceApi.email.sendTest(to)

@@ -25,6 +25,8 @@ export interface OwnerCandidate {
 export interface PlatformSpace extends BusinessSpace {
   ownerName: string | null
   listingCount: number
+  /** Whether the space has its own OpenRouter key. Missing from an older Backend. */
+  aiKeySet?: boolean
 }
 
 export interface MasterSession {
