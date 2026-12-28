@@ -2,6 +2,7 @@ import { redirect } from "next/navigation"
 import { Badge, Card, CardContent } from "@autocore/ui"
 import { AiKeyForm } from "@/components/settings/ai-key-form"
 import { AiKeyTools } from "@/components/settings/ai-key-tools"
+import { ScanSettingsForm } from "@/components/settings/scan-settings-form"
 import { SettingsRow } from "@/components/settings/settings-row"
 import { SpaceTime } from "@/components/settings/space-time"
 import { isMockMode } from "@/lib/config"
@@ -99,6 +100,17 @@ export default async function AiScanningPage() {
               </SettingsRow>
             )}
             {available && <AiKeyForm replacing={key !== null} />}
+          </CardContent>
+        </Card>
+      </section>
+
+      <section aria-labelledby="scanning-heading" className="space-y-3">
+        <h2 id="scanning-heading" className="text-lg font-semibold">
+          Scanning
+        </h2>
+        <Card>
+          <CardContent className="p-0">
+            <ScanSettingsForm settings={status.settings} used={status.usedLast24h} />
           </CardContent>
         </Card>
       </section>

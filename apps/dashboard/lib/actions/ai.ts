@@ -8,7 +8,8 @@ import { errorMessage } from "../api/errors"
 import { workspaceApi } from "../api/workspace"
 import { isMockMode } from "../config"
 import { ROUTES } from "../constants/routes"
-import { removeMockAiKey, saveMockAiKey } from "../mock/ai-key"
+import type { ScanSettings } from "../data/types"
+import { removeMockAiKey, saveMockAiKey, saveMockScanSettings } from "../mock/ai-key"
 import { getSessionUser } from "../session"
 
 const keySchema = z.string().trim().max(200).regex(/^sk-or-\S{10,}$/)
@@ -63,5 +64,26 @@ export async function removeAiKeyAction(): Promise<{ error?: string }> {
     return {}
   } catch (error) {
     return { error: errorMessage(error, "The key could not be removed") }
+  }
+}
+
+const scanSettingsSchema = z.object({
+  enabled: z.boolean(),
+  dailyLimit: z.number().int().min(1).max(1000),
+})
+
+export async function saveScanSettingsAction(input: ScanSettings): Promise<{ error?: string }> {
+  const owner = await requireOwner()
+  if (!owner) return { error: "Only the business owner can change these settings" }
+  const settings = scanSettingsSchema.safeParse(input)
+  if (!settings.success) return { error: "Enter a whole number from 1 to 1000" }
+  try {
+    if (isMockMode()) saveMockScanSettings(owner.businessSpaceId, settings.data)
+    else await workspaceApi.ai.saveSettings(settings.data)
+    revalidatePath(ROUTES.settingsAi)
+    revalidatePath(ROUTES.listingNew)
+    return {}
+  } catch (error) {
+    return { error: errorMessage(error, "The settings could not be saved") }
   }
 }

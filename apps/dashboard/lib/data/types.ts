@@ -107,12 +107,57 @@ export interface NewMcpKey extends McpKey {
   key: string
 }
 
+/** What the Business Owner decides about document scanning. */
+export interface ScanSettings {
+  enabled: boolean
+  /** Scans the space may do in 24 hours. */
+  dailyLimit: number
+}
+
+/** Whether the space can scan documents now. For owners and staff, so it says nothing about the key. */
+export interface ScanStatus {
+  ready: boolean
+  /** null when ready. */
+  reason: "off" | "not-set-up" | "no-model" | "no-key" | "key-refused" | "key-unreadable" | null
+  scansLeft: number
+}
+
+export type ScannedField =
+  | "title"
+  | "make"
+  | "model"
+  | "variant"
+  | "year"
+  | "bodyType"
+  | "vin"
+  | "fuelType"
+  | "engineCc"
+  | "seats"
+  | "exteriorColor"
+
+export interface ScannedValue {
+  field: ScannedField
+  /** As printed on the document. */
+  printed: string | null
+  /** What the listing would store. null: staff have to choose or type it. */
+  value: string | number | null
+  status: "MATCHED" | "CHECK" | "NOT_ON_DOCUMENT"
+  note: string | null
+}
+
+export interface DocumentScan {
+  profile: { id: string; title: string }
+  values: ScannedValue[]
+}
+
 /** The space's own OpenRouter key. The key itself is never sent to the Dashboard. */
 export interface AiKeyStatus {
   /** False: the project has no master key, so keys cannot be saved or used. */
   available: boolean
   /** Whether a model that reads documents is set for the project. */
   modelSet: boolean
+  settings: ScanSettings
+  usedLast24h: number
   key: {
     lastFour: string
     /** REFUSED: OpenRouter did not accept it, so scanning is off until it is replaced or passes a test. */
@@ -160,6 +205,9 @@ export interface DataProvider {
   getMcpKeys(businessSpaceId: string): Promise<McpKey[]>
   /** Business Owners only. */
   getAiKeyStatus(businessSpaceId: string): Promise<AiKeyStatus>
+  getScanStatus(businessSpaceId: string): Promise<ScanStatus>
+  /** Reads a registration document. The image is not stored anywhere. */
+  scanDocument(businessSpaceId: string, image: Buffer): Promise<DocumentScan>
   /** null when there is no backend (demo data). */
   getBackendInfo(): Promise<BackendInfo | null>
   /** Everyone in the space, deactivated people included. */

@@ -39,6 +39,8 @@ export class MemoryStore {
   activityEvents: ActivityEvent[] = clone(ACTIVITY_EVENTS)
   mediaAssets: MediaAsset[] = []
   aiKeys = new Map<string, NonNullable<AiKeyStatus["key"]>>()
+  /** When each space scanned a document. */
+  documentScans = new Map<string, number[]>()
   mcpKeys: (McpKey & { businessSpaceId: string })[] = []
   /** Uploaded bytes by storageFileId, served by /api/mock-media in mock mode. */
   mediaFiles = new Map<string, { bytes: Buffer; mimeType: string }>()

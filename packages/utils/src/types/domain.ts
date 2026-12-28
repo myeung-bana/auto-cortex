@@ -21,6 +21,10 @@ export interface SpaceSettings {
   tagline?: string
   /** IANA name, e.g. "Asia/Hong_Kong". Missing: the install's default. */
   timezone?: string
+  /** false: document scanning is switched off by the Business Owner. */
+  documentScanning?: boolean
+  /** Document scans allowed in 24 hours. */
+  documentScanDailyLimit?: number
   [key: string]: unknown
 }
 
