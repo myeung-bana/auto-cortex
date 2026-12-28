@@ -44,6 +44,7 @@ function toPlatformSpace(store: MemoryStore, space: BusinessSpace): PlatformSpac
     listingCount: store.listings.filter(
       (listing) => listing.businessSpaceId === space.id && !listing.isArchived
     ).length,
+    aiKeySet: store.aiKeys.has(space.id),
   }
 }
 

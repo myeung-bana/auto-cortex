@@ -16,9 +16,12 @@ import type {
   InviteUserInput,
 } from "@autocore/utils"
 import type {
+  AiKeyStatus,
+  AiKeyTest,
   BackendInfo,
   ClientFilters,
   DashboardStats,
+  DocumentScan,
   EmailSettings,
   ListingFilters,
   ListingPatch,
@@ -28,6 +31,8 @@ import type {
   MediaPatch,
   MediaUpload,
   NewMcpKey,
+  ScanSettings,
+  ScanStatus,
 } from "../data/types"
 import type { TaxonomyInput, TaxonomyKey, TaxonomyRecord } from "../taxonomies/types"
 import { callFunction } from "./http"
@@ -60,6 +65,28 @@ export const workspaceApi = {
     create: (name: string, canEdit: boolean) =>
       callFunction<NewMcpKey>("workspace-mcp", "create", { input: { name, canEdit } }),
     remove: (id: string) => callFunction<boolean>("workspace-mcp", "remove", { id }),
+  },
+
+  ai: {
+    status: () => callFunction<AiKeyStatus>("workspace-ai", "status"),
+    save: (key: string) => callFunction<AiKeyStatus>("workspace-ai", "save", { input: { key } }),
+    /** Waits for a model to answer, which can take longer than other calls. */
+    test: () => callFunction<AiKeyTest>("workspace-ai", "test", {}, { timeoutMs: 45_000 }),
+    remove: () => callFunction<boolean>("workspace-ai", "remove"),
+    saveSettings: (input: ScanSettings) =>
+      callFunction<AiKeyStatus>("workspace-ai", "saveSettings", { input }),
+  },
+
+  documents: {
+    status: () => callFunction<ScanStatus>("workspace-documents", "status"),
+    /** The Backend's own limit for a scan is at most 150 seconds. */
+    scan: (image: Buffer) =>
+      callFunction<DocumentScan>(
+        "workspace-documents",
+        "scan",
+        { input: { image: image.toString("base64") } },
+        { timeoutMs: 170_000 }
+      ),
   },
 
   about: {

@@ -17,6 +17,7 @@ export const ROUTES = {
   mcp: "/mcp",
   settings: "/settings",
   settingsEmail: "/settings/email",
+  settingsAi: "/settings/ai",
   help: "/help",
   userManagement: "/user-management",
   userDetail: (id: string) => `/user-management/${id}`,

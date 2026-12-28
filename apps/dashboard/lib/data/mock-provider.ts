@@ -26,6 +26,7 @@ import { randomUUID } from "node:crypto"
 import { ApiError } from "../api/errors"
 import { instance } from "../instance"
 import { MEDIA_TYPES } from "../media/shared"
+import { mockAiKeyStatus, mockScanStatus, scanMockDocument } from "../mock/ai-key"
 import { listMockMcpKeys } from "../mock/mcp-keys"
 import { getMockUser } from "../mock/users"
 
@@ -130,6 +131,18 @@ export const mockProvider: DataProvider = {
 
   async getMcpKeys(businessSpaceId) {
     return listMockMcpKeys(businessSpaceId)
+  },
+
+  async getAiKeyStatus(businessSpaceId) {
+    return mockAiKeyStatus(businessSpaceId)
+  },
+
+  async getScanStatus(businessSpaceId) {
+    return mockScanStatus(businessSpaceId)
+  },
+
+  async scanDocument(businessSpaceId) {
+    return scanMockDocument(businessSpaceId)
   },
 
   async getBackendInfo() {

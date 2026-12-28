@@ -13,6 +13,18 @@ export interface Release {
  */
 export const RELEASES: Release[] = [
   {
+    version: "0.14.0",
+    date: "2026-12-28",
+    title: "Document scanning",
+    highlights: [
+      "Add Listing can fill in the form from a photo or PDF of the Hong Kong Vehicle Registration Document.",
+      "Cover or crop the owner's details on your device before anything is sent.",
+      "Each field shows what the document said and whether to check it. Confirm the chassis number, then save as a draft.",
+      "Business Owners add their own OpenRouter key under Settings, AI scanning. Nobody can see the full key again.",
+      "The same page switches scanning on or off and limits how many scans you can do in 24 hours.",
+    ],
+  },
+  {
     version: "0.13.0",
     date: "2026-12-28",
     title: "Easier listings",
