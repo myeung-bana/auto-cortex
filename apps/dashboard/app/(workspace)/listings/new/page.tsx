@@ -5,19 +5,23 @@ import { getDataProvider } from "@/lib/data"
 import { mediaLibraryEnabled } from "@/lib/media/enabled"
 import { getSessionUser } from "@/lib/session"
 import { ROUTES } from "@/lib/constants/routes"
-import { ListingForm } from "@/components/listings/listing-form"
-import { createListingAction } from "@/lib/actions/listings"
+import { AddListing } from "@/components/listings/add-listing"
 import { getListingFormOptions } from "@/lib/taxonomies/provider"
+
+/** Reading a document can take longer than a host's usual limit for a request. */
+export const maxDuration = 180
 
 export default async function NewListingPage() {
   const user = await getSessionUser()
   if (!user) return null
 
   const provider = getDataProvider()
-  const [businessSpace, options, mediaLibrary] = await Promise.all([
+  const [businessSpace, options, mediaLibrary, scanning] = await Promise.all([
     provider.getBusinessSpace(user.businessSpaceId),
     getListingFormOptions(),
     mediaLibraryEnabled(),
+    // Scanning is an extra: without an answer, listings are added by hand as before.
+    provider.getScanStatus(user.businessSpaceId).catch(() => null),
   ])
   if (!businessSpace) return null
 
@@ -36,12 +40,12 @@ export default async function NewListingPage() {
         }
       />
 
-      <ListingForm
+      <AddListing
         nature={businessSpace.nature}
         options={options}
         mediaLibrary={mediaLibrary}
-        onSubmit={createListingAction}
-        submitLabel="Create listing"
+        scanning={scanning?.reason === "off" ? null : scanning}
+        isOwner={user.role === "BUSINESS_OWNER"}
       />
     </div>
   )

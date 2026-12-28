@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useId, useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 import { useForm, type FieldErrors, type Resolver } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import {
@@ -31,7 +31,9 @@ import { toast } from "@/lib/toast"
 import { ListingStatusBadge } from "@/components/listings/listing-status-badge"
 import { FeatureCheckboxes } from "@/components/listings/feature-checkboxes"
 import { PhotosField } from "@/components/listings/photos-field"
+import { ScanMark } from "@/components/listings/scan-mark"
 import { SectionMenu, scrollToSection } from "@/components/listings/section-menu"
+import type { DocumentScan } from "@/lib/data/types"
 import { instance, mileageLabel } from "@/lib/instance"
 import { isRedirect } from "@/lib/is-redirect"
 import { toImages, toPhotos } from "@/lib/listings/photos"
@@ -61,6 +63,8 @@ interface ListingFormProps {
   mediaLibrary: boolean
   /** The version the values come from, when editing. */
   updatedAt?: string
+  /** Values read from a document, for a new listing. It is then saved as a draft. */
+  scan?: DocumentScan | null
   /** Returns why the listing was not saved. A redirect ends the form. */
   onSubmit: (values: CreateListingInput, expectedUpdatedAt?: string) => Promise<SaveResult | void>
   submitLabel: string
@@ -90,6 +94,7 @@ export function ListingForm({
   defaultValues,
   mediaLibrary,
   updatedAt,
+  scan,
   onSubmit,
   submitLabel,
 }: ListingFormProps) {
@@ -136,6 +141,39 @@ export function ListingForm({
     }
   }, [])
 
+  /** What a document put in each field, to tell it from what staff typed. */
+  const fromScan = useRef(new Map<string, string>())
+  /** The chassis number staff confirmed. Changing it means confirming again. */
+  const [confirmedVin, setConfirmedVin] = useState<string | null>(null)
+  const [vinReminder, setVinReminder] = useState(false)
+
+  useEffect(() => {
+    if (!scan) return
+    for (const { field, value } of scan.values) {
+      const current = String(getValues(field) ?? "")
+      const typed = field in dirtyFields && current !== "" && fromScan.current.get(field) !== current
+      if (typed) continue
+      // An unread year must not stay on this year, which the empty form starts with.
+      if (value === null && field !== "year" && !fromScan.current.has(field)) continue
+      fromScan.current.set(field, String(value ?? ""))
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      setValue(field, (value ?? "") as any, { shouldDirty: true })
+    }
+    setValue("status", "DRAFT", { shouldDirty: true })
+    setConfirmedVin(null)
+    // Only a new document may fill the form again.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scan])
+
+  const vin = watch("vin") ?? ""
+  const vinToConfirm = Boolean(vin && scan?.values.some((item) => item.field === "vin" && item.value !== null))
+  const vinConfirmed = !vinToConfirm || confirmedVin === vin
+
+  const mark = (name: keyof CreateListingInput) => {
+    const scanned = scan?.values.find((item) => item.field === name)
+    return scanned && ((id: string) => <ScanMark id={id} scanned={scanned} current={watch(name)} />)
+  }
+
   function set<K extends keyof CreateListingInput>(name: K, value: CreateListingInput[K]) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     setValue(name, value as any, { shouldDirty: true, shouldValidate: isSubmitted })
@@ -147,6 +185,14 @@ export function ListingForm({
   )
 
   async function save(values: CreateListingInput, message = "Listing saved") {
+    if (!vinConfirmed) {
+      setVinReminder(true)
+      toast.error("Confirm the chassis number first")
+      const box = document.getElementById("confirm-vin")
+      box?.scrollIntoView({ block: "center" })
+      box?.focus({ preventScroll: true })
+      return
+    }
     try {
       const result = await onSubmit(values, record.version)
       if (result?.changed) {
@@ -208,17 +254,17 @@ export function ListingForm({
   if (!statuses.includes(status)) statuses.push(status)
 
   const text = (name: keyof CreateListingInput, label: string, placeholder?: string) => (
-    <Field label={label} error={errors[name]?.message}>
+    <Field label={label} error={errors[name]?.message} mark={mark(name)}>
       {(props) => <Input placeholder={placeholder} {...props} {...register(name)} />}
     </Field>
   )
   const number = (name: keyof CreateListingInput, label: string) => (
-    <Field label={label} error={errors[name]?.message}>
+    <Field label={label} error={errors[name]?.message} mark={mark(name)}>
       {(props) => <Input type="number" step="any" {...props} {...register(name)} />}
     </Field>
   )
   const select = (name: SelectField, label: string, items: ListingOption[], required = false) => (
-    <Field label={label} error={errors[name]?.message}>
+    <Field label={label} error={errors[name]?.message} mark={mark(name)}>
       {(props) => (
         <SlugSelect
           {...props}
@@ -247,8 +293,37 @@ export function ListingForm({
             {text("variant", "Variant")}
             {number("year", "Year *")}
             {select("bodyType", "Body type", options.bodyTypes)}
-            {text("vin", "VIN")}
+            {text("vin", "Chassis no. / VIN")}
           </div>
+          {vinToConfirm && (
+            <div
+              className={cn(
+                "space-y-1 rounded-md border p-3 text-sm",
+                vinReminder && !vinConfirmed && "border-destructive"
+              )}
+            >
+              <label className="flex items-start gap-3">
+                <input
+                  id="confirm-vin"
+                  type="checkbox"
+                  className="accent-primary mt-0.5 h-4 w-4 shrink-0"
+                  checked={vinConfirmed}
+                  aria-describedby={vinReminder && !vinConfirmed ? "confirm-vin-error" : undefined}
+                  onChange={(event) => setConfirmedVin(event.target.checked ? vin : null)}
+                />
+                <span className="min-w-0">
+                  I compared the chassis number{" "}
+                  <span className="break-all font-mono font-medium">{vin}</span> with the document,
+                  character by character.
+                </span>
+              </label>
+              {vinReminder && !vinConfirmed && (
+                <p id="confirm-vin-error" className="text-destructive">
+                  Confirm the chassis number, or clear it, before saving.
+                </p>
+              )}
+            </div>
+          )}
         </Section>
 
         <Section id="photos">
@@ -303,30 +378,36 @@ export function ListingForm({
         </Section>
 
         <Section id="status">
-          <div role="radiogroup" aria-label="Status" className="grid gap-3 sm:grid-cols-2">
-            {statuses.map((item) => (
-              <label
-                key={item}
-                className={cn(
-                  "has-[:focus-visible]:ring-ring flex cursor-pointer items-start gap-3 rounded-md border p-3 has-[:focus-visible]:ring-2",
-                  status === item && "border-primary bg-accent"
-                )}
-              >
-                <input
-                  type="radio"
-                  name="listing-status"
-                  value={item}
-                  checked={status === item}
-                  onChange={() => set("status", item)}
-                  className="accent-primary mt-1 focus:outline-none"
-                />
-                <span>
-                  <span className="block text-sm font-medium">{LISTING_STATUS_LABELS[item]}</span>
-                  <span className="text-muted-foreground block text-sm">{STATUS_HINTS[item]}</span>
-                </span>
-              </label>
-            ))}
-          </div>
+          {scan ? (
+            <p className="text-sm">
+              A listing made from a document is saved as a draft. You can publish it after saving.
+            </p>
+          ) : (
+            <div role="radiogroup" aria-label="Status" className="grid gap-3 sm:grid-cols-2">
+              {statuses.map((item) => (
+                <label
+                  key={item}
+                  className={cn(
+                    "has-[:focus-visible]:ring-ring flex cursor-pointer items-start gap-3 rounded-md border p-3 has-[:focus-visible]:ring-2",
+                    status === item && "border-primary bg-accent"
+                  )}
+                >
+                  <input
+                    type="radio"
+                    name="listing-status"
+                    value={item}
+                    checked={status === item}
+                    onChange={() => set("status", item)}
+                    className="accent-primary mt-1 focus:outline-none"
+                  />
+                  <span>
+                    <span className="block text-sm font-medium">{LISTING_STATUS_LABELS[item]}</span>
+                    <span className="text-muted-foreground block text-sm">{STATUS_HINTS[item]}</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          )}
         </Section>
 
         {record.changed && !isSubmitting && (
@@ -356,12 +437,12 @@ export function ListingForm({
           <div className="flex flex-wrap justify-end gap-2">
             <Button
               type="submit"
-              variant={status === "DRAFT" ? "outline" : "default"}
+              variant={status === "DRAFT" && !scan ? "outline" : "default"}
               disabled={isSubmitting || uploading || record.changed}
             >
               {submitLabel}
             </Button>
-            {status === "DRAFT" && (
+            {status === "DRAFT" && !scan && (
               <Button
                 type="button"
                 disabled={isSubmitting || uploading || record.changed}
@@ -414,10 +495,13 @@ interface ControlProps {
 function Field({
   label,
   error,
+  mark,
   children,
 }: {
   label: string
   error?: string
+  /** What a scanned document said about this field. */
+  mark?: (id: string) => React.ReactNode
   children: (props: ControlProps) => React.ReactNode
 }) {
   const id = useId()
@@ -427,8 +511,10 @@ function Field({
       {children({
         id,
         "aria-invalid": Boolean(error),
-        "aria-describedby": error ? `${id}-error` : undefined,
+        "aria-describedby":
+          [error && `${id}-error`, mark && `${id}-mark`].filter(Boolean).join(" ") || undefined,
       })}
+      {mark?.(`${id}-mark`)}
       {error && (
         <p id={`${id}-error`} className="text-destructive text-sm">
           {error}

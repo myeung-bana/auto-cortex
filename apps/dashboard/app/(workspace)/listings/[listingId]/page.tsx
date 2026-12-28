@@ -166,7 +166,7 @@ export default async function ListingDetailPage({
               label="Doors"
               value={listing.doors ? String(listing.doors) : null}
             />
-            <DetailRow label="VIN" value={listing.vin} />
+            <DetailRow label="Chassis no. / VIN" value={listing.vin} />
             <DetailRow
               label="Features"
               value={
