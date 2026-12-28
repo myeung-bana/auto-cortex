@@ -17,6 +17,7 @@ import {
   SelectTrigger,
   SelectValue,
   Textarea,
+  cn,
 } from "@autocore/ui"
 import {
   CreateListingSchema,
@@ -27,6 +28,7 @@ import {
 } from "@autocore/utils"
 import { ChangedNotice } from "@/components/actions/changed-notice"
 import { toast } from "@/lib/toast"
+import { ListingStatusBadge } from "@/components/listings/listing-status-badge"
 import { FeatureCheckboxes } from "@/components/listings/feature-checkboxes"
 import { PhotosField } from "@/components/listings/photos-field"
 import { SectionMenu, scrollToSection } from "@/components/listings/section-menu"
@@ -62,6 +64,14 @@ interface ListingFormProps {
   /** Returns why the listing was not saved. A redirect ends the form. */
   onSubmit: (values: CreateListingInput, expectedUpdatedAt?: string) => Promise<SaveResult | void>
   submitLabel: string
+}
+
+const STATUS_HINTS: Record<ListingStatus, string> = {
+  DRAFT: "Not published. Only your team sees it.",
+  AVAILABLE: "Published and ready for customers.",
+  RESERVED: "Held for a customer.",
+  SOLD: "Sold and no longer for sale.",
+  RENTED: "Out with a customer.",
 }
 
 type SelectField =
@@ -131,7 +141,12 @@ export function ListingForm({
     setValue(name, value as any, { shouldDirty: true, shouldValidate: isSubmitted })
   }
 
-  async function save(values: CreateListingInput) {
+  const publish = form.handleSubmit(
+    (values) => save({ ...values, status: "AVAILABLE" }, "Listing saved and published"),
+    showFirstError
+  )
+
+  async function save(values: CreateListingInput, message = "Listing saved") {
     try {
       const result = await onSubmit(values, record.version)
       if (result?.changed) {
@@ -144,7 +159,7 @@ export function ListingForm({
       }
       record.saved(result?.updatedAt)
       form.reset(values)
-      toast.success("Listing saved")
+      toast.success(message)
     } catch (error) {
       if (isRedirect(error)) throw error
       toast.error("The listing could not be saved")
@@ -218,7 +233,7 @@ export function ListingForm({
 
   return (
     <form
-      onSubmit={form.handleSubmit(save, showFirstError)}
+      onSubmit={form.handleSubmit((values) => save(values), showFirstError)}
       className="grid grid-cols-1 gap-4 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-8"
     >
       <SectionMenu invalid={invalidSections(errors)} />
@@ -281,28 +296,36 @@ export function ListingForm({
         </Section>
 
         <Section id="price">
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2">
             {number("price", nature === "LUXURY_CAR_RENTAL" ? "Daily rate" : "Asking price")}
             {text("currency", "Currency")}
-            <Field label="Status" error={errors.status?.message}>
-              {(props) => (
-                <Select
-                  value={status}
-                  onValueChange={(value) => set("status", value as ListingStatus)}
-                >
-                  <SelectTrigger {...props}>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {statuses.map((item) => (
-                      <SelectItem key={item} value={item}>
-                        {LISTING_STATUS_LABELS[item]}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              )}
-            </Field>
+          </div>
+        </Section>
+
+        <Section id="status">
+          <div role="radiogroup" aria-label="Status" className="grid gap-3 sm:grid-cols-2">
+            {statuses.map((item) => (
+              <label
+                key={item}
+                className={cn(
+                  "has-[:focus-visible]:ring-ring flex cursor-pointer items-start gap-3 rounded-md border p-3 has-[:focus-visible]:ring-2",
+                  status === item && "border-primary bg-accent"
+                )}
+              >
+                <input
+                  type="radio"
+                  name="listing-status"
+                  value={item}
+                  checked={status === item}
+                  onChange={() => set("status", item)}
+                  className="accent-primary mt-1 focus:outline-none"
+                />
+                <span>
+                  <span className="block text-sm font-medium">{LISTING_STATUS_LABELS[item]}</span>
+                  <span className="text-muted-foreground block text-sm">{STATUS_HINTS[item]}</span>
+                </span>
+              </label>
+            ))}
           </div>
         </Section>
 
@@ -318,12 +341,36 @@ export function ListingForm({
         )}
 
         <div className="bg-card sticky bottom-2 z-20 flex items-center justify-between gap-4 rounded-lg border p-3 shadow-sm">
-          <p className="text-muted-foreground text-sm" aria-live="polite">
-            {uploading ? "Uploading photos..." : isDirty ? "Unsaved changes" : "No unsaved changes"}
-          </p>
-          <Button type="submit" disabled={isSubmitting || uploading || record.changed}>
-            {isSubmitting ? "Saving..." : submitLabel}
-          </Button>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <ListingStatusBadge status={status} />
+            <p className="text-muted-foreground text-sm" aria-live="polite">
+              {uploading
+                ? "Uploading photos..."
+                : isSubmitting
+                  ? "Saving..."
+                  : isDirty
+                    ? "Unsaved changes"
+                    : "No unsaved changes"}
+            </p>
+          </div>
+          <div className="flex flex-wrap justify-end gap-2">
+            <Button
+              type="submit"
+              variant={status === "DRAFT" ? "outline" : "default"}
+              disabled={isSubmitting || uploading || record.changed}
+            >
+              {submitLabel}
+            </Button>
+            {status === "DRAFT" && (
+              <Button
+                type="button"
+                disabled={isSubmitting || uploading || record.changed}
+                onClick={publish}
+              >
+                Save and publish
+              </Button>
+            )}
+          </div>
         </div>
       </div>
     </form>
