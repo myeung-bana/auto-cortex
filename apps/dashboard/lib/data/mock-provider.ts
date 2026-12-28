@@ -451,6 +451,26 @@ export const mockProvider: DataProvider = {
     return true
   },
 
+  async restoreListing(businessSpaceId, listingId) {
+    const listing = getMemoryStore().listings.find(
+      (l) => l.businessSpaceId === businessSpaceId && l.id === listingId
+    )
+    if (!listing) return false
+    listing.isArchived = false
+    listing.updatedAt = new Date().toISOString()
+    return true
+  },
+
+  async deleteListing(businessSpaceId, listingId) {
+    const { listings } = getMemoryStore()
+    const index = listings.findIndex(
+      (l) => l.businessSpaceId === businessSpaceId && l.id === listingId && l.isArchived
+    )
+    if (index === -1) return false
+    listings.splice(index, 1)
+    return true
+  },
+
   async getMedia(businessSpaceId, { search = "", limit = 40, offset = 0 } = {}) {
     const query = search.trim()
     const items = getMemoryStore().mediaAssets.filter(

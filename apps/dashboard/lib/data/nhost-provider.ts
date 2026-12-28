@@ -45,6 +45,8 @@ export const nhostProvider: DataProvider = {
     workspaceApi.listings.update(listingId, input, expected),
   patchListing: (_space, listingId, patch) => workspaceApi.listings.patch(listingId, patch),
   archiveListing: (_space, listingId) => workspaceApi.listings.archive(listingId),
+  restoreListing: (_space, listingId) => workspaceApi.listings.restore(listingId),
+  deleteListing: (_space, listingId) => workspaceApi.listings.remove(listingId),
 
   getMedia: (_space, filters) => workspaceApi.media.list(filters),
   getMediaUsage: (_space, assetId) => workspaceApi.media.usage(assetId),

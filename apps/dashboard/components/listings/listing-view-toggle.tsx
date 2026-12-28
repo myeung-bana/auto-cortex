@@ -4,26 +4,23 @@ import { useRouter } from "next/navigation"
 import { Button } from "@autocore/ui"
 import { LayoutGrid, List } from "lucide-react"
 import { cn } from "@autocore/ui"
-import { ROUTES } from "@/lib/constants/routes"
+import { listingsHref } from "@/lib/listings/href"
 
 export function ListingViewToggle({
   view,
   query,
   status,
+  archived,
 }: {
   view: "list" | "grid"
   query?: string
   status?: string
+  archived: boolean
 }) {
   const router = useRouter()
 
   function setView(next: "list" | "grid") {
-    const params = new URLSearchParams()
-    if (query) params.set("q", query)
-    if (status) params.set("status", status)
-    if (next === "grid") params.set("view", "grid")
-    const search = params.toString()
-    router.push(search ? `${ROUTES.listings}?${search}` : ROUTES.listings)
+    router.push(listingsHref({ archived, q: query, status, view: next }))
   }
 
   return (

@@ -184,6 +184,9 @@ export interface DataProvider {
     patch: ListingPatch
   ): Promise<Listing | null>
   archiveListing(businessSpaceId: string, listingId: string): Promise<boolean>
+  restoreListing(businessSpaceId: string, listingId: string): Promise<boolean>
+  /** Deletes an archived listing for good. False when there is none. */
+  deleteListing(businessSpaceId: string, listingId: string): Promise<boolean>
   getMedia(businessSpaceId: string, filters?: MediaFilters): Promise<MediaPage>
   getMediaUsage(businessSpaceId: string, assetId: string): Promise<MediaUsage[]>
   uploadMedia(businessSpaceId: string, userId: string, upload: MediaUpload): Promise<MediaAsset>

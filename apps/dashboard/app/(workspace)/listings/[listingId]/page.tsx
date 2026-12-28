@@ -15,9 +15,11 @@ import { getDataProvider } from "@/lib/data"
 import { getSessionUser } from "@/lib/session"
 import { ROUTES } from "@/lib/constants/routes"
 import { SpaceTime } from "@/components/settings/space-time"
+import { listingsHref } from "@/lib/listings/href"
 import { formatListingPrice } from "@/lib/format"
 import { getTaxonomyLabeler } from "@/lib/taxonomies/provider"
 import { PublishButton } from "@/components/listings/publish-button"
+import { ArchivedActions } from "@/components/listings/archived-actions"
 import { ListingStatusBadge } from "@/components/listings/listing-status-badge"
 import { archiveListingAction } from "@/lib/actions/listings"
 
@@ -51,7 +53,7 @@ export default async function ListingDetailPage({
     ? await provider.getClient(user.businessSpaceId, listing.clientId)
     : null
 
-  if (!listing || listing.isArchived || !businessSpace) notFound()
+  if (!listing || !businessSpace) notFound()
 
   return (
     <div className="space-y-6">
@@ -60,7 +62,7 @@ export default async function ListingDetailPage({
         description={`${labelFor("makes", listing.make)} ${listing.model} · ${listing.year}`}
         actions={
           <div className="flex flex-wrap gap-2">
-            {listing.status === "DRAFT" && (
+            {listing.status === "DRAFT" && !listing.isArchived && (
               <PublishButton
                 listingId={listing.id}
                 title={listing.title}
@@ -68,27 +70,45 @@ export default async function ListingDetailPage({
               />
             )}
             <Button asChild variant="outline">
-              <Link href={ROUTES.listings}>
+              <Link href={listingsHref({ archived: listing.isArchived })}>
                 <ArrowLeft className="h-4 w-4" />
                 Back
               </Link>
             </Button>
-            <Button asChild variant="outline">
-              <Link href={ROUTES.listingEdit(listing.id)}>
-                <Pencil className="h-4 w-4" />
-                Edit
-              </Link>
-            </Button>
-            <ConfirmAction
-              label="Archive listing"
-              description={`Archive ${listing.title}? It will be hidden from your inventory.`}
-              confirmLabel="Archive listing"
-              icon={<Archive className="h-4 w-4" />}
-              onConfirm={archiveListingAction.bind(null, listing.id)}
-            />
+            {!listing.isArchived && (
+              <>
+                <Button asChild variant="outline">
+                  <Link href={ROUTES.listingEdit(listing.id)}>
+                    <Pencil className="h-4 w-4" />
+                    Edit
+                  </Link>
+                </Button>
+                <ConfirmAction
+                  label="Archive listing"
+                  description={`Archive ${listing.title}? It moves to the Archived tab, where you can restore it.`}
+                  confirmLabel="Archive listing"
+                  icon={<Archive className="h-4 w-4" />}
+                  onConfirm={archiveListingAction.bind(null, listing.id)}
+                />
+              </>
+            )}
           </div>
         }
       />
+
+      {listing.isArchived && (
+        <div className="bg-muted flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4">
+          <p className="text-sm">
+            This listing is archived. Restore it to edit it or show it with your current listings.
+          </p>
+          <ArchivedActions
+            listingId={listing.id}
+            title={listing.title}
+            canDelete={user.role === "BUSINESS_OWNER"}
+            onListingPage
+          />
+        </div>
+      )}
 
       <div className="flex items-center gap-3">
         <ListingStatusBadge status={listing.status} />

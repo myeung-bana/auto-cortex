@@ -18,7 +18,8 @@ interface ConfirmActionProps {
   icon: React.ReactNode
   /** A button with the label next to the icon, instead of the icon alone. */
   showLabel?: boolean
-  onConfirm: () => void | Promise<void>
+  /** May return why it failed. A thrown error shows a general message. */
+  onConfirm: () => void | Promise<void | { error?: string }>
 }
 
 export function ConfirmAction({
@@ -42,7 +43,12 @@ export function ConfirmAction({
   async function confirm() {
     setPending(true)
     try {
-      await onConfirm()
+      const result = await onConfirm()
+      if (result?.error) {
+        toast.error(result.error)
+        setPending(false)
+        return
+      }
       close()
     } catch (error) {
       if (isRedirect(error)) throw error
