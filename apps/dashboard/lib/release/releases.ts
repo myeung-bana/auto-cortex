@@ -13,6 +13,18 @@ export interface Release {
  */
 export const RELEASES: Release[] = [
   {
+    version: "0.13.0",
+    date: "2026-12-28",
+    title: "Easier listings",
+    highlights: [
+      "Archived listings have their own tab. Restore them, or delete them permanently as a Business Owner.",
+      "Search opens over the whole page, suggests your listings as you type and forgives typos.",
+      "Listings show 25 per page, with buttons to the first and last page.",
+      "The list has a Make column.",
+      "Choose the status in its own section, and use Save or Save and publish on a draft.",
+    ],
+  },
+  {
     version: "0.12.0",
     date: "2026-12-27",
     title: "Claude can edit",

@@ -50,7 +50,7 @@ export default async function EditListingPage({
         mediaLibrary={mediaLibrary}
         onSubmit={updateListingAction.bind(null, listing.id)}
         updatedAt={listing.updatedAt}
-        submitLabel="Save listing"
+        submitLabel="Save"
         defaultValues={{
           title: listing.title,
           make: listing.make,

@@ -44,9 +44,15 @@ export const LISTING_SECTIONS = [
   },
   {
     id: "price",
-    label: "Price and status",
-    hint: "What it costs and whether it is available.",
-    fields: ["price", "currency", "status"],
+    label: "Price",
+    hint: "What it costs.",
+    fields: ["price", "currency"],
+  },
+  {
+    id: "status",
+    label: "Status",
+    hint: "Where this car is in your sales. A draft is not published.",
+    fields: ["status"],
   },
 ] as const satisfies readonly {
   id: string

@@ -109,6 +109,8 @@ export const workspaceApi = {
     patch: (id: string, patch: ListingPatch) =>
       callFunction<Listing | null>("workspace-listings", "patch", { id, patch }),
     archive: (id: string) => callFunction<boolean>("workspace-listings", "archive", { id }),
+    restore: (id: string) => callFunction<boolean>("workspace-listings", "restore", { id }),
+    remove: (id: string) => callFunction<boolean>("workspace-listings", "delete", { id }),
   },
 
   media: {
