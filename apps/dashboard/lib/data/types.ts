@@ -107,6 +107,22 @@ export interface NewMcpKey extends McpKey {
   key: string
 }
 
+/** Lets the business's own website read its listings. */
+export interface SiteKey {
+  id: string
+  name: string
+  lastFour: string
+  /** null once that person was removed. The key keeps working. */
+  createdBy: string | null
+  createdAt: string
+  lastUsedAt: string | null
+}
+
+export interface NewSiteKey extends SiteKey {
+  /** The key itself. Returned once, when it is created. */
+  key: string
+}
+
 /** What the Business Owner decides about document scanning. */
 export interface ScanSettings {
   enabled: boolean
@@ -203,6 +219,8 @@ export interface DataProvider {
   sendTestEmail(to: string): Promise<void>
   /** Business Owners only. */
   getMcpKeys(businessSpaceId: string): Promise<McpKey[]>
+  /** Business Owners only. */
+  getSiteKeys(businessSpaceId: string): Promise<SiteKey[]>
   /** Business Owners only. */
   getAiKeyStatus(businessSpaceId: string): Promise<AiKeyStatus>
   getScanStatus(businessSpaceId: string): Promise<ScanStatus>

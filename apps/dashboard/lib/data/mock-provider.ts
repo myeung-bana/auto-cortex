@@ -28,6 +28,7 @@ import { instance } from "../instance"
 import { MEDIA_TYPES } from "../media/shared"
 import { mockAiKeyStatus, mockScanStatus, scanMockDocument } from "../mock/ai-key"
 import { listMockMcpKeys } from "../mock/mcp-keys"
+import { listMockSiteKeys } from "../mock/site-keys"
 import { getMockUser } from "../mock/users"
 
 function assertUnchanged(
@@ -131,6 +132,10 @@ export const mockProvider: DataProvider = {
 
   async getMcpKeys(businessSpaceId) {
     return listMockMcpKeys(businessSpaceId)
+  },
+
+  async getSiteKeys(businessSpaceId) {
+    return listMockSiteKeys(businessSpaceId)
   },
 
   async getAiKeyStatus(businessSpaceId) {
