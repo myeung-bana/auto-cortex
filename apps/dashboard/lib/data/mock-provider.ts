@@ -112,6 +112,12 @@ export const mockProvider: DataProvider = {
     space.settings = { ...space.settings, ...settings }
   },
 
+  async setEnquiryInbox(businessSpaceId, enquiryEmail) {
+    const space = getMemoryStore().businessSpaces.find((s) => s.id === businessSpaceId)
+    if (!space) throw new ApiError(404, "Business Space not found")
+    space.settings = { ...space.settings, enquiryEmail }
+  },
+
   async getEmailSettings() {
     return {
       configured: true,

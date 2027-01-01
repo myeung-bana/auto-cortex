@@ -214,6 +214,8 @@ export interface DataProvider {
     businessSpaceId: string,
     input: GeneralSettingsInput
   ): Promise<void>
+  /** Business Owners only. Empty: website enquiries are not sent anywhere. */
+  setEnquiryInbox(businessSpaceId: string, enquiryEmail: string): Promise<void>
   /** Business Owners only. */
   getEmailSettings(): Promise<EmailSettings>
   sendTestEmail(to: string): Promise<void>

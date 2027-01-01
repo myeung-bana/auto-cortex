@@ -25,6 +25,8 @@ export interface SpaceSettings {
   documentScanning?: boolean
   /** Document scans allowed in 24 hours. */
   documentScanDailyLimit?: number
+  /** Where enquiries from the business's website are emailed. Empty or missing: nowhere. */
+  enquiryEmail?: string
   [key: string]: unknown
 }
 

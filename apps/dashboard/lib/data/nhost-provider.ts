@@ -14,6 +14,9 @@ export const nhostProvider: DataProvider = {
   async updateGeneralSettings(_space, input) {
     await workspaceApi.space.update(input)
   },
+  async setEnquiryInbox(_space, enquiryEmail) {
+    await workspaceApi.space.setEnquiryInbox(enquiryEmail)
+  },
   getEmailSettings: () => workspaceApi.email.get(),
   getMcpKeys: () => workspaceApi.mcp.list(),
   getSiteKeys: () => workspaceApi.siteKeys.list(),
