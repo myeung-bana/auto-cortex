@@ -13,6 +13,16 @@ export interface Release {
  */
 export const RELEASES: Release[] = [
   {
+    version: "0.15.0",
+    date: "2027-01-01",
+    title: "Website keys",
+    highlights: [
+      "Business Owners can connect their own website under Settings, Website.",
+      "Create a key for the website, and remove it to disconnect the website at once.",
+      "The website shows listings that are Available or Reserved, and can't change anything.",
+    ],
+  },
+  {
     version: "0.14.0",
     date: "2026-12-28",
     title: "Document scanning",

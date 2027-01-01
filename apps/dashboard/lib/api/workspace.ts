@@ -31,8 +31,10 @@ import type {
   MediaPatch,
   MediaUpload,
   NewMcpKey,
+  NewSiteKey,
   ScanSettings,
   ScanStatus,
+  SiteKey,
 } from "../data/types"
 import type { TaxonomyInput, TaxonomyKey, TaxonomyRecord } from "../taxonomies/types"
 import { callFunction } from "./http"
@@ -65,6 +67,13 @@ export const workspaceApi = {
     create: (name: string, canEdit: boolean) =>
       callFunction<NewMcpKey>("workspace-mcp", "create", { input: { name, canEdit } }),
     remove: (id: string) => callFunction<boolean>("workspace-mcp", "remove", { id }),
+  },
+
+  siteKeys: {
+    list: () => callFunction<SiteKey[]>("workspace-site-keys", "list"),
+    create: (name: string) =>
+      callFunction<NewSiteKey>("workspace-site-keys", "create", { input: { name } }),
+    remove: (id: string) => callFunction<boolean>("workspace-site-keys", "remove", { id }),
   },
 
   ai: {

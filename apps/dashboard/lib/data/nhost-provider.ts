@@ -16,6 +16,7 @@ export const nhostProvider: DataProvider = {
   },
   getEmailSettings: () => workspaceApi.email.get(),
   getMcpKeys: () => workspaceApi.mcp.list(),
+  getSiteKeys: () => workspaceApi.siteKeys.list(),
   getAiKeyStatus: () => workspaceApi.ai.status(),
   getScanStatus: () => workspaceApi.documents.status(),
   scanDocument: (_space, image) => workspaceApi.documents.scan(image),

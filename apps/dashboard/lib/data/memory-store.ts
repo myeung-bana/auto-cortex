@@ -20,7 +20,7 @@ import {
   mapRangeTaxonomy,
 } from "../taxonomies/map-records"
 import type { TaxonomyKey, TaxonomyRecord } from "../taxonomies/types"
-import type { AiKeyStatus, McpKey } from "./types"
+import type { AiKeyStatus, McpKey, SiteKey } from "./types"
 import type { PlatformEvent } from "../master/types"
 
 function clone<T>(value: T): T {
@@ -42,6 +42,7 @@ export class MemoryStore {
   /** When each space scanned a document. */
   documentScans = new Map<string, number[]>()
   mcpKeys: (McpKey & { businessSpaceId: string })[] = []
+  siteKeys: (SiteKey & { businessSpaceId: string })[] = []
   /** Uploaded bytes by storageFileId, served by /api/mock-media in mock mode. */
   mediaFiles = new Map<string, { bytes: Buffer; mimeType: string }>()
   platformEvents: PlatformEvent[] = BUSINESS_SPACES.map((space) => ({

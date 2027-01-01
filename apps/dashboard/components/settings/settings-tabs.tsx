@@ -9,6 +9,7 @@ const TABS = [
   { label: "General", href: ROUTES.settings },
   { label: "Email Servers", href: ROUTES.settingsEmail },
   { label: "AI scanning", href: ROUTES.settingsAi },
+  { label: "Website", href: ROUTES.settingsWebsite },
 ]
 
 export function SettingsTabs() {
