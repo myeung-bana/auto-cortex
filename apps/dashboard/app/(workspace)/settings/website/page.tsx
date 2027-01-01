@@ -1,10 +1,11 @@
 import { redirect } from "next/navigation"
 import { Card, CardContent } from "@autocore/ui"
+import { EnquiryInboxForm } from "@/components/settings/enquiry-inbox-form"
 import { SiteKeys } from "@/components/settings/site-keys"
 import { isMockMode, nhostConfig } from "@/lib/config"
 import { ROUTES } from "@/lib/constants/routes"
 import { getDataProvider } from "@/lib/data"
-import type { SiteKey } from "@/lib/data/types"
+import type { EmailSettings, SiteKey } from "@/lib/data/types"
 import { getSessionUser } from "@/lib/session"
 
 export default async function WebsitePage() {
@@ -28,6 +29,12 @@ export default async function WebsitePage() {
       </Card>
     )
   }
+  const provider = getDataProvider()
+  const [space, emailServer] = await Promise.all([
+    provider.getBusinessSpace(user.businessSpaceId),
+    // Only adds a warning, so the page works without it.
+    provider.getEmailSettings().catch((): EmailSettings | null => null),
+  ])
   const mock = isMockMode()
 
   return (
@@ -37,6 +44,11 @@ export default async function WebsitePage() {
           Demo mode: you can try this page, but there is no server for a website to connect to.
         </p>
       )}
+      <EnquiryInboxForm
+        saved={space?.settings?.enquiryEmail ?? ""}
+        suggestion={user.email}
+        emailServerMissing={emailServer?.configured === false}
+      />
       <SiteKeys
         keys={keys}
         url={`${mock ? "https://demo.example.com/v1" : nhostConfig.functionsUrl}/public/v1`}

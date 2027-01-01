@@ -13,6 +13,16 @@ export interface Release {
  */
 export const RELEASES: Release[] = [
   {
+    version: "0.16.0",
+    date: "2027-01-01",
+    title: "Website enquiries",
+    highlights: [
+      "Messages from the forms on your website can be emailed to you.",
+      "Business Owners choose the inbox under Settings, Website. Leave it blank to switch them off.",
+      "Enquiries are not saved here, so the email is the only copy.",
+    ],
+  },
+  {
     version: "0.15.0",
     date: "2027-01-01",
     title: "Website keys",

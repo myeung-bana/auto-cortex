@@ -44,8 +44,8 @@ export function SiteKeys({ keys, url }: { keys: SiteKey[]; url: string }) {
           <div className="space-y-1.5">
             <CardTitle className="text-lg">Website keys</CardTitle>
             <CardDescription>
-              A key lets your own website show this business&apos;s listings. It can&apos;t change
-              anything.
+              A key lets your own website show this business&apos;s listings and send you enquiries.
+              It can&apos;t change anything.
             </CardDescription>
           </div>
           <CreateSiteKeyDialog onCreated={setFresh} />

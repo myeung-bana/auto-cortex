@@ -54,6 +54,8 @@ export const workspaceApi = {
     ),
     update: (input: GeneralSettingsInput) =>
       callFunction<BusinessSpace>("workspace-space", "update", { input }),
+    setEnquiryInbox: (enquiryEmail: string) =>
+      callFunction<BusinessSpace>("workspace-space", "setEnquiryInbox", { input: { enquiryEmail } }),
   },
 
   email: {
